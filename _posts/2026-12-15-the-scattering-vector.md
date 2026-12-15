@@ -65,7 +65,7 @@ $$
 
 ## Bragg 조건: Q = G
 
-간격이 $$d$$인 결정면의 역격자 벡터 $$\mathbf{G}$$는 면에 수직이고 $$|\mathbf{G}| = 2\pi/d$$입니다. 결정이 회절을 일으키는 조건은
+간격이 $$d$$인 결정면의 역격자 벡터 $$\mathbf{G}$$는 면에 수직이고 $$\lvert\mathbf{G}\rvert = 2\pi/d$$입니다. 결정이 회절을 일으키는 조건은
 
 $$
 \mathbf{Q} = \mathbf{G}
