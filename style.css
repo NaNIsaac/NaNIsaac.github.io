@@ -134,6 +134,13 @@ img { display: block; max-width: 100%; height: auto; }
   .part-body .projects-lead { margin-top: 48px; }
   .project { padding-top: 48px; }
   .home footer { padding-top: 72px; }
+  /* 40px touch width for every menu link; the English header must still fit in 360px */
+  .home .site-header nav { gap: 0; }
+  .home .site-header nav a { min-width: 40px; padding-inline: 6px; text-align: center; }
+  .home .site-header .toggle { min-width: 40px; }
+  .home .footer-line nav { gap: 4px; margin-inline: -10px; }
+  .home .footer-line nav a { min-width: 40px; padding-inline: 10px; text-align: center; }
+  .film-bar button { min-width: 40px; min-height: 40px; }
 }
 
 #wave.grab, .lab-wave.grab { cursor: grab; }
