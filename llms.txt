@@ -2,11 +2,11 @@
 
 > Personal site of Isaac Yong (용이삭, GitHub NaNIsaac), M.S. student in physics, Sogang University (CUPT Lab). Works on scattering and diffraction physics, the inverse problems of recovering structure from measured data (phase retrieval, parameter estimation, identifiability), and scientific software. The experimental work is X-ray: reflectivity, diffraction, coherent diffraction imaging and time-resolved XFEL diffraction.
 
-The site is static (GitHub Pages, Jekyll for the notes). The home page goes from the research fields and the way of working to the X-ray experiments, then three case studies that each show a real output of the code (dynamical diffraction with TraTT, phase retrieval with QoraPhase, thin-film reflectivity with ReflectoLearn and XRefine; all on simulated data, and labelled so), the research software with its status, talks and posters, and links to upstream pull requests.
+The site is static (GitHub Pages, Jekyll for the notes). The home page is a personal introduction: who he is and what he works on, then research (the X-ray experiments and three current projects, each with a real output of the code: dynamical diffraction with TraTT, phase retrieval with QoraPhase, thin-film reflectivity with ReflectoLearn and XRefine; all on simulated data, and labelled so), the software he has made, talks and awards, notes, upstream pull requests and contact.
 
 ## Pages
 
-- [Home](https://nanisaac.github.io/): research fields, X-ray experiments, case studies, software, talks, recent notes and upstream pull requests
+- [Home](https://nanisaac.github.io/): introduction, research, software, talks and awards, recent notes, upstream pull requests and contact
 - [Lab](https://nanisaac.github.io/lab/): ripple tank and Fourier bench; draw an aperture, see its far field, filter the spectrum
 - [Tools](https://nanisaac.github.io/tools/): beamline arithmetic: energy and wavelength, Bragg angle, q and d-spacing, beam footprint, transmission
 - [Notes](https://nanisaac.github.io/notes/): short notes on X-ray physics and scientific software

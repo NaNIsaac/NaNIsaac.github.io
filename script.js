@@ -51,16 +51,6 @@ if (langButton) {
   if (store.get('isaac-lang') === 'ko') setLang('ko');
 }
 
-// Entrances: sections rise in once as they enter. Without script (or with reduced motion) everything is simply shown.
-const revealed = document.querySelectorAll('.reveal, .shutter');
-if (revealed.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('js');
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -12% 0px' });
-  revealed.forEach((el) => io.observe(el));
-}
-
 const yearEl = document.querySelector('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 

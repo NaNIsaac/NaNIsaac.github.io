@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e8e8e3">
-  <meta name="description" content="Isaac Yong (용이삭, NaNIsaac on GitHub), physicist: scattering and diffraction, inverse problems and scientific software, grounded in X-ray experiments at synchrotron and XFEL beamlines.">
+  <meta name="description" content="Isaac Yong (용이삭, NaNIsaac on GitHub), physics graduate student at Sogang University: X-ray scattering and diffraction, phase retrieval and other inverse problems, and the research software that goes with them.">
   <meta name="author" content="Isaac Yong (용이삭)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Isaac Yong (NaNIsaac)">
-  <meta property="og:title" content="Isaac Yong (NaNIsaac) — Scattering, Diffraction and Scientific Software">
-  <meta property="og:description" content="Forward models, inverse problems and research software for scattering and diffraction, tested on X-ray experiments.">
+  <meta property="og:title" content="Isaac Yong (NaNIsaac)">
+  <meta property="og:description" content="Physics graduate student at Sogang University working on X-ray scattering and diffraction, inverse problems and research software.">
   <meta property="og:url" content="https://nanisaac.github.io/">
   <meta property="og:image" content="https://nanisaac.github.io/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,145 +18,116 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=wave-touch">
+  <link rel="stylesheet" href="style.css?v=personal">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://nanisaac.github.io/#profile","url":"https://nanisaac.github.io/","mainEntity":{"@type":"Person","@id":"https://nanisaac.github.io/#person","name":"Isaac Yong","alternateName":["용이삭","NaNIsaac"],"url":"https://nanisaac.github.io/","sameAs":["https://github.com/NaNIsaac","https://blog.naver.com/sjbpepper"],"affiliation":{"@type":"CollegeOrUniversity","name":"Sogang University"},"knowsAbout":["Scattering","X-ray diffraction","Dynamical diffraction","X-ray reflectivity","Coherent diffraction imaging","Phase retrieval","Inverse problems","Scientific computing"]}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://nanisaac.github.io/#website","name":"Isaac Yong","alternateName":["NaNIsaac","용이삭"],"url":"https://nanisaac.github.io/","publisher":{"@id":"https://nanisaac.github.io/#person"}}</script>
-  <title>Isaac Yong (NaNIsaac) — scattering, diffraction and scientific software</title>
+  <title>Isaac Yong (NaNIsaac)</title>
 </head>
-<body>
+<body class="home">
   <script>let t; try { t = localStorage.getItem('isaac-theme'); } catch {} if ((t ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.body.classList.add('dark');</script>
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-        <header class="site-header">
-          <a class="brand" href="#top" data-ko="용이삭">Isaac Yong</a>
-          <nav aria-label="Main" data-ko-label="주 메뉴">
-            <a href="#research" data-ko="연구">Research</a>
-            <a class="wide" href="notes/" data-ko="노트">Notes</a>
-            <a class="wide" href="lab/" data-ko="체험">Lab</a>
-            <a href="tools/" data-ko="계산기">Tools</a>
-            <a href="#contact" data-ko="연락">Contact</a>
-            <button class="toggle" id="lang" aria-label="Switch language">한</button>
-            <button class="toggle" id="theme" aria-label="Toggle theme">Dark</button>
-          </nav>
-        </header>
-      <div class="hero-stage">
-      <div class="hero-copy">
-        <h1 id="hero-title"><span data-ko="산란과 회절로">Scattering and diffraction,</span> <span class="soft" data-ko="물질을 이해합니다">from waves to structure.</span></h1>
-        <div class="hero-lead">
-        <p class="hero-text" data-ko="X선이 만들어 내는 회절 무늬를 연구하고, 측정 데이터에서 물질의 구조와 물성을 추론하는 방법을 개발합니다.">I study X-ray scattering and diffraction, developing ways to infer material structure and properties from measured data.</p>
-        <div class="hero-actions">
-          <a class="button" href="#research" data-ko="연구 보기">See the research</a>
-          <button class="quiet" id="pause">Pause</button>
-        </div>
-        </div>
-      </div>
-      <div class="film">
-        <canvas id="wave" role="img" aria-label="Live 2D wave simulation: ripples pass a double slit and the film on the right records the fringes. Move or click to make ripples." data-ko-label="실시간 2차원 파동 시뮬레이션입니다. 파동이 이중 슬릿을 지나면 오른쪽 필름에 간섭 무늬가 기록됩니다. 마우스를 움직이거나 클릭하면 파동이 생깁니다."></canvas>
-        <div class="film-bar">
-          <a class="film-button" href="lab/" data-ko="체험 페이지 →">Open the lab →</a>
-          <p class="hint" id="hint"><span class="on-hover" data-ko="마우스를 움직이거나 클릭하면 파동이 생깁니다.">Move or click to make ripples.</span><span class="on-touch" data-ko="화면을 누르면 파동이 생깁니다.">Tap to make ripples.</span></p>
-        </div>
-      </div>
-      </div>
-    </section>
-
-    <nav class="home-directory wrap" aria-label="Explore the site" data-ko-label="사이트 둘러보기">
-      <span class="directory-heading" data-ko="바로 가기">Explore</span>
-      <a href="#tratt" data-ko="회절 연구">Diffraction research</a>
-      <a href="#phase" data-ko="위상 복원">Phase retrieval</a>
-      <a href="#measure" data-ko="XRR 역문제">XRR inverse problems</a>
-      <a href="lab/" data-ko="실험 체험">Interactive lab</a>
-      <a href="tools/" data-ko="계산 도구">Calculators</a>
+  <header class="site-header">
+    <a class="brand" href="#top" data-ko="용이삭">Isaac Yong</a>
+    <nav aria-label="Main" data-ko-label="주 메뉴">
+      <a href="#research" data-ko="연구">Research</a>
+      <a class="wide" href="notes/" data-ko="노트">Notes</a>
+      <a class="wide" href="lab/" data-ko="체험">Lab</a>
+      <a href="tools/" data-ko="계산기">Tools</a>
+      <a href="#contact" data-ko="연락">Contact</a>
+      <button class="toggle" id="lang" aria-label="Switch language">한</button>
+      <button class="toggle" id="theme" aria-label="Toggle theme">Dark</button>
     </nav>
+  </header>
 
-    <section class="section wrap" id="research" aria-label="Research" data-ko-label="연구 분야">
-      <div class="intro reveal">
-        <div class="research-overview">
-          <p class="research-kicker" data-ko="RESEARCH / 연구 접근법">RESEARCH / APPROACH</p>
-          <h2 class="research-overview-title" data-ko="측정에서 구조까지">From measurement to structure</h2>
-          <p class="intro-lead" data-ko="산란과 회절의 물리 모델을 세우고, 수치 계산으로 예측한 결과를 실험 데이터와 비교합니다. 측정값이 물질의 구조를 얼마나 정확하고 유일하게 결정하는지도 연구합니다.">I model scattering and diffraction, compute their predictions and compare them with experimental data. I also examine how accurately and uniquely the measurements determine structure.</p>
-          <div class="intro-cols" aria-label="Research approach" data-ko-label="연구 접근법">
-            <p data-ko="<b>01 · 물리 모델링</b> 산란과 회절 현상을 수식과 시뮬레이션으로 기술합니다."><b>01 · Physical modelling</b> Describe scattering and diffraction through equations and simulation.</p>
-            <p data-ko="<b>02 · 역문제</b> 회절·반사율 데이터에서 구조를 추정하고 식별가능성을 분석합니다."><b>02 · Inverse problems</b> Infer structure from diffraction and reflectivity, and study identifiability.</p>
-            <p data-ko="<b>03 · 실험 데이터 분석</b> 가속기에서 얻은 측정 데이터를 처리하고 물리 모델과 비교합니다."><b>03 · Experimental data</b> Process accelerator measurements and test them against physical models.</p>
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="name">
+      <div class="intro-text">
+        <h1 id="name" data-ko="용이삭">Isaac Yong</h1>
+        <p class="aka" data-ko="Isaac Yong, GitHub에서는 NaNIsaac">용이삭, NaNIsaac on GitHub</p>
+        <p data-ko="서강대학교에서 물리학 석사과정을 밟고 있고, CUPT 연구실에 있습니다. X선이 물질에서 어떻게 산란하고 회절하는지, 그리고 측정한 무늬 하나가 그 무늬를 만든 구조를 얼마나 알려 줄 수 있는지를 공부합니다.">I'm a master's student in physics at Sogang University, in the CUPT Lab. I study how X-rays scatter and diffract, and how much a measured pattern can tell you about the structure that made it.</p>
+        <p data-ko="실험은 방사광가속기와 X선 자유전자레이저(XFEL) 빔라인에서 합니다. 박막의 반사율, 결정 회절, 결맞음 회절 영상, PAL-XFEL의 시간분해 회절을 다뤄 왔고, 제가 짠 코드는 대부분 이 실험들에 필요해서 시작했습니다.">My experiments are at synchrotron and X-ray free-electron laser beamlines: thin-film reflectivity, crystal diffraction, coherent diffraction imaging and time-resolved diffraction at PAL-XFEL. Most of the code I write started because one of those experiments needed it.</p>
+        <p data-ko="이 페이지에는 연구, 만든 소프트웨어, 발표 기록과 연락처를 모았습니다. 공부하며 알게 된 것은 <a href=&quot;notes/&quot;>노트</a>에 짧게 적고, 직접 만져 볼 수 있는 시뮬레이션은 <a href=&quot;lab/&quot;>체험</a> 페이지에, 빔라인에서 쓰는 계산기는 <a href=&quot;tools/&quot;>계산기</a> 페이지에 두었습니다.">This page has my research, the software I've made, talks and how to reach me. I also write short <a href="notes/">notes</a>, keep a <a href="lab/">lab</a> of small simulations you can play with, and a page of <a href="tools/">beamline calculators</a>.</p>
+      </div>
+      <figure class="intro-figure">
+        <div class="film">
+          <canvas id="wave" role="img" aria-label="Live 2D wave simulation: ripples pass a double slit and the film on the right records the fringes. Move or click to make ripples." data-ko-label="실시간 2차원 파동 시뮬레이션입니다. 파동이 이중 슬릿을 지나면 오른쪽 필름에 간섭 무늬가 기록됩니다. 마우스를 움직이거나 클릭하면 파동이 생깁니다."></canvas>
+          <div class="film-bar">
+            <p class="hint" id="hint"><span class="on-hover" data-ko="움직이거나 클릭해 보세요">Move or click</span><span class="on-touch" data-ko="눌러 보세요">Tap it</span></p>
+            <button class="quiet" id="pause">Pause</button>
           </div>
         </div>
-        <figure class="intro-figure shutter">
-          <img src="assets/img/workshop-xrr-talk.jpg" width="990" height="990" alt="Isaac presenting a talk titled AI based XRR Fitting with neural network at the Spring 2025 CUPT Workshop, standing beside the projected title slide in a lecture room. Audience faces are blurred." data-ko-alt="2025년 봄 CUPT 워크숍 강의실에서 AI based XRR Fitting with neural network라는 제목의 발표 화면 옆에 서서 발표하는 용이삭. 청중의 얼굴은 흐리게 처리했습니다.">
-          <figcaption data-ko="2025년 봄 CUPT 워크숍에서 신경망을 이용한 XRR 피팅을 발표하는 모습">Talking about neural-network XRR fitting at the Spring 2025 CUPT Workshop.</figcaption>
-        </figure>
-      </div>
+        <figcaption data-ko="브라우저에서 돌아가는 이중 슬릿입니다. 2차원 파동 방정식을 직접 풀고, 오른쪽 띠는 도착한 세기를 쌓아 간섭 무늬를 기록하는 필름입니다. 원리는 <a href=&quot;notes/2026/10/how-the-hero-wave-works/&quot;>노트</a>에 적었고, 더 만져 볼 수 있는 판은 <a href=&quot;lab/&quot;>체험</a> 페이지에 있습니다.">A double slit running in your browser: a small solver for the 2D wave equation, with a strip of film on the right that records the fringes. <a href="notes/2026/10/how-the-hero-wave-works/">How it works</a>; a version with more to move is in the <a href="lab/">lab</a>.</figcaption>
+      </figure>
     </section>
 
-    <section class="section work" id="experience" aria-labelledby="experience-title">
-      <div class="col reveal">
-        <h2 id="experience-title" data-ko="실험은 X선으로 합니다">In the lab, the waves are X-rays.</h2>
-        <p class="col-lead" data-ko="연구 주제는 산란과 회절 전반이지만, 직접 참여한 실험은 모두 X선 실험입니다. 방사광가속기와 X선 자유전자레이저(XFEL)의 빔타임에 참여하고, 측정한 데이터를 분석합니다. 아래 소프트웨어 대부분은 이 실험들에서 필요해서 만들기 시작했습니다.">The questions are about scattering and diffraction in general; the experiments I take part in are X-ray experiments, at synchrotron and X-ray free-electron laser beamlines, and the analysis that follows them. Most of the software further down started because one of these experiments needed it.</p>
-        <div class="rows">
-          <div class="row"><strong data-ko="X선 반사율(XRR)<span>반사율 곡선에서 박막의 두께, 계면 거칠기, 밀도를 구하는 측정과 피팅</span>">X-ray reflectivity (XRR)<span>Thin-film thickness, interface roughness and density from the specular reflectivity curve: measurement and fitting.</span></strong></div>
-          <div class="row"><strong data-ko="X선 회절(XRD)<span>Bragg·Laue 배치의 회절과 결정 구조, 격자 변형 분석</span>">X-ray diffraction (XRD)<span>Bragg and Laue geometry; crystal structure and lattice strain.</span></strong></div>
-          <div class="row"><strong data-ko="결맞음 회절 영상(CDI, Bragg CDI)<span>결맞음 X선 빔라인에서의 측정과 위상 복원</span>">Coherent diffraction imaging (CDI, Bragg CDI)<span>Measurement at a coherent X-ray beamline, then phase retrieval.</span></strong></div>
-          <div class="row"><strong data-ko="XFEL 시간분해 회절<span>PAL-XFEL 펌프-프로브 실험 데이터의 정리와 분석</span>">Time-resolved diffraction at an XFEL<span>Pump-probe data from PAL-XFEL, and its reduction and analysis.</span></strong></div>
+    <section class="part" id="research" aria-labelledby="research-title">
+      <h2 id="research-title" data-ko="연구">Research</h2>
+      <div class="part-body">
+        <div class="research-lead">
+          <div>
+            <p data-ko="산란과 회절의 물리를 식으로 세우고, 그 식이 예측하는 것을 계산해 실험 데이터와 비교합니다. 그다음에는 측정값이 구조를 얼마나 정확하게, 또 하나로 정해 주는지를 따집니다. 제가 참여하는 실험은 모두 X선 실험입니다.">I write down the physics of scattering and diffraction, compute what it predicts and compare that with data. Then I ask how accurately, and how uniquely, the measurement fixes the structure. The experiments I take part in are all X-ray experiments:</p>
+            <div class="rows">
+              <div class="row"><strong data-ko="X선 반사율(XRR)<span>반사율 곡선에서 박막의 두께, 계면 거칠기, 밀도를 구하는 측정과 피팅</span>">X-ray reflectivity (XRR)<span>Thin-film thickness, interface roughness and density from the specular reflectivity curve: measurement and fitting.</span></strong></div>
+              <div class="row"><strong data-ko="X선 회절(XRD)<span>Bragg·Laue 배치의 회절과 결정 구조, 격자 변형 분석</span>">X-ray diffraction (XRD)<span>Bragg and Laue geometry; crystal structure and lattice strain.</span></strong></div>
+              <div class="row"><strong data-ko="결맞음 회절 영상(CDI, Bragg CDI)<span>결맞음 X선 빔라인에서의 측정과 위상 복원</span>">Coherent diffraction imaging (CDI, Bragg CDI)<span>Measurement at a coherent X-ray beamline, then phase retrieval.</span></strong></div>
+              <div class="row"><strong data-ko="XFEL 시간분해 회절<span>PAL-XFEL 펌프-프로브 실험 데이터의 정리와 분석</span>">Time-resolved diffraction at an XFEL<span>Pump-probe data from PAL-XFEL, and its reduction and analysis.</span></strong></div>
+            </div>
+          </div>
+          <figure class="side-figure">
+            <img src="assets/img/beamline-9c-control.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Four people seen from behind at the control desk of the 9C Coherent X-ray beamline, facing monitors under an electronics rack; a sign on the green hutch wall reads BEAM ON." data-ko-alt="9C Coherent X선 빔라인 제어 책상 앞에 앉은 네 사람의 뒷모습. 전자 장비 랙 아래 모니터를 보고 있고, 초록색 hutch 벽에 BEAM ON 표시가 있습니다.">
+            <figcaption data-ko="포항가속기연구소 9C Coherent 빔라인 제어실에서 빔타임을 진행하는 모습">Beamtime at the 9C Coherent beamline, Pohang Light Source.</figcaption>
+          </figure>
         </div>
-        <p class="fineprint" data-ko="아래 세 사례의 영상은 모두 시뮬레이션 데이터로 만들었으며, 각 캡션에 그렇게 밝혀 두었습니다.">The three cases below are shown on simulated data, and each caption says so.</p>
+
+        <p class="projects-lead" data-ko="지금 붙들고 있는 일은 세 가지입니다. 셋 다 시뮬레이션 데이터로 보여 드리고, 캡션마다 그렇다고 적어 두었습니다.">Three things I'm working on now. All three are shown on simulated data, and each caption says so.</p>
+
+        <article class="project" id="tratt" aria-labelledby="tratt-title">
+          <div class="project-text">
+            <h3 id="tratt-title" data-ko="음향파가 결정을 지나는 동안 생기는 위성 피크">Bragg satellites while the sound is still crossing</h3>
+            <p data-ko="결정 표면에서 GHz 대역의 음향파가 들어가면 격자가 주기적으로 변형되고, X선 rocking curve에는 원래의 Bragg 피크 옆에 위성 피크가 나타납니다. 음향파가 결정 전체를 채운 뒤의 위성 피크는 교과서에 나오지만, 파면이 아직 결정을 지나는 동안 위성 피크가 어떻게 생겨나는지는 따로 다루지 않습니다.">When a GHz sound wave enters a crystal from its surface, it strains the lattice periodically, and the X-ray rocking curve grows satellite peaks beside the Bragg peak. Once the sound fills the crystal the satellites are textbook material; how they form while the wavefront is still crossing is not.</p>
+            <p data-ko="이 과정을 시간에 따라 변하는 2빔 Takagi–Taupin 방정식으로 계산하려고 <a href=&quot;https://github.com/NaNIsaac-Research/TraTT&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>TraTT</a>를 만들었습니다. 계산해 보니 n차 위성 피크의 세기는 음향파가 채운 깊이로 정해지고, 맞춤 변수 없이 Laue 배치에서는 sin², Bragg 배치에서는 몇 % 안에서 tanh² 꼴을 따릅니다. 그래서 위성 피크마다 처음 최대가 되는 시각이 다릅니다. 솔버는 음향파가 없을 때의 해석해, 그리고 독립적인 Floquet 풀이와 비교하는 테스트로 검증했습니다.">I wrote <a href="https://github.com/NaNIsaac-Research/TraTT" target="_blank" rel="noopener noreferrer">TraTT</a> to compute this with time-dependent two-beam Takagi–Taupin equations. Satellite n keeps time by the depth the sound has filled: sin² in Laue geometry and, to within a few percent, tanh² in Bragg, with no fitted parameter. So each satellite reaches its first maximum at its own time. The solver is tested against the closed-form solutions without sound and against an independent Floquet solver.</p>
+            <p class="fineprint" data-ko="현재 상태: 오픈소스 솔버(PyPI tratt 0.1, 알파). 2026년 한국물리학회 가을 학술대회 포스터 P2.17로 발표했습니다. 계산 결과이며 아직 실험과 비교하지 않았고, 논문은 준비 중인 초안 단계입니다.">Status: open-source solver (PyPI tratt 0.1, alpha); poster P2.17 at the KPS 2026 Fall Meeting. Calculation results, not yet compared with an experiment; the paper is an unsubmitted draft.</p>
+          </div>
+          <figure class="project-figure">
+            <video class="fit-video" src="assets/tratt-satellites.mp4" poster="assets/tratt-satellites.png" muted loop playsinline preload="none" width="960" height="540" aria-label="Before the sound, a crystal and one Bragg peak. A laser pulse sends a sound wave into the crystal; behind its front the lattice is bent periodically, and the X-ray rocking curve grows satellites 1 to 3, each reaching its first maximum at its own time. The movie ends on the centre intensity of each satellite against time, the full calculation beside the formation law." data-ko-label="음파가 들어오기 전의 결정과 Bragg 피크 하나. 레이저 펄스가 결정 안으로 음파를 보내면 파면 뒤의 격자가 주기적으로 휘고, X선 rocking curve에 1차부터 3차까지의 위성 피크가 각자 다른 시각에 처음 최대가 됩니다. 영상은 위성 피크마다 중심 세기를 시간에 따라 그린 그래프로 끝나며, 전체 계산과 형성 법칙을 나란히 보여 줍니다."></video>
+            <p class="video-cue" data-cues='[{"t":0,"en":"Before the sound, X-rays pass through the crystal and the rocking curve has one peak.","ko":"음파가 들어오기 전에는 rocking curve에 Bragg 피크 하나만 보입니다."},{"t":2,"en":"A laser pulse sends sound into the crystal; behind the front the lattice bends periodically.","ko":"레이저 펄스가 결정 안으로 음파를 보냅니다. 파면이 지나간 곳에서는 격자가 주기적으로 휘어집니다."},{"t":5,"en":"Satellites grow beside the peak, each on its own clock: n = 2 first, then 1, then 3.","ko":"위성 피크마다 최대 강도에 이르는 시각이 다릅니다. 이 조건에서는 2차 위성 피크가 가장 먼저 최대가 되고, 1차와 3차가 뒤따릅니다."},{"t":13,"en":"When a satellite peaks is set by the sound amplitude, the Pendellösung length and the speed of sound, not by the crystal thickness.","ko":"위성 피크가 최대가 되는 시각은 음파의 진폭, Pendellösung 길이, 음속으로 정해지며 결정 두께와는 관계가 없습니다."}]'></p>
+            <figcaption class="fit-caption" data-ko="측정값이 아니라 시뮬레이션입니다. 모든 프레임을 Laue 배치의 Takagi–Taupin 방정식으로 계산했습니다(S = 3, α = 3, 결정 두께는 음향 파장의 60배, TraTT 연구 노트 Entry 24). 2차, 1차, 3차 위성 피크는 음파가 결정을 통과하는 시간의 0.34, 0.49, 0.54 지점에서 처음 최대가 되며, sin²(πα|J<sub>n</sub>(S)|t)로 예측한 시각과 같습니다.">Simulated, not measured: full Takagi–Taupin in Laue geometry at every frame (S = 3, α = 3, 60 acoustic wavelengths across the crystal; TraTT notebook Entry 24). Satellites 2, 1 and 3 first peak at 0.34, 0.49 and 0.54 of the transit time, where sin²(πα|J<sub>n</sub>(S)|t) puts them.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project" id="phase" aria-labelledby="phase-title">
+          <div class="project-text">
+            <h3 id="phase-title" data-ko="결맞음 회절의 위상 복원">Phase retrieval for coherent diffraction</h3>
+            <p data-ko="결맞음 X선 회절에서 검출기는 회절파의 세기만 기록하고 위상은 잃어버립니다. <a href=&quot;https://github.com/NaNIsaac/QoraPhase&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>QoraPhase</a>는 세기 정보만으로 복소 물체를 되찾으려고 JAX로 만든 위상 복원 프레임워크입니다. 영상에서는 물체가 놓일 영역(support)을 미리 주지 않고 데이터에서 찾았고, 무작위 초기값 네 개가 가장 잘 일치한 결과를 보여 줍니다. Bragg CDI에서는 복원한 위상이 나노 결정 안의 격자 변위를 뜻하며, 이를 변형 지도로 바꾸는 기하 변환은 QoraPhase 밖의 별도 단계입니다.">In coherent diffraction the detector keeps the intensity of the far field and loses its phase. <a href="https://github.com/NaNIsaac/QoraPhase" target="_blank" rel="noopener noreferrer">QoraPhase</a> is my JAX framework for getting the complex object back from the intensity alone. In the movie the support is found from the data, and the run shown is the one four random starts agree on most. In Bragg CDI the recovered phase is the lattice displacement inside a nanocrystal; turning it into a strain map is a separate geometry step outside QoraPhase.</p>
+            <p data-ko="같은 원리를 손으로 해 볼 수 있게 <a href=&quot;lab/#fourier&quot;>체험 페이지에 푸리에 벤치</a>를 만들어 두었습니다.">The same idea, by hand: the <a href="lab/#fourier">Fourier bench in the lab</a>.</p>
+            <p class="fineprint" data-ko="현재 상태: 오픈소스 프레임워크(PyPI qoraphase 0.2). 원점·마스크·support 규약을 API에 명시했고, 시뮬레이션 데이터로 노이즈 한계까지 복원되는지 테스트합니다. 측정한 BCDI 데이터에 대한 검증은 아직 진행 중입니다.">Status: open-source framework (PyPI qoraphase 0.2), with origin, mask and support conventions written into the API and end-to-end tests on simulated data down to the noise floor. Validation on measured BCDI scans is still in progress.</p>
+          </div>
+          <figure class="project-figure">
+            <video class="fit-video" src="assets/qoraphase-bcdi-3d.mp4" poster="assets/qoraphase-bcdi-3d.png" muted loop playsinline preload="none" width="960" height="540" aria-label="A simulated BCDI measurement and its reconstruction. X-rays hit a faceted crystal and the detector records one frame per rocking angle; the 61 frames stack into a 3D intensity which, moved to the lab frame, shows a streak along each facet normal. QoraPhase then recovers the particle from a random start, drawn as a surface coloured by phase, and the movie ends with it beside the true particle." data-ko-label="시뮬레이션한 BCDI 측정과 재구성. 결정면이 있는 결정에 X선을 비추고 rocking 각도마다 검출기 영상을 한 장씩 기록합니다. 61장을 쌓은 3차원 강도를 실험실 좌표로 옮기면 결정면마다 수직 방향으로 줄무늬가 보입니다. 이어서 QoraPhase가 무작위 초기값에서 입자를 복원하며, 표면은 위상에 따라 색을 입혔습니다. 마지막에 실제 입자와 나란히 보여 줍니다."></video>
+            <p class="video-cue" data-cues='[{"t":0,"en":"X-rays hit one crystal. As it is rocked, the detector records one frame per angle.","ko":"결정 하나에 X선을 비추고, 결정을 조금씩 돌려 가며 각도마다 회절 무늬를 한 장씩 기록합니다."},{"t":2.75,"en":"Stacked, the 61 frames form a 3D intensity. Its phase is not recorded.","ko":"61장을 쌓으면 3차원 강도 분포가 되지만, 위상은 기록되지 않습니다."},{"t":6.5,"en":"In reciprocal space each flat facet throws a streak; the fringe spacing gives the size.","ko":"역공간에서는 평평한 결정면마다 줄무늬가 뻗어 나오고, 무늬 간격에서 입자의 크기를 알 수 있습니다."},{"t":9.75,"en":"QoraPhase recovers the lost phase from a random start: shape and strain together.","ko":"QoraPhase가 무작위 초기값에서 출발해 잃어버린 위상을 복원합니다. 입자의 모양과 변형이 함께 드러납니다."},{"t":18,"en":"Beside the true particle, the phase is off by 0.15 rad.","ko":"실제 입자와 비교하면 위상 오차는 0.15 rad입니다."}]'></p>
+            <figcaption class="fit-caption" data-ko="측정이 아닌 시뮬레이션 BCDI입니다. 결정면 15개로 둘러싸인 350 nm 입자에 변형을 주고, rocking 각도 61개에서 광자 노이즈가 섞인 회절 무늬를 만들었습니다(피크 10<sup>6</sup> count). QoraPhase 0.2.0으로 support를 주지 않고 무작위 초기값 네 개에서 각각 재구성했으며, 영상은 그 결과들이 서로 일치하는 해입니다. 표면의 색은 위상, 곧 Bragg 벡터 방향의 격자 변위를 나타냅니다. 실제 입자와 비교한 최종 위상 오차는 0.15 rad입니다.">Simulated BCDI, not measured: a strained 350 nm particle bounded by 15 facets, 61 rocking frames with photon noise (10<sup>6</sup> counts at the peak). QoraPhase 0.2.0 reconstructs it from four random starts with no support given; the run shown is the one they agree on. Surface colour is the phase, the lattice displacement along the Bragg vector. Final phase error 0.15 rad against the truth.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project" id="measure" aria-labelledby="measure-title">
+          <div class="project-text">
+            <h3 id="measure-title" data-ko="반사율 곡선 하나로 알 수 있는 것">What one reflectivity curve can tell you</h3>
+            <p data-ko="박막에서 반사된 X선의 세기를 각도에 따라 재면 Kiessig 무늬라는 간섭 무늬가 나타납니다. 무늬 간격에서 두께를(Δq ≈ 2π/t), 곡선이 떨어지는 빠르기에서 계면 거칠기를 읽을 수 있습니다. 측정한 곡선에서 박막 구조를 거꾸로 구하는 일은 전형적인 역문제입니다.">A thin film writes its thickness into the X-ray reflectivity as Kiessig fringes, Δq ≈ 2π/t, and its interface roughness into how fast the curve falls away. Reading the film back out of a measured curve is an inverse problem.</p>
+            <p data-ko="<a href=&quot;https://github.com/NaNIsaac-Research/ReflectoLearn&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>ReflectoLearn</a>과 그 전에 만든 XRefine은 신경망으로 첫 추정값을 얻고, 같은 물리 모델(Abeles 방법)로 피팅을 마무리합니다. 영상은 XRefine이 학습한 뒤 자기 추정값에서 출발해 피팅하는 과정입니다."><a href="https://github.com/NaNIsaac-Research/ReflectoLearn" target="_blank" rel="noopener noreferrer">ReflectoLearn</a>, and XRefine before it, hand the problem to a neural network for a first guess, then fit through the same Abeles model. The movie is XRefine learning, then refining its own guess into a fit.</p>
+            <p data-ko="곡선 하나가 답을 어디까지 정해 주는지도 알고 싶었습니다. 시뮬레이션한 단일 박막 세 종류는 피팅 범위 안에서 식별 가능했고, 잘못된 답의 대부분은 모델이 아니라 최적화가 실패한 경우였습니다. Fisher 정보로 어떤 피팅이 실패할지 미리 알 수 있는지는 아직 결론을 내지 못했습니다. 확인한 결과와 열린 가설은 <a href=&quot;https://github.com/NaNIsaac-Research/ReflectoLearn/blob/main/docs/FINDINGS.md&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>결과 목록</a>에 나누어 적어 두었습니다.">I also wanted to know how much one curve can fix. On simulated data, three single films turned out identifiable within the fit bounds, and most wrong answers were optimiser failures rather than model errors. Whether Fisher information predicts which fits fail is still open. Checked results and open hypotheses are kept apart in its <a href="https://github.com/NaNIsaac-Research/ReflectoLearn/blob/main/docs/FINDINGS.md" target="_blank" rel="noopener noreferrer">findings index</a>.</p>
+            <p class="fineprint" data-ko="현재 상태: 연구 코드(0.1, PyPI 미배포). 시뮬레이션 데이터로만 검증했으며, 측정한 XRR 곡선에 대한 검증은 아직입니다.">Status: research code (0.1, not on PyPI), validated on simulated data only; measured XRR curves are not validated yet.</p>
+          </div>
+          <figure class="project-figure">
+            <video class="fit-video" src="assets/xrefine-training.mp4" poster="assets/xrefine-training.png" muted loop playsinline preload="none" width="960" height="600" aria-label="XRefine on one simulated reflectivity curve: the network's curve over 266 training epochs, then the refinement fitting it onto the target." data-ko-label="시뮬레이션한 반사율 곡선 하나에 대한 XRefine 실행. 266 epoch 동안 학습하며 바뀌는 신경망의 곡선과, 이어서 목표 곡선에 맞춰 가는 피팅 과정입니다."></video>
+            <figcaption class="fit-caption" data-ko="XRefine을 실제로 실행해 녹화한 영상입니다. XRefine은 ReflectoLearn보다 먼저 만든 물리 기반(physics-informed) 신경망입니다. GTX 1060에서 266 epoch 동안 학습한 뒤(early stopping), 같은 Abeles 모델을 쓰는 differential evolution으로 단계적으로 피팅합니다. 회색은 노이즈를 넣은 시뮬레이션 곡선, 검은 선은 모델 곡선입니다. 임계각 아래에서 세기가 줄어드는 것은 시료가 짧아 빔 일부가 시료 밖으로 벗어나기 때문입니다. 측정 데이터가 아닙니다.">Recorded from a real run of XRefine, an earlier physics-informed network, on a GTX 1060: 266 training epochs (early stopping), then its own staged refinement, differential evolution through the same Abeles model. Grey is one simulated curve with noise; ink is the model curve. The drop below the critical edge is the beam footprint on a short sample. Simulated, not measured.</figcaption>
+          </figure>
+        </article>
       </div>
-      <figure class="work-figure">
-        <img src="assets/img/beamline-9c-control.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Four people seen from behind at the control desk of the 9C Coherent X-ray beamline, facing monitors under an electronics rack; a sign on the green hutch wall reads BEAM ON." data-ko-alt="9C Coherent X선 빔라인 제어 책상 앞에 앉은 네 사람의 뒷모습. 전자 장비 랙 아래 모니터를 보고 있고, 초록색 hutch 벽에 BEAM ON 표시가 있습니다.">
-        <figcaption data-ko="포항가속기연구소 9C Coherent 빔라인 제어실에서 빔타임을 진행하는 모습">Beamtime at the 9C Coherent beamline, Pohang Light Source.</figcaption>
-      </figure>
     </section>
 
-    <section class="section wrap bench" id="tratt" aria-labelledby="tratt-title">
-      <div class="bench-copy reveal">
-        <p class="case-kicker" data-ko="사례 1 · 동역학 회절">Case 1 · Dynamical diffraction</p>
-        <h2 id="tratt-title" data-ko="음향 위성 피크가 생겨나는 과정">Each satellite grows on its own clock.</h2>
-        <p class="case-takeaway" data-ko="<b>핵심 결과</b> 음향 위성 피크의 최초 최대 시각이 위성 차수마다 달라집니다."><b>Key result</b> Acoustic satellites reach their first maxima at different times depending on order.</p>
-        <p data-ko="결정 표면에서 GHz 대역의 음향파가 들어가면 격자가 주기적으로 변형되고, X선 rocking curve에는 원래의 Bragg 피크 옆에 위성 피크가 나타납니다. 음향파가 결정 전체를 채운 뒤의 위성 피크는 교과서에서 다루지만, 파면이 아직 결정을 지나는 동안 위성 피크가 어떻게 생겨나는지는 따로 다루지 않습니다.">When a GHz sound wave enters a crystal from its surface, the lattice is strained periodically and the X-ray rocking curve grows satellite peaks beside the Bragg peak. Once the sound fills the crystal, the satellites are textbook; how they form while the wavefront is still crossing it is not.</p>
-        <p data-ko="<a href=&quot;https://github.com/NaNIsaac-Research/TraTT&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>TraTT</a>는 이 과정을 시간에 따라 변하는 2빔 Takagi–Taupin 방정식으로 계산하는 솔버입니다. 계산해 보면 n차 위성 피크의 세기는 음향파가 채운 깊이로 정해지고, 맞춤 변수 없이 Laue 배치에서는 sin², Bragg 배치에서는 몇 % 안에서 tanh² 꼴의 식을 따릅니다. 솔버는 음향파가 없을 때의 해석해, 독립적인 Floquet 풀이와 비교하는 테스트로 검증했습니다."><a href="https://github.com/NaNIsaac-Research/TraTT" target="_blank" rel="noopener noreferrer">TraTT</a> computes it with time-dependent two-beam Takagi–Taupin equations. Satellite n keeps time by the depth the sound has filled: sin² in Laue geometry and, to within a few percent, tanh² in Bragg, with no fitted parameter. The solver is tested against the closed-form solutions without sound and against an independent Floquet solver.</p>
-        <p class="fineprint" data-ko="현재 상태: 오픈소스 솔버(PyPI tratt 0.1, 알파). 2026년 한국물리학회 가을 학술대회 포스터 P2.17로 발표했습니다. 계산 결과이며 아직 실험과 비교하지 않았고, 논문은 준비 중인 초안 단계입니다.">Status: open-source solver (PyPI tratt 0.1, alpha); poster P2.17 at the KPS 2026 Fall Meeting. Calculation results, not yet compared with an experiment; the paper is an unsubmitted draft.</p>
-      </div>
-      <figure class="bench-figure">
-        <video class="fit-video" src="assets/tratt-satellites.mp4" poster="assets/tratt-satellites.png" muted loop playsinline preload="none" width="960" height="540" aria-label="Before the sound, a crystal and one Bragg peak. A laser pulse sends a sound wave into the crystal; behind its front the lattice is bent periodically, and the X-ray rocking curve grows satellites 1 to 3, each reaching its first maximum at its own time. The movie ends on the centre intensity of each satellite against time, the full calculation beside the formation law." data-ko-label="음파가 들어오기 전의 결정과 Bragg 피크 하나. 레이저 펄스가 결정 안으로 음파를 보내면 파면 뒤의 격자가 주기적으로 휘고, X선 rocking curve에 1차부터 3차까지의 위성 피크가 각자 다른 시각에 처음 최대가 됩니다. 영상은 위성 피크마다 중심 세기를 시간에 따라 그린 그래프로 끝나며, 전체 계산과 형성 법칙을 나란히 보여 줍니다."></video>
-        <p class="video-cue" data-cues='[{"t":0,"en":"Before the sound, X-rays pass through the crystal and the rocking curve has one peak.","ko":"음파가 들어오기 전에는 rocking curve에 Bragg 피크 하나만 보입니다."},{"t":2,"en":"A laser pulse sends sound into the crystal; behind the front the lattice bends periodically.","ko":"레이저 펄스가 결정 안으로 음파를 보냅니다. 파면이 지나간 곳에서는 격자가 주기적으로 휘어집니다."},{"t":5,"en":"Satellites grow beside the peak, each on its own clock: n = 2 first, then 1, then 3.","ko":"위성 피크마다 최대 강도에 이르는 시각이 다릅니다. 이 조건에서는 2차 위성 피크가 가장 먼저 최대가 되고, 1차와 3차가 뒤따릅니다."},{"t":13,"en":"When a satellite peaks is set by the sound amplitude, the Pendellösung length and the speed of sound, not by the crystal thickness.","ko":"위성 피크가 최대가 되는 시각은 음파의 진폭, Pendellösung 길이, 음속으로 정해지며 결정 두께와는 관계가 없습니다."}]'></p>
-        <figcaption class="fit-caption" data-ko="측정값이 아니라 시뮬레이션입니다. 모든 프레임을 Laue 배치의 Takagi–Taupin 방정식으로 계산했습니다(S = 3, α = 3, 결정 두께는 음향 파장의 60배, TraTT 연구 노트 Entry 24). 2차, 1차, 3차 위성 피크는 음파가 결정을 통과하는 시간의 0.34, 0.49, 0.54 지점에서 처음 최대가 되며, sin²(πα|J<sub>n</sub>(S)|t)로 예측한 시각과 같습니다.">Simulated, not measured: full Takagi–Taupin in Laue geometry at every frame (S = 3, α = 3, 60 acoustic wavelengths across the crystal; TraTT notebook Entry 24). Satellites 2, 1 and 3 first peak at 0.34, 0.49 and 0.54 of the transit time, where sin²(πα|J<sub>n</sub>(S)|t) puts them.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section wrap measure" id="phase" aria-labelledby="phase-title">
-      <figure class="measure-figure">
-        <video class="fit-video" src="assets/qoraphase-bcdi-3d.mp4" poster="assets/qoraphase-bcdi-3d.png" muted loop playsinline preload="none" width="960" height="540" aria-label="A simulated BCDI measurement and its reconstruction. X-rays hit a faceted crystal and the detector records one frame per rocking angle; the 61 frames stack into a 3D intensity which, moved to the lab frame, shows a streak along each facet normal. QoraPhase then recovers the particle from a random start, drawn as a surface coloured by phase, and the movie ends with it beside the true particle." data-ko-label="시뮬레이션한 BCDI 측정과 재구성. 결정면이 있는 결정에 X선을 비추고 rocking 각도마다 검출기 영상을 한 장씩 기록합니다. 61장을 쌓은 3차원 강도를 실험실 좌표로 옮기면 결정면마다 수직 방향으로 줄무늬가 보입니다. 이어서 QoraPhase가 무작위 초기값에서 입자를 복원하며, 표면은 위상에 따라 색을 입혔습니다. 마지막에 실제 입자와 나란히 보여 줍니다."></video>
-        <p class="video-cue" data-cues='[{"t":0,"en":"X-rays hit one crystal. As it is rocked, the detector records one frame per angle.","ko":"결정 하나에 X선을 비추고, 결정을 조금씩 돌려 가며 각도마다 회절 무늬를 한 장씩 기록합니다."},{"t":2.75,"en":"Stacked, the 61 frames form a 3D intensity. Its phase is not recorded.","ko":"61장을 쌓으면 3차원 강도 분포가 되지만, 위상은 기록되지 않습니다."},{"t":6.5,"en":"In reciprocal space each flat facet throws a streak; the fringe spacing gives the size.","ko":"역공간에서는 평평한 결정면마다 줄무늬가 뻗어 나오고, 무늬 간격에서 입자의 크기를 알 수 있습니다."},{"t":9.75,"en":"QoraPhase recovers the lost phase from a random start: shape and strain together.","ko":"QoraPhase가 무작위 초기값에서 출발해 잃어버린 위상을 복원합니다. 입자의 모양과 변형이 함께 드러납니다."},{"t":18,"en":"Beside the true particle, the phase is off by 0.15 rad.","ko":"실제 입자와 비교하면 위상 오차는 0.15 rad입니다."}]'></p>
-        <figcaption class="fit-caption" data-ko="측정이 아닌 시뮬레이션 BCDI입니다. 결정면 15개로 둘러싸인 350 nm 입자에 변형을 주고, rocking 각도 61개에서 광자 노이즈가 섞인 회절 무늬를 만들었습니다(피크 10<sup>6</sup> count). QoraPhase 0.2.0으로 support를 주지 않고 무작위 초기값 네 개에서 각각 재구성했으며, 영상은 그 결과들이 서로 일치하는 해입니다. 표면의 색은 위상, 곧 Bragg 벡터 방향의 격자 변위를 나타냅니다. 실제 입자와 비교한 최종 위상 오차는 0.15 rad입니다.">Simulated BCDI, not measured: a strained 350 nm particle bounded by 15 facets, 61 rocking frames with photon noise (10<sup>6</sup> counts at the peak). QoraPhase 0.2.0 reconstructs it from four random starts with no support given; the run shown is the one they agree on. Surface colour is the phase, the lattice displacement along the Bragg vector. Final phase error 0.15 rad against the truth.</figcaption>
-      </figure>
-      <div class="measure-copy reveal">
-        <p class="case-kicker" data-ko="사례 2 · 위상 복원">Case 2 · Phase retrieval</p>
-        <h2 id="phase-title" data-ko="결맞음 회절과 위상 복원">The detector keeps |F|² and loses the phase.</h2>
-        <p class="case-takeaway" data-ko="<b>핵심 결과</b> 시뮬레이션 BCDI 회절 강도에서 입자의 형상과 위상을 복원했습니다."><b>Key result</b> Reconstructed particle shape and phase from simulated BCDI intensity.</p>
-        <p data-ko="결맞음 X선 회절에서 검출기는 회절파의 세기만 기록하고 위상은 잃어버립니다. <a href=&quot;https://github.com/NaNIsaac/QoraPhase&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>QoraPhase</a>는 JAX로 만든 CDI 위상 복원 프레임워크로, 세기 정보만으로 복소 물체를 재구성합니다. 영상의 예에서는 물체가 놓일 영역(support)을 미리 정해 주지 않고 데이터에서 찾았습니다. Bragg CDI에서는 복원한 위상이 나노 결정 내부의 격자 변위를 나타내며, 이를 변형 지도로 바꾸는 기하 변환은 QoraPhase 밖의 별도 단계에서 합니다.">Coherent diffraction records only the intensity of the far field. <a href="https://github.com/NaNIsaac/QoraPhase" target="_blank" rel="noopener noreferrer">QoraPhase</a>, a JAX phase-retrieval framework for CDI, recovers the complex object from that intensity alone: here the run that four random starts agree on most, with the support found from the data. In Bragg CDI the recovered phase maps the lattice displacement inside a nanocrystal; turning it into a strain map is a separate geometry step outside QoraPhase.</p>
-        <p class="fineprint" data-ko="현재 상태: 오픈소스 프레임워크(PyPI qoraphase 0.2). 원점·마스크·support 규약을 API에 명시했고, 시뮬레이션 데이터로 노이즈 한계까지 복원되는지 테스트합니다. 측정한 BCDI 데이터에 대한 검증은 아직 진행 중입니다.">Status: open-source framework (PyPI qoraphase 0.2), with origin, mask and support conventions written into the API and end-to-end tests on simulated data down to the noise floor. Validation on measured BCDI scans is still in progress.</p>
-        <p><a class="text-link" href="lab/#fourier" data-ko="체험 페이지의 푸리에 벤치에서 직접 해 보기">Try it on the Fourier bench in the lab</a></p>
-      </div>
-    </section>
-
-    <section class="section wrap bench" id="measure" aria-labelledby="measure-title">
-      <div class="bench-copy reveal">
-        <p class="case-kicker" data-ko="사례 3 · 역문제">Case 3 · Inverse problem</p>
-        <h2 id="measure-title" data-ko="반사율 곡선에서 박막 구조 구하기">A film writes its thickness into fringes.</h2>
-        <p class="case-takeaway" data-ko="<b>핵심 결과</b> 시뮬레이션 단일 박막 세 종류에서 많은 잘못된 피팅은 모델의 비식별성보다 최적화 실패와 관련됐습니다."><b>Key result</b> For three simulated single films, many incorrect fits came from optimisation failure rather than non-identifiability.</p>
-        <p data-ko="박막에서 반사된 X선의 세기를 각도에 따라 측정하면 Kiessig 무늬라는 간섭 무늬가 나타납니다. 무늬 간격에서 두께를(Δq ≈ 2π/t), 곡선이 줄어드는 정도에서 계면 거칠기를 알 수 있습니다. 측정한 곡선에서 박막 구조를 거꾸로 구하는 일은 전형적인 역문제입니다.">A thin film writes its thickness into the X-ray reflectivity as Kiessig fringes, Δq ≈ 2π/t, and its interface roughness into how fast the curve falls away. Reading the film back out of a measured curve is an inverse problem.</p>
-        <p data-ko="<a href=&quot;https://github.com/NaNIsaac-Research/ReflectoLearn&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>ReflectoLearn</a>과 그보다 먼저 만든 XRefine은 이 역문제에 신경망을 적용합니다. 신경망이 첫 추정값을 내고, 같은 물리 모델(Abeles 방법)로 피팅을 마무리합니다. 영상은 XRefine이 학습한 뒤 자신의 추정값에서 출발해 피팅하는 과정입니다."><a href="https://github.com/NaNIsaac-Research/ReflectoLearn" target="_blank" rel="noopener noreferrer">ReflectoLearn</a> and the earlier XRefine hand that inverse problem to a neural network for a first guess, then fit through the same Abeles model. Here XRefine learns, then refines its own guess into a fit.</p>
-        <p data-ko="ReflectoLearn은 곡선 하나가 답을 어디까지 정할 수 있는지도 따집니다. 시뮬레이션한 단일 박막 세 종류는 피팅 범위 안에서 식별 가능하다는 것을 확인했고, 실패의 대부분은 모델이 아니라 최적화 문제였습니다. 반면 Fisher 정보로 피팅 실패를 미리 예측할 수 있는지는 아직 결론이 나지 않았습니다. 확인한 결과와 열린 가설은 <a href=&quot;https://github.com/NaNIsaac-Research/ReflectoLearn/blob/main/docs/FINDINGS.md&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>결과 목록</a>에 나누어 적어 두었습니다.">ReflectoLearn also asks how much one curve can fix. On simulated data, three single films turned out identifiable within the fit bounds, and most wrong answers were optimiser failures rather than model errors. Whether Fisher information predicts which fits fail is still unresolved. Checked results and open hypotheses are kept apart in its <a href="https://github.com/NaNIsaac-Research/ReflectoLearn/blob/main/docs/FINDINGS.md" target="_blank" rel="noopener noreferrer">findings index</a>.</p>
-        <p class="fineprint" data-ko="현재 상태: 연구 코드(0.1, PyPI 미배포). 시뮬레이션 데이터로만 검증했으며, 측정한 XRR 곡선에 대한 검증은 아직입니다.">Status: research code (0.1, not on PyPI), validated on simulated data only; measured XRR curves are not validated yet.</p>
-      </div>
-      <figure class="bench-figure">
-        <video class="fit-video" src="assets/xrefine-training.mp4" poster="assets/xrefine-training.png" muted loop playsinline preload="none" width="960" height="600" aria-label="XRefine on one simulated reflectivity curve: the network's curve over 266 training epochs, then the refinement fitting it onto the target." data-ko-label="시뮬레이션한 반사율 곡선 하나에 대한 XRefine 실행. 266 epoch 동안 학습하며 바뀌는 신경망의 곡선과, 이어서 목표 곡선에 맞춰 가는 피팅 과정입니다."></video>
-        <figcaption class="fit-caption" data-ko="XRefine을 실제로 실행해 녹화한 영상입니다. XRefine은 ReflectoLearn보다 먼저 만든 물리 기반(physics-informed) 신경망입니다. GTX 1060에서 266 epoch 동안 학습한 뒤(early stopping), 같은 Abeles 모델을 쓰는 differential evolution으로 단계적으로 피팅합니다. 회색은 노이즈를 넣은 시뮬레이션 곡선, 검은 선은 모델 곡선입니다. 임계각 아래에서 세기가 줄어드는 것은 시료가 짧아 빔 일부가 시료 밖으로 벗어나기 때문입니다. 측정 데이터가 아닙니다.">Recorded from a real run of XRefine, an earlier physics-informed network, on a GTX 1060: 266 training epochs (early stopping), then its own staged refinement, differential evolution through the same Abeles model. Grey is one simulated curve with noise; ink is the model curve. The drop below the critical edge is the beam footprint on a short sample. Simulated, not measured.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section work" id="work" aria-labelledby="work-title">
-      <div class="col reveal">
-        <h2 id="work-title" data-ko="연구용 소프트웨어">Research software</h2>
+    <section class="part" id="work" aria-labelledby="work-title">
+      <h2 id="work-title" data-ko="만든 것">Things I made</h2>
+      <div class="part-body">
+        <h3 class="group" data-ko="연구용 소프트웨어">Research software</h3>
         <ul class="ledger">
           <li><a href="https://github.com/NaNIsaac/QoraFlow" target="_blank" rel="noopener noreferrer"><strong>QoraFlow</strong><span class="kind">Python, HDF5</span><p data-ko="PAL-XFEL 펌프-프로브 측정의 검출기 영상을 시간에 따른 신호로 정리합니다.">Turning PAL-XFEL pump-probe detector frames into a time series.</p><p class="soft" data-ko="JUNGFRAU 영상, 레이저 on/off, QBPM 값을 HDF5에서 읽어 dark 보정, 세기 정규화, 지연 시간별 평균, ROI 세기와 무게중심 계산까지 합니다. Kim Jooheun(@paulpeterkim)이 2021–2023년에 작성한 XFEL_data를 다시 설계했습니다. 버전 0.1, 시뮬레이션 데이터로 검증합니다.">Reads JUNGFRAU frames, laser on/off flags and QBPM readings from PAL-XFEL HDF5 files, then dark subtraction, normalisation, delay averaging, ROI intensity and centre of mass. A refactor of the earlier XFEL_data code by Kim Jooheun (@paulpeterkim), 2021–2023. Version 0.1, validated on synthetic data.</p></a></li>
           <li><a href="https://github.com/NaNIsaac-Research/ReflectoLearn" target="_blank" rel="noopener noreferrer"><strong>ReflectoLearn</strong><span class="kind">Python, PyTorch</span><p data-ko="X선 반사율 곡선에서 박막의 두께, 거칠기, SLD를 추정합니다.">Reading film thickness, roughness and SLD straight from a reflectivity curve.</p><p class="soft" data-ko="미분 가능한 Abeles 전달행렬 시뮬레이터가 Poisson 노이즈, 분해능, 빔 footprint를 넣은 학습 곡선을 그때그때 만들고, 1D CNN이 매개변수를 예측한 뒤 같은 시뮬레이터로 피팅합니다. 데이터셋 파일이 따로 필요하지 않습니다. 버전 0.1, 시뮬레이션 데이터로만 검증했습니다.">A differentiable Abeles transfer-matrix simulator makes training curves on the fly, with Poisson noise, resolution smearing and beam footprint; a 1D CNN predicts the parameters and a fit through the same simulator refines them. No dataset files needed. Version 0.1, validated on synthetic data only.</p></a></li>
@@ -165,64 +136,85 @@
           <li><a href="https://github.com/NaNIsaac/QoraDFXM" target="_blank" rel="noopener noreferrer"><strong>QoraDFXM</strong><span class="kind">PySide6</span><p data-ko="암시야 X선 현미경(DFXM)의 검출기 영상을 분석합니다.">Dark-field X-ray microscopy (DFXM) detector-image analysis.</p><p class="soft" data-ko="고리 모양 신호에 타원을 맞추고 고리 프로파일을 구하는 순수 Python 엔진에, 명령줄 도구와 PySide6 데스크톱 앱을 함께 제공합니다. 버전 0.1, 시뮬레이션 데이터로 검증합니다.">A pure Python engine that fits ellipses to ring features and extracts ring profiles, with a headless CLI and a PySide6 desktop app. Version 0.1, validated on synthetic data.</p></a></li>
           <li><a href="https://xray.ooguy.com/" target="_blank" rel="noopener noreferrer"><strong>X-ray Toolkit</strong><span class="kind">ES5, offline</span><p data-ko="인터넷이 되지 않는 빔라인 제어실 PC에서도 쓸 수 있는 X선 계산기입니다.">Getting beamline numbers on a control-room PC with no internet.</p><p class="soft" data-ko="오프라인 X선 계산기 20여 종과 빔타임 기록 양식입니다. 서버나 외부 요청 없이 동작하며, 빔라인 PC의 CentOS 7 기본 브라우저(Firefox 60 ESR)에서도 돌아가도록 ES5로 작성했습니다. 계산 결과는 독립적인 식과 비교하는 테스트로 확인합니다.">About two dozen offline X-ray calculators and beamtime logbook templates. No server and no runtime fetches, written in ES5 so it runs on the CentOS 7 default browser, Firefox 60 ESR, in the hutch. Tests check the calculators against independent formulas.</p></a></li>
         </ul>
-        <h3 class="ledger-group" data-ko="일반 개발 도구">General developer tools</h3>
+        <h3 class="group" data-ko="이 사이트에 있는 것">On this site</h3>
+        <ul class="ledger">
+          <li><a href="lab/"><strong data-ko="체험">Lab</strong><span class="kind" data-ko="브라우저에서 계산">runs in the browser</span><p data-ko="마우스로 건드릴 수 있는 파동, 조리개와 필터를 바꿔 보는 푸리에 광학 벤치, 박막의 X선 반사율 곡선. 미리 계산해 둔 결과 없이 모두 그 자리에서 계산합니다.">A wave you can poke, a Fourier-optics bench for apertures and filters, and the X-ray reflectivity of a thin film. Nothing is precomputed.</p></a></li>
+          <li><a href="tools/"><strong data-ko="계산기">Tools</strong><span class="kind" data-ko="빔라인 계산">beamline arithmetic</span><p data-ko="에너지와 파장, Bragg 각, q와 면간 거리, 빔 footprint, 투과율처럼 빔타임에 자주 하는 계산을 모았습니다.">Energy and wavelength, Bragg angle, q and d-spacing, beam footprint, transmission: the sums that come up during a beamtime.</p></a></li>
+        </ul>
+        <h3 class="group" data-ko="일반 개발 도구">General developer tools</h3>
         <ul class="ledger">
           <li><a href="https://pypi.org/project/codigest/" target="_blank" rel="noopener noreferrer"><strong>codigest</strong><span class="kind">PyPI</span><p data-ko="코드베이스를 LLM에 넘기기 좋은 형태로 정리해 주는 명령줄 도구입니다.">A command-line tool that packs codebase context for LLMs.</p></a></li>
           <li><a href="https://pypi.org/project/roi_rectangle/" target="_blank" rel="noopener noreferrer"><strong>roi_rectangle</strong><span class="kind">PyPI</span><p data-ko="검출기 영상에서 사각형 관심 영역(ROI)을 다루는 작은 모듈입니다.">Rectangular region-of-interest helper for detector images.</p></a></li>
         </ul>
-        <p class="ledger-more"><a class="text-link" href="tools/" data-ko="빔라인 계산기">Beamline calculators</a></p>
       </div>
     </section>
 
-    <section class="section lately" id="log" aria-labelledby="log-title">
-      <div class="col reveal">
-        <div data-owner-bar></div>
-        <h2 id="log-title" data-ko="발표와 기록">Talks, code and notes</h2>
-        <h3 class="rows-group" data-ko="발표, 수상, 학회 기여">Talks, awards and service</h3>
-        <div class="rows">
-          <div class="row"><strong data-ko="한국물리학회 물리학용어집에 용어 반영<span>phase retrieval의 우리말 용어로 신청한 ‘위상 복원’이 용어심의위원회 심의를 거쳐 물리학용어집에 반영 (2026. 12. 21. 결과 통보)</span>">Term adopted for the Korean Physical Society glossary<span>위상 복원, proposed as the Korean term for phase retrieval, was approved by the KPS Terminology Committee for the Physics Terminology glossary (notified 21 December 2026)</span></strong><em data-ko="용어">Terminology</em></div>
-          <div class="row"><strong data-ko="제18회 서강대학교 스타트업 오디션 우수상<span>계측시스템연구소 팀, 지능형 과학실험 자동화 플랫폼 AMG (2026. 12. 15.)</span>">Excellence Award, 18th Sogang University Startup Audition<span>Team 계측시스템연구소 (Measurement System Lab): AMG, an automation platform for scientific experiments (15 December 2026)</span></strong><em data-ko="수상">Award</em></div>
-          <div class="row"><strong data-ko="2026년 한국물리학회 가을 학술대회 포스터 P2.17<span>음향파가 결정에 들어가는 동안의 Bragg 위성 피크 형성, TraTT 계산 결과 (Isaac Yong, Ouyoung Kwon, Hyunjung Kim; 2026. 10. 22., 제주)</span>">KPS 2026 Fall Meeting, poster P2.17<span>Transient acoustic Bragg satellites computed with TraTT (Isaac Yong, Ouyoung Kwon, Hyunjung Kim; Jeju, 22 October 2026)</span></strong><em data-ko="포스터">Poster</em></div>
-          <div class="row"><strong data-ko="2025년 봄 CUPT 워크숍 발표<span>신경망을 이용한 XRR 피팅</span>">Spring 2025 CUPT Workshop<span>AI based XRR fitting with neural network</span></strong><em data-ko="구두 발표">Talk</em></div>
-          <div class="row"><strong data-ko="제17회 서강대학교 스타트업 오디션 우수상<span>나노계측연구팀, AI 기반 X선 박막·나노 구조 분석 플랫폼 (2025. 12. 5.)</span>">Excellence Award, 17th Sogang University Startup Audition<span>Nano Metrology Research team: an AI-driven X-ray platform for thin-film and nano-structure analysis (December 2025)</span></strong><em data-ko="수상">Award</em></div>
+    <section class="part" id="talks" aria-labelledby="talks-title">
+      <h2 id="talks-title" data-ko="발표와 수상">Talks and awards</h2>
+      <div class="part-body side">
+        <div>
+          <div class="rows">
+            <div class="row"><strong data-ko="한국물리학회 물리학용어집에 용어 반영<span>phase retrieval의 우리말 용어로 신청한 ‘위상 복원’이 용어심의위원회 심의를 거쳐 물리학용어집에 반영 (2026. 12. 21. 결과 통보)</span>">Term adopted for the Korean Physical Society glossary<span>위상 복원, proposed as the Korean term for phase retrieval, was approved by the KPS Terminology Committee for the Physics Terminology glossary (notified 21 December 2026)</span></strong><em data-ko="용어">Terminology</em></div>
+            <div class="row"><strong data-ko="제18회 서강대학교 스타트업 오디션 우수상<span>계측시스템연구소 팀, 지능형 과학실험 자동화 플랫폼 AMG (2026. 12. 15.)</span>">Excellence Award, 18th Sogang University Startup Audition<span>Team 계측시스템연구소 (Measurement System Lab): AMG, an automation platform for scientific experiments (15 December 2026)</span></strong><em data-ko="수상">Award</em></div>
+            <div class="row"><strong data-ko="2026년 한국물리학회 가을 학술대회 포스터 P2.17<span>음향파가 결정에 들어가는 동안의 Bragg 위성 피크 형성, TraTT 계산 결과 (Isaac Yong, Ouyoung Kwon, Hyunjung Kim; 2026. 10. 22., 제주)</span>">KPS 2026 Fall Meeting, poster P2.17<span>Transient acoustic Bragg satellites computed with TraTT (Isaac Yong, Ouyoung Kwon, Hyunjung Kim; Jeju, 22 October 2026)</span></strong><em data-ko="포스터">Poster</em></div>
+            <div class="row"><strong data-ko="2025년 봄 CUPT 워크숍 발표<span>신경망을 이용한 XRR 피팅</span>">Spring 2025 CUPT Workshop<span>AI based XRR fitting with neural network</span></strong><em data-ko="구두 발표">Talk</em></div>
+            <div class="row"><strong data-ko="제17회 서강대학교 스타트업 오디션 우수상<span>나노계측연구팀, AI 기반 X선 박막·나노 구조 분석 플랫폼 (2025. 12. 5.)</span>">Excellence Award, 17th Sogang University Startup Audition<span>Nano Metrology Research team: an AI-driven X-ray platform for thin-film and nano-structure analysis (December 2025)</span></strong><em data-ko="수상">Award</em></div>
+          </div>
+          <p class="fineprint" data-ko="학회 발표, 수상, 학회 용어집 기여 기록이며, 학술지 논문은 아닙니다.">Conference presentations, awards and a glossary contribution, not journal papers.</p>
         </div>
-        <p class="fineprint" data-ko="학회 발표, 수상, 학회 용어집 기여 기록이며, 학술지 논문은 아닙니다.">Conference presentations, awards and a glossary contribution, not journal papers.</p>
-        <h3 class="rows-group" data-ko="노트">Notes</h3>
+        <figure class="side-figure">
+          <img src="assets/img/workshop-xrr-talk.jpg" width="990" height="990" loading="lazy" decoding="async" alt="Isaac presenting a talk titled AI based XRR Fitting with neural network at the Spring 2025 CUPT Workshop, standing beside the projected title slide in a lecture room. Audience faces are blurred." data-ko-alt="2025년 봄 CUPT 워크숍 강의실에서 AI based XRR Fitting with neural network라는 제목의 발표 화면 옆에 서서 발표하는 용이삭. 청중의 얼굴은 흐리게 처리했습니다.">
+          <figcaption data-ko="2025년 봄 CUPT 워크숍에서 신경망을 이용한 XRR 피팅을 발표하는 모습">Talking about neural-network XRR fitting at the Spring 2025 CUPT Workshop.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="part" id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title" data-ko="노트">Notes</h2>
+      <div class="part-body">
+        <div data-owner-bar></div>
+        <p data-ko="X선 물리와 과학 계산 코드에 관해 짧게 적은 글입니다. <a href=&quot;notes/feed.xml&quot;>RSS</a>로도 받아 볼 수 있습니다.">Short notes on X-ray physics and scientific software, also as an <a href="notes/feed.xml">RSS feed</a>.</p>
         <div class="rows" id="notes-list"><a href="notes/"><strong data-ko="모든 노트">All notes</strong><em id="notes-age"></em></a></div>
-        <h3 class="rows-group" data-ko="GitHub 활동">On GitHub</h3>
+      </div>
+    </section>
+
+    <section class="part" id="code" aria-labelledby="code-title">
+      <h2 id="code-title" data-ko="오픈소스">Open source</h2>
+      <div class="part-body">
+        <h3 class="group" data-ko="최근 GitHub 활동">Lately on GitHub</h3>
         <div class="rows" id="gh-list"><a href="https://github.com/NaNIsaac" target="_blank" rel="noopener noreferrer"><strong>@NaNIsaac</strong><em>github.com</em></a></div>
-        <h3 class="rows-group" data-ko="외부 오픈소스에 보낸 PR">Upstream pull requests</h3>
+        <h3 class="group" data-ko="다른 프로젝트에 보낸 PR">Pull requests to other projects</h3>
         <div class="rows">
           <a href="https://github.com/pydata/xarray/pull/11720" target="_blank" rel="noopener noreferrer"><strong>xarray<span>Link the windowed operations tutorial from the computation guide</span></strong><em>#11720</em></a>
           <a href="https://github.com/python/cpython/pull/159189" target="_blank" rel="noopener noreferrer"><strong>CPython<span>IDLE: show full syntax error diagnostics in the Shell</span></strong><em>#159189</em></a>
         </div>
         <p class="fineprint" data-ko="제출한 PR 목록입니다. 병합되었다는 뜻은 아닙니다.">Submitted pull requests; listing them does not mean they were merged.</p>
       </div>
-      <figure class="lately-figure">
-        <img src="assets/img/startup-audition-2025.jpg" width="620" height="520" loading="lazy" decoding="async" alt="People on a stage, shown from the shoulders down, holding an award board reading 우수상, ₩1,000,000." data-ko-alt="무대 위 사람들이 우수상, ₩1,000,000이라고 적힌 상장 보드를 들고 있는 모습. 어깨 아래만 보입니다.">
-        <figcaption data-ko="제17회 서강대학교 스타트업 오디션 우수상 시상(2025. 12. 5.)">Excellence Award, 17th Sogang University Startup Audition, December 2025.</figcaption>
-      </figure>
     </section>
 
-    <section class="contact wrap" id="contact" aria-label="Contact" data-ko-label="연락처">
-      <p class="contact-line" data-ko="산란과 회절, 역문제, 빔타임, 과학 계산 코드에 관한 이야기라면 언제든 연락 주세요.">Happy to talk scattering, inverse problems, beamtime or scientific code.</p>
-      <figure class="contact-figure">
-        <img src="assets/img/graduation-toss.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Isaac in a graduation gown, thrown into the air by friends on a sunny campus field. The others' faces are blurred." data-ko-alt="햇살 좋은 캠퍼스 잔디밭에서 졸업 가운을 입고 친구들에게 헹가래를 받는 용이삭. 다른 사람들의 얼굴은 흐리게 처리했습니다.">
-        <figcaption data-ko="2025년 8월 졸업식 날 친구들이 헹가래를 쳐 주었습니다. 공중에 뜬 사람이 저입니다.">Graduation day, August 2025. The one in the air is me.</figcaption>
-      </figure>
-      <div class="contact-links">
-        <p data-ko="연락처">Where to find me</p>
-        <a href="mailto:isaacyong@naver.com">isaacyong@naver.com</a>
-        <a href="https://github.com/NaNIsaac" target="_blank" rel="noopener noreferrer">github.com/NaNIsaac</a>
-        <a href="https://blog.naver.com/sjbpepper" target="_blank" rel="noopener noreferrer" data-ko="블로그">Blog</a>
-        <p class="soft" data-ko="서울, 서강대학교">Seoul, Sogang University</p>
+    <section class="part" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-ko="연락">Contact</h2>
+      <div class="part-body side narrow">
+        <div>
+          <p data-ko="산란과 회절, 역문제, 빔타임, 과학 계산 코드에 관한 이야기라면 언제든 연락 주세요.">I'm happy to talk about scattering, inverse problems, beamtime or scientific code.</p>
+          <ul class="links">
+            <li><a href="mailto:isaacyong@naver.com">isaacyong@naver.com</a></li>
+            <li><a href="https://github.com/NaNIsaac" target="_blank" rel="noopener noreferrer">github.com/NaNIsaac</a></li>
+            <li><a href="https://blog.naver.com/sjbpepper" target="_blank" rel="noopener noreferrer" data-ko="블로그">Blog</a></li>
+          </ul>
+          <p class="soft" data-ko="서울, 서강대학교">Seoul, Sogang University</p>
+        </div>
+        <figure class="side-figure">
+          <img src="assets/img/graduation-toss.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Isaac in a graduation gown, thrown into the air by friends on a sunny campus field. The others' faces are blurred." data-ko-alt="햇살 좋은 캠퍼스 잔디밭에서 졸업 가운을 입고 친구들에게 헹가래를 받는 용이삭. 다른 사람들의 얼굴은 흐리게 처리했습니다.">
+          <figcaption data-ko="2025년 8월 졸업식 날 친구들이 헹가래를 쳐 주었습니다. 공중에 뜬 사람이 저입니다.">Graduation day, August 2025. The one in the air is me.</figcaption>
+        </figure>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="shell">
     <div class="footer-line">
-      <span data-ko="산란·회절 물리와 과학 소프트웨어">Scattering, diffraction and scientific software</span>
+      <a href="https://github.com/NaNIsaac/NaNIsaac.github.io" target="_blank" rel="noopener noreferrer" data-ko="이 사이트의 소스">Source of this site</a>
       <nav aria-label="Footer" data-ko-label="바닥글 메뉴"><a href="notes/" data-ko="노트">Notes</a><a href="lab/" data-ko="체험">Lab</a><a href="tools/" data-ko="계산기">Tools</a><a href="notes/feed.xml">RSS</a><a href="#top" data-ko="맨 위로">Top</a></nav>
       <span class="tnum">© <span id="year">2026</span> Isaac Yong (NaNIsaac)</span>
     </div>
@@ -230,7 +222,7 @@
 
   <script src="wave.js" defer></script>
   <script src="wave-view.js?v=phone" defer></script>
-  <script src="script.js?v=funnel" defer></script>
+  <script src="script.js?v=personal" defer></script>
   <script src="terminal.js" defer></script>
 </body>
 </html>
