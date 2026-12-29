@@ -37,31 +37,36 @@ for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
 assert.ok(best.worst < 0.15, `and it is the particle: ${JSON.stringify(best)}`);
 console.log(`atlas physics: ok (R ${record[0].R.toFixed(2)} to ${record.at(-1).R.toFixed(4)}, worst pixel ${best.worst.toFixed(3)} at shift ${best.dx}, ${best.dy})`);
 
-// The page: both languages point to the same places, nothing is fetched from elsewhere, the plan's colours are readable.
+// Both pages: the languages point to the same places, nothing is fetched from elsewhere, the plan's colours are readable.
 const root = path.join(__dirname, '..', 'study', 'atlas');
-const [page, style, script] = ['index.html', 'atlas.css', 'atlas.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8'));
-const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
-assert.equal(new Set(ids).size, ids.length, 'duplicate id');
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const hrefs = (s) => [...s.replaceAll('&quot;', '"').matchAll(/href="([^"]+)"/g)].map((m) => m[1]).sort();
 let pairs = 0;
-for (const m of page.matchAll(/<(\w+)\b[^>]*?\sdata-ko="([^"]*)"[^>]*>([\s\S]*?)<\/\1>/g)) {
-  assert.ok(m[2].trim(), 'empty Korean text');
-  if (m[2].includes('href=')) assert.deepEqual(hrefs(m[2]), hrefs(m[3]), `links differ: ${m[2].slice(0, 40)}`);
-  pairs++;
+for (const file of ['index.html', 'tratt/index.html']) {
+  const page = read(file), here = path.dirname(path.join(root, file));
+  const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, `${file}: duplicate id`);
+  for (const m of page.matchAll(/<(\w+)\b[^>]*?\sdata-ko="([^"]*)"[^>]*>([\s\S]*?)<\/\1>/g)) {
+    assert.ok(m[2].trim(), `${file}: empty Korean text`);
+    if (m[2].includes('href=')) assert.deepEqual(hrefs(m[2]), hrefs(m[3]), `${file}: links differ: ${m[2].slice(0, 40)}`);
+    pairs++;
+  }
+  for (const m of page.matchAll(/<canvas\b[^>]*>/g)) assert.match(m[0], /aria-label="[^"]+" data-ko-label="[^"]+"/, `${file}: a figure without its text`);
+  assert.doesNotMatch(page, /<(?:script|link|img|source)\b[^>]*(?:src|href)="https?:/, `${file}: an outside file`);
+  for (const m of page.matchAll(/(?:src|href)="((?!https?:|mailto:|#)[^"#]+)(?:#([\w-]+))?"/g)) {
+    if (/notes\/(2026|feed\.xml)/.test(m[1])) continue; // made by Jekyll
+    const target = path.join(here, m[1]);
+    assert.ok(fs.existsSync(target), `${file}: missing ${m[1]}`);
+    if (m[2]) assert.ok(fs.readFileSync(path.join(target, 'index.html'), 'utf8').includes(`id="${m[2]}"`), `${file}: no #${m[2]} in ${m[1]}`);
+  }
 }
-assert.ok(pairs > 50, `only ${pairs} bilingual strings`);
-assert.doesNotMatch(page, /<(?:script|link|img|source)\b[^>]*(?:src|href)="https?:/, 'an outside file in the page');
-assert.doesNotMatch(style + script, /url\(["']?https?:|fetch\(|import\(/, 'an outside file in the style or script');
-for (const m of page.matchAll(/(?:src|href)="(\.\.\/\.\.\/[^"#]*)(?:#([\w-]+))?"/g)) {
-  const target = path.join(root, m[1]);
-  if (/\/notes\/(2026|feed\.xml)/.test(m[1])) continue; // made by Jekyll
-  assert.ok(fs.existsSync(target), `missing ${m[1]}`);
-  if (m[2]) assert.ok(fs.readFileSync(path.join(target, 'index.html'), 'utf8').includes(`id="${m[2]}"`), `no #${m[2]} in ${m[1]}`);
-}
+assert.ok(pairs > 100, `only ${pairs} bilingual strings`);
+const style = read('atlas.css');
+assert.doesNotMatch(style + ['chapter.css', 'page.js', 'atlas.js', 'tratt/chapter.js'].map(read).join(''), /url\(["']?https?:|fetch\(|import\(/, 'an outside file in a style or script');
 const luminance = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
 const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 for (const block of [style.match(/:root \{([\s\S]*?)\n\}/)[1], style.match(/\n\.dark \{([\s\S]*?)\n\}/)[1]]) {
   const c = Object.fromEntries([...block.matchAll(/--(\w+): (#[0-9a-f]{6})/g)].map((m) => [m[1], m[2]]));
   for (const name of ['ink', 'soft', 'accent', 'link']) for (const under of ['paper', 'plate']) assert.ok(contrast(c[name], c[under]) >= 4.5, `${name} on ${under}: ${contrast(c[name], c[under]).toFixed(2)}`);
 }
-console.log(`atlas page: ok (${pairs} bilingual strings)`);
+console.log(`atlas pages: ok (${pairs} bilingual strings)`);

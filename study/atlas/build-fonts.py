@@ -30,8 +30,9 @@ FACES = {  # output: (original, family, axes, Hangul)
 
 
 def main(originals: Path) -> None:
-    text = html.unescape(re.sub(r"<svg.*?</svg>", "", (HERE / "index.html").read_text("utf-8"), flags=re.S))
-    text += (HERE / "atlas.js").read_text("utf-8")
+    pages = "".join(f.read_text("utf-8") for f in sorted(HERE.rglob("*.html")))
+    text = html.unescape(re.sub(r"<svg.*?</svg>", "", pages, flags=re.S))
+    text += "".join(f.read_text("utf-8") for f in sorted(HERE.rglob("*.js")))
     used = {ord(c) for c in text}
     hangul = {c for c in used if 0x1100 <= c <= 0x11FF or 0x3000 <= c <= 0x318F or 0xAC00 <= c <= 0xD7A3}
     latin = {c for c in used - hangul if c >= 0x20} | set(range(0x20, 0x7F))
