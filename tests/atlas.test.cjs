@@ -1,0 +1,67 @@
+// Run: node tests/atlas.test.cjs
+// The study page's plates: numbers against what the site and the projects state, and the page's own rules.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { atlas } = require('../study/atlas/physics.js');
+const { createFourier } = require('../fourier.js');
+const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a} is not ${b}`);
+
+near(atlas.bessel(0, 0), 1, 1e-12, 'J0(0)');
+near(atlas.bessel(1, 3), 0.3390589585, 1e-9, 'J1(3)');
+near(atlas.bessel(2, 3), 0.4860912606, 1e-9, 'J2(3)');
+// The home page's caption: satellites 2, 1 and 3 first peak at 0.34, 0.49 and 0.54 of the transit time.
+near(atlas.firstMaximum(2), 0.34, 0.005, 'satellite 2');
+near(atlas.firstMaximum(1), 0.49, 0.005, 'satellite 1');
+near(atlas.firstMaximum(3), 0.54, 0.005, 'satellite 3');
+near(atlas.satellite(1, atlas.firstMaximum(1)), 1, 1e-12, 'first maximum');
+
+assert.deepEqual(atlas.pumpResponse(-1), { factor: 1, shift: 0 });
+near(atlas.pumpResponse(10).factor, 0.7503, 1e-3, 'pump factor at 10 ps');
+near(atlas.pumpResponse(10).shift, 1.4465, 1e-3, 'pump shift at 10 ps');
+const centre = (f, s = 40) => { let m = 0, x = 0; f.forEach((v, i) => { m += v; x += v * (i % s); }); return x / m - (s - 1) / 2; };
+near(centre(atlas.frame(10)) - centre(atlas.frame(-1)), 1.4465, 0.1, 'shift read back from the frames');
+
+const { record, object } = atlas.retrieve(createFourier(64));
+assert.equal(record.length, 121);
+assert.ok(record[0].R > 0.3, `a random start does not fit: ${record[0].R}`);
+assert.ok(record.at(-1).R < 0.02, `the last estimate fits: ${record.at(-1).R}`);
+// Intensity does not fix where the particle sits, so compare at the best whole-pixel shift the support allows.
+const N = 64;
+let best = { worst: Infinity };
+for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+  let worst = 0;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) worst = Math.max(worst, Math.abs(object[y * N + x] - record.at(-1).image[((y + dy + N) % N) * N + ((x + dx + N) % N)]));
+  if (worst < best.worst) best = { worst, dx, dy };
+}
+assert.ok(best.worst < 0.15, `and it is the particle: ${JSON.stringify(best)}`);
+console.log(`atlas physics: ok (R ${record[0].R.toFixed(2)} to ${record.at(-1).R.toFixed(4)}, worst pixel ${best.worst.toFixed(3)} at shift ${best.dx}, ${best.dy})`);
+
+// The page: both languages point to the same places, nothing is fetched from elsewhere, the plan's colours are readable.
+const root = path.join(__dirname, '..', 'study', 'atlas');
+const [page, style, script] = ['index.html', 'atlas.css', 'atlas.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8'));
+const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+assert.equal(new Set(ids).size, ids.length, 'duplicate id');
+const hrefs = (s) => [...s.replaceAll('&quot;', '"').matchAll(/href="([^"]+)"/g)].map((m) => m[1]).sort();
+let pairs = 0;
+for (const m of page.matchAll(/<(\w+)\b[^>]*?\sdata-ko="([^"]*)"[^>]*>([\s\S]*?)<\/\1>/g)) {
+  assert.ok(m[2].trim(), 'empty Korean text');
+  if (m[2].includes('href=')) assert.deepEqual(hrefs(m[2]), hrefs(m[3]), `links differ: ${m[2].slice(0, 40)}`);
+  pairs++;
+}
+assert.ok(pairs > 50, `only ${pairs} bilingual strings`);
+assert.doesNotMatch(page, /<(?:script|link|img|source)\b[^>]*(?:src|href)="https?:/, 'an outside file in the page');
+assert.doesNotMatch(style + script, /url\(["']?https?:|fetch\(|import\(/, 'an outside file in the style or script');
+for (const m of page.matchAll(/(?:src|href)="(\.\.\/\.\.\/[^"#]*)(?:#([\w-]+))?"/g)) {
+  const target = path.join(root, m[1]);
+  if (/\/notes\/(2026|feed\.xml)/.test(m[1])) continue; // made by Jekyll
+  assert.ok(fs.existsSync(target), `missing ${m[1]}`);
+  if (m[2]) assert.ok(fs.readFileSync(path.join(target, 'index.html'), 'utf8').includes(`id="${m[2]}"`), `no #${m[2]} in ${m[1]}`);
+}
+const luminance = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+for (const block of [style.match(/:root \{([\s\S]*?)\n\}/)[1], style.match(/\n\.dark \{([\s\S]*?)\n\}/)[1]]) {
+  const c = Object.fromEntries([...block.matchAll(/--(\w+): (#[0-9a-f]{6})/g)].map((m) => [m[1], m[2]]));
+  for (const name of ['ink', 'soft', 'accent', 'link']) for (const under of ['paper', 'plate']) assert.ok(contrast(c[name], c[under]) >= 4.5, `${name} on ${under}: ${contrast(c[name], c[under]).toFixed(2)}`);
+}
+console.log(`atlas page: ok (${pairs} bilingual strings)`);

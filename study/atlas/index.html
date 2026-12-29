@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f3e5">
+  <title>Isaac Yong (NaNIsaac), design study</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+  <script>{ let t, l; try { t = localStorage.getItem('isaac-theme'); l = localStorage.getItem('isaac-lang'); } catch {} if ((t ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.body.classList.add('dark'); if (l === 'ko') document.documentElement.lang = 'ko'; }</script>
+  <a class="skip" href="#top" data-ko="본문으로">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="#top"><svg class="pixel" viewBox="0 0 11 11" width="22" height="22" aria-hidden="true"><path class="p-ink" d="M5 0h1v1H5zM3 1h2v1H3zM6 1h2v1H6zM1 2h2v1H1zM8 2h2v1H8zM0 3h1v5H0zM10 3h1v5h-1zM1 8h2v1H1zM8 8h2v1H8zM3 9h2v1H3zM6 9h2v1H6zM5 10h1v1H5z"/><path class="p-blue" d="M2 4h1v3H2zM4 3h3v1H4zM8 4h1v3H8zM4 7h3v1H4z"/><path class="p-red" d="M4 4h3v3H4z"/></svg><span>NaNIsaac</span></a>
+    <nav aria-label="Main" data-ko-label="주 메뉴">
+      <a href="../../#research" data-ko="연구">Research</a>
+      <a href="../../#work" data-ko="소프트웨어">Software</a>
+      <a href="../../lab/" data-ko="체험">Lab</a>
+      <a href="../../notes/" data-ko="노트">Notes</a>
+      <a href="../../#contact" data-ko="소개">About</a>
+    </nav>
+    <div class="switches">
+      <button id="lang" type="button" aria-label="한국어로 보기">한</button>
+      <button id="theme" type="button" aria-label="Night colours" aria-pressed="false"><svg class="pixel" viewBox="0 0 12 12" width="24" height="24" aria-hidden="true"><path class="p-ink" d="M2 1h3v1H2zM1 2h1v1H1zM5 2h1v1H5zM6 3h1v1H6zM7 4h1v4H7zM5 8h5v1H5zM4 9h7v1H4zM0 3h1v2H0zM1 5h3v1H1zM4 4h1v1H4z"/><path class="p-lamp" d="M2 2h3v1H2zM1 3h4v1H1zM1 4h3v1H1zM1 7h1v1H1zM3 7h1v1H3zM2 9h1v1H2zM0 9h1v1H0z"/></svg></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="name">
+      <div class="intro-text">
+        <h1 id="name" data-ko="용이삭">Isaac <em>Yong</em></h1>
+        <p class="aka" data-ko="Isaac Yong" lang="ko">용이삭</p>
+        <p data-ko="서강대학교에서 X선 회절을 공부하고, 연구에 쓰는 소프트웨어를 만듭니다.">I study X-ray diffraction and write scientific software at Sogang University.</p>
+        <p data-ko="제 프로젝트는 대부분 실험하다가 필요해서 시작했습니다.">Most of my projects started with something I needed during an experiment.</p>
+        <p class="links"><a href="https://github.com/NaNIsaac">GitHub</a><a href="mailto:isaacyong@naver.com" data-ko="메일">Email</a></p>
+      </div>
+      <figure class="lab">
+        <div class="frame"><div class="lab-place" role="img" aria-label="Empty frame kept for the pixel laboratory, a drawing that is not made yet." data-ko-label="픽셀 연구실 그림이 들어갈 빈 액자입니다. 그림은 아직 없습니다."><span data-ko="픽셀 연구실 자리">Pixel laboratory</span><span>240 × 180 px</span></div></div>
+        <figcaption><b>Fig. 1</b> <span data-ko="방사광가속기 빔라인 제어실. 그림은 준비 중입니다.">A beamline control room. The drawing is still to come.</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title" data-ko="주요 작업">Selected work</h2>
+      <div class="plates">
+        <div class="plate-index" role="tablist" aria-label="Plates" data-ko-label="도판">
+          <button role="tab" id="tab-tratt" aria-controls="tratt"><i>1</i><b>TraTT</b><span data-ko="결정 속의 음파">Sound in a crystal</span></button>
+          <button role="tab" id="tab-phase" aria-controls="phase"><i>2</i><b>QoraPhase</b><span data-ko="위상 복원">Phase retrieval</span></button>
+          <button role="tab" id="tab-film" aria-controls="film"><i>3</i><b>ReflectoLearn</b><span data-ko="박막과 반사율">Films and reflectivity</span></button>
+          <button role="tab" id="tab-flow" aria-controls="flow"><i>4</i><b>QoraFlow</b><span data-ko="XFEL 검출기 영상">XFEL detector frames</span></button>
+          <button role="tab" id="tab-kit" aria-controls="kit"><i>5</i><b>X-ray Toolkit</b><span data-ko="빔라인 계산기">Beamline arithmetic</span></button>
+        </div>
+        <div class="plate-body">
+          <article class="plate" id="tratt" role="tabpanel" aria-labelledby="tab-tratt">
+            <p class="kicker" data-ko="도판 1 / 회절">Plate 1 / Diffraction</p>
+            <h3 data-ko="음파가 결정을 지나는 동안 생기는 위성 피크">Bragg satellites while the sound is still crossing</h3>
+            <figure>
+              <div class="frame"><canvas data-plate="tratt" role="img" aria-label="Lattice planes of a crystal, bent behind a sound front that enters from the left. Below, the intensity of satellites 1, 2 and 3 against time." data-ko-label="왼쪽에서 들어온 음파의 파면 뒤에서 휘어진 결정면. 아래는 1차, 2차, 3차 위성 피크의 세기를 시간에 따라 그린 그래프입니다."></canvas></div>
+              <div class="controls"><label for="tratt-t" data-ko="시간">Time</label><input id="tratt-t" type="range" min="0" max="1" step="0.01" value="0.42"><output for="tratt-t"></output></div>
+              <figcaption><b>Fig. 2</b> <span data-ko="위: 파면 뒤에서 휘어진 격자(과장해서 그림). 아래: 형성 법칙 sin²(πα|J<sub>n</sub>(S)|t)로 계산한 위성 피크의 중심 세기(S = 3, α = 3). 측정값이 아닌 계산이며, 전체 Takagi–Taupin 풀이가 아니라 그 결과와 맞는 식입니다.">Above, the lattice bent behind the front, exaggerated. Below, the centre intensity of each satellite from the formation law sin²(πα|J<sub>n</sub>(S)|t), S = 3, α = 3. Calculated, not measured; this is the law, not the full Takagi–Taupin solution it agrees with.</span></figcaption>
+            </figure>
+            <p data-ko="GHz 음파가 결정에 들어가면 격자가 주기적으로 휘고, Bragg 피크 옆에 위성 피크가 자랍니다. 음파가 결정을 다 채운 뒤는 교과서에 있지만, 아직 지나가는 동안은 없습니다. TraTT는 그 사이를 계산합니다.">A GHz sound wave bends the lattice periodically, and satellite peaks grow beside the Bragg peak. Once the sound fills the crystal this is textbook material. TraTT computes what happens while the front is still crossing.</p>
+            <p class="status" data-ko="오픈소스 솔버(PyPI 0.1, 알파). 아직 실험과 비교하지 않았습니다.">Open-source solver (PyPI 0.1, alpha). Not yet compared with an experiment.</p>
+            <p class="links"><a href="../../#tratt" data-ko="자세히">Read more</a><a href="https://github.com/NaNIsaac-Research/TraTT">GitHub</a></p>
+          </article>
+
+          <article class="plate" id="phase" role="tabpanel" aria-labelledby="tab-phase">
+            <p class="kicker" data-ko="도판 2 / 역문제">Plate 2 / Inverse problems</p>
+            <h3 data-ko="세기만 남은 무늬에서 물체 되찾기">Getting the object back from intensity alone</h3>
+            <figure>
+              <div class="frame"><canvas data-plate="phase" role="img" aria-label="Left, a diffraction pattern. Right, the estimate of the particle after the chosen number of iterations. Below, the misfit against iteration." data-ko-label="왼쪽은 회절 무늬, 오른쪽은 고른 반복 횟수까지 복원한 입자입니다. 아래는 반복에 따른 어긋남입니다."></canvas></div>
+              <div class="controls"><label for="phase-k" data-ko="반복">Iteration</label><input id="phase-k" type="range" min="0" max="120" step="1" value="24"><output for="phase-k"></output><button type="button" id="phase-new" data-ko="다른 무작위 시작">New random start</button></div>
+              <figcaption><b>Fig. 3</b> <span data-ko="브라우저에서 바로 푸는 작은 위상 복원(HIO 90회, ER 30회, 64 × 64)입니다. QoraPhase 자체는 아니며, 노이즈 없는 시뮬레이션 무늬에 입자가 있을 영역을 미리 알려 준 쉬운 경우입니다. 시작에 따라 끝까지 못 푸는 때도 있습니다.">A small phase retrieval solved in your browser (90 steps of HIO, 30 of ER, 64 × 64). It is not QoraPhase itself, and it is an easy case: a simulated pattern without noise, with the region of the particle given. Some starts get stuck.</span></figcaption>
+            </figure>
+            <p data-ko="검출기는 회절파의 세기만 기록하고 위상은 잃어버립니다. QoraPhase는 세기만으로 물체를 되찾는 JAX 프레임워크이고, 입자가 있을 영역도 데이터에서 찾습니다.">The detector keeps the intensity of the diffracted wave and loses its phase. QoraPhase is a JAX framework that recovers the object from the intensity, and finds the region it sits in from the data too.</p>
+            <p class="status" data-ko="오픈소스 프레임워크(PyPI 0.2). 측정한 데이터에 대한 검증은 진행 중입니다.">Open-source framework (PyPI 0.2). Validation on measured data is in progress.</p>
+            <p class="links"><a href="../../#phase" data-ko="자세히">Read more</a><a href="https://github.com/NaNIsaac/QoraPhase">GitHub</a><a href="../../lab/#fourier" data-ko="푸리에 벤치">Fourier bench</a></p>
+          </article>
+
+          <article class="plate" id="film" role="tabpanel" aria-labelledby="tab-film">
+            <p class="kicker" data-ko="도판 3 / 반사율">Plate 3 / Reflectivity</p>
+            <h3 data-ko="반사율 곡선 하나로 알 수 있는 것">What one reflectivity curve can tell you</h3>
+            <figure>
+              <div class="frame"><canvas data-plate="film" role="img" aria-label="Left, a film on silicon drawn to the chosen thickness and roughness. Right, its X-ray reflectivity against q on a log scale." data-ko-label="왼쪽은 고른 두께와 거칠기로 그린 실리콘 위의 박막, 오른쪽은 q에 따른 X선 반사율(로그 눈금)입니다."></canvas></div>
+              <div class="controls"><label for="film-d" data-ko="두께">Thickness</label><input id="film-d" type="range" min="80" max="600" step="5" value="250"><output for="film-d"></output></div>
+              <div class="controls"><label for="film-s" data-ko="거칠기">Roughness</label><input id="film-s" type="range" min="0" max="20" step="0.5" value="4"><output for="film-s"></output></div>
+              <figcaption><b>Fig. 4</b> <span data-ko="실리콘 위 단일 박막(SLD 45 × 10<sup>−6</sup> Å<sup>−2</sup>)의 반사율을 Parratt 식으로 계산했습니다. 이상적인 곡선이며 측정값이 아닙니다.">Reflectivity of one film on silicon (SLD 45 × 10<sup>−6</sup> Å<sup>−2</sup>) by the Parratt recursion. An ideal curve, not a measurement.</span></figcaption>
+            </figure>
+            <p data-ko="두께는 무늬 간격에, 거칠기는 곡선이 떨어지는 빠르기에 드러납니다. 거꾸로 곡선에서 박막을 읽는 일이 ReflectoLearn이 푸는 문제입니다. 신경망이 첫 추정을 하고, 같은 물리 모델로 피팅합니다.">Thickness sets the spacing of the fringes and roughness how fast the curve falls. Reading the film back out of the curve is what ReflectoLearn does: a neural network makes the first guess, then a fit through the same physical model.</p>
+            <p class="status" data-ko="연구 코드(0.1). 시뮬레이션 데이터로만 검증했습니다.">Research code (0.1), validated on simulated data only.</p>
+            <p class="links"><a href="../../#measure" data-ko="자세히">Read more</a><a href="https://github.com/NaNIsaac-Research/ReflectoLearn">GitHub</a><a href="../../notes/2026/10/what-one-reflectivity-curve-can-tell-you/" data-ko="노트">Note</a></p>
+          </article>
+
+          <article class="plate" id="flow" role="tabpanel" aria-labelledby="tab-flow">
+            <p class="kicker" data-ko="도판 4 / 시간분해">Plate 4 / Time resolved</p>
+            <h3 data-ko="검출기 영상을 시간에 따른 신호로">From detector frames to a time series</h3>
+            <figure>
+              <div class="frame"><canvas data-plate="flow" role="img" aria-label="A Bragg peak with the laser on, its difference from the laser-off frame, and the intensity and position of the peak against delay." data-ko-label="레이저를 켠 Bragg 피크, 레이저를 끈 영상과의 차이, 지연 시간에 따른 피크의 세기와 위치입니다."></canvas></div>
+              <div class="controls"><label for="flow-d" data-ko="지연">Delay</label><input id="flow-d" type="range" min="0" max="14" step="1" value="9"><output for="flow-d"></output></div>
+              <figcaption><b>Fig. 5</b> <span data-ko="합성 영상입니다. QoraFlow 예제와 같은 가상의 펌프 반응에 광자 노이즈를 넣어 100장씩 평균했습니다. 실제 물질의 측정이 아닙니다.">Synthetic frames: the made-up pump response of QoraFlow's own example, with photon noise, 100 shots averaged. No real material was measured.</span></figcaption>
+            </figure>
+            <p data-ko="PAL-XFEL에서는 레이저를 켠 영상과 끈 영상이 번갈아 쌓입니다. QoraFlow는 이것을 보정하고 지연 시간별로 모아, 피크의 세기와 위치가 시간에 따라 어떻게 변하는지로 정리합니다.">At PAL-XFEL, frames with the laser on and off pile up in turn. QoraFlow corrects them, groups them by delay and turns them into the intensity and position of a peak against time.</p>
+            <p class="status" data-ko="버전 0.1, 합성 데이터로 검증합니다. Kim Jooheun(@paulpeterkim)이 작성한 XFEL_data를 다시 설계했습니다.">Version 0.1, validated on synthetic data. A refactor of XFEL_data by Kim Jooheun (@paulpeterkim).</p>
+            <p class="links"><a href="https://github.com/NaNIsaac/QoraFlow">GitHub</a></p>
+          </article>
+
+          <article class="plate" id="kit" role="tabpanel" aria-labelledby="tab-kit">
+            <p class="kicker" data-ko="도판 5 / 실험 장치">Plate 5 / Apparatus</p>
+            <h3 data-ko="인터넷이 안 되는 제어실의 계산기">Numbers for a control room with no internet</h3>
+            <figure>
+              <div class="frame"><canvas data-plate="kit" role="img" aria-label="An X-ray beam meets a silicon crystal, and the detector arm stands at the scattering angle for the chosen energy." data-ko-label="X선 빔이 실리콘 결정에 닿고, 검출기 팔이 고른 에너지의 산란각에 서 있습니다."></canvas></div>
+              <div class="controls"><label for="kit-e" data-ko="에너지">Energy</label><input id="kit-e" type="range" min="5" max="25" step="0.1" value="9.8"><output for="kit-e"></output></div>
+              <figcaption><b>Fig. 6</b> <span data-ko="Si(111) 반사의 파장과 산란각입니다. 각도는 계산한 값 그대로 그렸고, 장치는 도식입니다.">Wavelength and scattering angle of the Si(111) reflection. The angle is drawn as calculated; the apparatus is a diagram.</span></figcaption>
+            </figure>
+            <p data-ko="오프라인 X선 계산기 20여 종과 빔타임 기록 양식입니다. 서버도 외부 요청도 없이, 빔라인의 오래된 PC에서도 돌아가게 만들었습니다.">About two dozen offline X-ray calculators and beamtime logbook templates. No server, no outside requests, and it runs on the old PCs beside a beamline.</p>
+            <p class="links"><a href="https://xray.ooguy.com/" data-ko="열기">Open</a><a href="../../tools/" data-ko="이 사이트의 계산기">Calculators on this site</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent" aria-labelledby="recent-title">
+      <h2 id="recent-title" data-ko="최근">Recently</h2>
+      <ol>
+        <li><time datetime="2026-12-21">2026.12.21</time><span class="kind" data-ko="용어">Terminology</span><p data-ko="phase retrieval의 우리말로 제안한 <span class=&quot;keep&quot;>‘위상 복원’이</span> 한국물리학회 물리학용어집에 반영되었습니다.">위상 복원, my proposal for “phase retrieval” in Korean, was approved for the Korean Physical Society glossary.</p></li>
+        <li><time datetime="2026-12-15">2026.12.15</time><span class="kind" data-ko="수상">Award</span><p data-ko="제18회 서강대학교 스타트업 오디션 우수상. 과학실험 자동화 플랫폼 AMG, 계측시스템연구소 팀.">Excellence Award at the 18th Sogang University Startup Audition, for AMG, an automation platform for experiments, with team 계측시스템연구소.</p></li>
+        <li><time datetime="2026-10-24">2026.10.24</time><span class="kind" data-ko="노트">Note</span><p><a href="../../notes/2026/10/what-one-reflectivity-curve-can-tell-you/">What one reflectivity curve can tell you</a></p></li>
+        <li><time datetime="2026-10-22">2026.10.22</time><span class="kind" data-ko="포스터">Poster</span><p data-ko="한국물리학회 가을 학술대회 P2.17, 음향파가 들어가는 동안의 Bragg 위성 피크. 제주.">P2.17 at the KPS Fall Meeting in Jeju: Bragg satellites while an acoustic wave enters a crystal.</p></li>
+        <li><time datetime="2026-10-21">2026.10.21</time><span class="kind" data-ko="공개">Release</span><p><a href="https://pypi.org/project/qoraphase/">QoraPhase 0.2.0</a> <span data-ko="PyPI 공개">on PyPI</span></p></li>
+        <li><time datetime="2026-10-17">2026.10.17</time><span class="kind" data-ko="오픈소스">Open source</span><p><a href="https://github.com/pydata/xarray/pull/11720">xarray #11720</a> <span data-ko="병합. 계산 안내서에 이동창 연산 튜토리얼 링크를 넣었습니다.">merged: a link to the windowed operations tutorial in the computation guide.</span></p></li>
+      </ol>
+    </section>
+
+    <section class="other" aria-labelledby="other-title">
+      <h2 id="other-title" data-ko="그 밖에">Other things</h2>
+      <div class="other-grid">
+        <figure>
+          <div class="frame"><canvas id="ripple" role="img" aria-label="Waves pass a double slit and make fringes." data-ko-label="파동이 이중 슬릿을 지나 간섭 무늬를 만듭니다."></canvas></div>
+          <figcaption><b>Fig. 7</b> <span data-ko="파동 방정식을 지금 이 자리에서 푸는 이중 슬릿. 누르면 물결이 생깁니다. <a href=&quot;../../notes/2026/10/how-the-hero-wave-works/&quot;>원리</a>">A double slit, solving the wave equation as you watch. Press it to make ripples. <a href="../../notes/2026/10/how-the-hero-wave-works/">How it works</a></span></figcaption>
+        </figure>
+        <dl>
+          <div><dt data-ko="게임">Games</dt><dd data-ko="2023년에 C++로 만든 <a href=&quot;https://github.com/NaNIsaac/PlaneFight&quot;>PlaneFight</a>와 <a href=&quot;https://github.com/NaNIsaac/ShootingGame&quot;>ShootingGame</a>. 새총 게임의 물리 엔진도 직접 짰습니다.">Two from 2023, in C++: <a href="https://github.com/NaNIsaac/PlaneFight">PlaneFight</a> and <a href="https://github.com/NaNIsaac/ShootingGame">ShootingGame</a>, a slingshot with a physics engine I wrote for it.</dd></div>
+          <div><dt data-ko="수학">Mathematics</dt><dd data-ko="연산 하나, <span class=&quot;keep&quot;>e(x, y) = exp(x) − ln(y)만으로</span> 사칙연산을 만들어 가는 <a href=&quot;https://github.com/NaNIsaac/eml&quot;>eml</a>"><a href="https://github.com/NaNIsaac/eml">eml</a> derives arithmetic from a single operation, <span class="keep">e(x, y) = exp(x) − ln(y)</span>.</dd></div>
+          <div><dt data-ko="이상한 것">Odd experiments</dt><dd data-ko="한글 자판인 줄 모르고 친 명령을 고쳐 다시 실행하는 <a href=&quot;https://github.com/NaNIsaac/hanfix&quot;>hanfix</a>, 코드를 도로 늘려 놓는 <a href=&quot;https://github.com/NaNIsaac/ponyhead&quot;>ponyhead</a>"><a href="https://github.com/NaNIsaac/hanfix">hanfix</a> repairs a command typed with the Korean keyboard still on. <a href="https://github.com/NaNIsaac/ponyhead">ponyhead</a> puts the code back.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <svg class="pixel strip" viewBox="0 0 62 9" width="186" height="27" aria-hidden="true"><path class="p-ink" d="M0 8h62v1H0zM4 5h5v3H4zM5 4h3v1H5zM50 3h7v5h-7z"/><path class="p-red" d="M9 6h13v1H9z"/><path class="p-blue" d="M23 5h1v3h-1zM22 4h3v1h-3zM23 3h1v1h-1z"/><path class="p-red" d="M25 6h4v1h-4zM29 5h4v1h-4zM33 4h4v1h-4zM37 3h4v1h-4z"/><path class="p-red" d="M25 6h25v1H25z"/><path class="p-lamp" d="M51 4h5v3h-5z"/></svg>
+    <p><span data-ko="서울">Seoul, Korea</span><a href="https://github.com/NaNIsaac/NaNIsaac.github.io" data-ko="소스 코드">Source code</a><a href="../../notes/feed.xml">RSS</a></p>
+    <p>© <span id="year">2026</span> Isaac Yong</p>
+  </footer>
+
+  <script src="../../wave.js" defer></script>
+  <script src="../../fourier.js" defer></script>
+  <script src="../../xrr.js" defer></script>
+  <script src="../../tools/calc.js" defer></script>
+  <script src="physics.js" defer></script>
+  <script src="atlas.js" defer></script>
+</body>
+</html>
