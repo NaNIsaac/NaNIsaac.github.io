@@ -1,6 +1,7 @@
 /* Index pages: research, software, playground, notes, about and the missing page. */
 .index .heading { padding: 60px 0 44px; }
 .index .heading p { font-size: 20px; line-height: 1.55; max-width: 46em; margin-top: 20px; text-wrap: pretty; }
+.heading:has(.lab) { display: grid; grid-template-columns: minmax(0, 1fr) 252px; gap: 0 48px; align-items: center; }
 .index p { text-wrap: pretty; }
 .index h3 { font-size: 24px; line-height: 1.3; margin: 0; }
 :lang(ko) .index h3 { font-size: 21px; line-height: 1.4; }
@@ -58,6 +59,7 @@
 @media (max-width: 640px) {
   .index .heading { padding: 38px 0 32px; }
   .index .heading p { font-size: 18.5px; }
+  .heading:has(.lab) { grid-template-columns: 1fr; gap: 24px; } .heading .lab { width: 252px; }
   .entry canvas { height: 220px; }
   .ledger li { grid-template-columns: 1fr auto; gap: 2px 16px; }
   .ledger .kind { grid-column: 2; }

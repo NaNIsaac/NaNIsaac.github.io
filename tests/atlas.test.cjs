@@ -106,6 +106,8 @@ assert.equal(play(30, { night: true, idleFrom: 1e9, state: 'sleep' }), 'sleep ty
 assert.equal(play(5, { night: true, state: 'turn' }), 'turn type');
 assert.equal(play(60, { night: false, rest: 'sleep' }), 'sleep', 'a page can say what the person does');
 assert.equal(play(5, { night: false, rest: 'sleep', state: 'turn' }), 'turn sleep');
+for (const rest of room.standing) assert.equal(play(600, { night: true, rest }), rest, `${rest}: nobody jumps to the chair`);
+for (const rest of ['debug', 'write']) assert.equal(play(200, { night: true, rest }), `${rest} coffee ${rest} coffee ${rest} sleep`);
 for (const [width, ratio, pixels] of [[488, 1, 2], [342, 2, 2], [354, 3, 4], [488, 1.25, 2], [200, 1, 1]]) assert.equal(room.scale(width, ratio) * ratio, pixels);
 
 const luminance = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);

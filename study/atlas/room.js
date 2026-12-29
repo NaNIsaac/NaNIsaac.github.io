@@ -1,8 +1,10 @@
-// The pixel laboratory in Fig. 1. The drawings and their rates are described in lab/lab.json; the numbers are
+// The pixel laboratory in Fig. 1 and at the head of other pages. The drawings and their rates are described in lab/lab.json; the numbers are
 // repeated here to save a request, and tests/atlas.test.cjs keeps the two equal.
 const room = {
   frame: [240, 180],
-  states: { type: { frames: 8, ms: 125 }, coffee: { frames: 10, ms: 250 }, sleep: { frames: 4, ms: 600 }, turn: { frames: 8, ms: 180 } },
+  states: { type: { frames: 8, ms: 125 }, coffee: { frames: 10, ms: 250 }, sleep: { frames: 4, ms: 600 }, turn: { frames: 8, ms: 180 },
+    operate: { frames: 8, ms: 200 }, debug: { frames: 12, ms: 200 }, write: { frames: 12, ms: 180 }, broken: { frames: 8, ms: 160 } },
+  standing: ['operate', 'broken'], // away from the desk, where coffee, sleep and turn are drawn, so nothing else follows
   coffeeAfter: 40_000, // typing without a break
   sleepAfter: 90_000, // nobody has touched the page, and it is night
 
@@ -10,6 +12,7 @@ const room = {
   // `rest` what the person does on this page when nothing happens: data-rest on the button, any state listed above.
   next(state, frame, { night, idle, lasted, rest = 'type' }) {
     const last = frame + 1 >= room.states[state].frames, on = [state, last ? 0 : frame + 1];
+    if (room.standing.includes(rest)) return on;
     if (state === 'turn' || (state === 'coffee' && rest !== 'coffee')) return last ? [rest, 0] : on;
     if (state === 'sleep') return rest === 'sleep' || (night && idle >= room.sleepAfter) ? on : [rest, 0];
     if (night && idle >= room.sleepAfter) return ['sleep', 0];
@@ -57,7 +60,8 @@ if (typeof document === 'object') (() => {
   fit();
   addEventListener('resize', fit);
   page.$('#theme').addEventListener('click', async () => { clearTimeout(timer); await set(state, frame); run(); });
-  if (page.still) { el.disabled = true; set(rest); return; }
+  if (page.still || room.standing.includes(rest)) el.disabled = true;
+  if (page.still) { set(rest); return; }
 
   for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(type, () => { touched = performance.now(); }, { passive: true });
   el.addEventListener('click', async () => { clearTimeout(timer); if (state !== 'turn') await set('turn'); run(); });

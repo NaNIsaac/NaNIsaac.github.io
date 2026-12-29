@@ -32,8 +32,13 @@
 
   <main id="top">
     <header class="heading">
-      <h1 data-ko="노트">Notes</h1>
-      <p data-ko="실험과 코드, 읽은 글에서 나온 짧은 메모입니다. 일부러 다듬지 않고 올리며, 글은 영어로 씁니다. <a href=&quot;../../../notes/feed.xml&quot;>RSS</a>로도 받아 볼 수 있습니다.">Short write-ups from experiments, code and reading, unpolished on purpose. Also as an <a href="../../../notes/feed.xml">RSS feed</a>.</p>
+      <div>
+        <h1 data-ko="노트">Notes</h1>
+        <p data-ko="실험과 코드, 읽은 글에서 나온 짧은 메모입니다. 일부러 다듬지 않고 올리며, 글은 영어로 씁니다. <a href=&quot;../../../notes/feed.xml&quot;>RSS</a>로도 받아 볼 수 있습니다.">Short write-ups from experiments, code and reading, unpolished on purpose. Also as an <a href="../../../notes/feed.xml">RSS feed</a>.</p>
+      </div>
+      <figure class="lab">
+        <div class="frame"><button id="room" data-rest="write" type="button" aria-label="Pixel drawing of a beamline control room: someone in a lab coat writes on paper at the desk." data-ko-label="빔라인 제어실을 그린 픽셀 그림. 실험복을 입은 사람이 책상에서 종이에 글을 씁니다."></button></div>
+      </figure>
     </header>
 
     <section aria-labelledby="all">
@@ -69,5 +74,6 @@
   </footer>
 
   <script src="../page.js" defer></script>
+  <script src="../room.js" defer></script>
 </body>
 </html>

@@ -32,8 +32,13 @@
 
   <main id="top">
     <header class="heading">
-      <h1 data-ko="소프트웨어">Software</h1>
-      <p data-ko="제가 짠 코드는 대부분 실험에 필요해서 시작했습니다.">Most of the code I write started because an experiment needed it.</p>
+      <div>
+        <h1 data-ko="소프트웨어">Software</h1>
+        <p data-ko="제가 짠 코드는 대부분 실험에 필요해서 시작했습니다.">Most of the code I write started because an experiment needed it.</p>
+      </div>
+      <figure class="lab">
+        <div class="frame"><button id="room" data-rest="debug" type="button" aria-label="Pixel drawing of a beamline control room: someone in a lab coat looks for a bug in the code on the screens." data-ko-label="빔라인 제어실을 그린 픽셀 그림. 실험복을 입은 사람이 화면의 코드에서 버그를 찾습니다."></button></div>
+      </figure>
     </header>
 
     <section aria-labelledby="science">
@@ -121,5 +126,6 @@
   </footer>
 
   <script src="../page.js" defer></script>
+  <script src="../room.js" defer></script>
 </body>
 </html>
