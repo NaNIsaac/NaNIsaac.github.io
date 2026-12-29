@@ -37,13 +37,20 @@ for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
 assert.ok(best.worst < 0.15, `and it is the particle: ${JSON.stringify(best)}`);
 console.log(`atlas physics: ok (R ${record[0].R.toFixed(2)} to ${record.at(-1).R.toFixed(4)}, worst pixel ${best.worst.toFixed(3)} at shift ${best.dx}, ${best.dy})`);
 
-// Both pages: the languages point to the same places, nothing is fetched from elsewhere, the plan's colours are readable.
+// Every page: the languages point to the same places, nothing is fetched from elsewhere, the plan's colours are readable.
 const root = path.join(__dirname, '..', 'study', 'atlas');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const hrefs = (s) => [...s.replaceAll('&quot;', '"').matchAll(/href="([^"]+)"/g)].map((m) => m[1]).sort();
 let pairs = 0;
-for (const file of ['index.html', 'tratt/index.html']) {
-  const page = read(file), here = path.dirname(path.join(root, file));
+const files = fs.readdirSync(root, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.html')).sort();
+assert.deepEqual(files, ['404.html', 'about/index.html', 'index.html', 'notes/index.html', 'playground/index.html', 'research/index.html', 'research/phase/index.html', 'research/tratt/index.html', 'research/xrr/index.html', 'software/index.html']);
+const shell = (page, tag, up) => page.match(new RegExp(`  <${tag}[ >][\\s\\S]*?</${tag}>`))[0].replaceAll(`"${up}`, '"').replace(' aria-current="page"', '').replace('href="#top"', 'href=""');
+for (const file of files) {
+  const page = read(file), here = path.dirname(path.join(root, file)), up = '../'.repeat(file.split('/').length - 1);
+  assert.equal(shell(page, 'header', up), shell(read('index.html'), 'header', ''), `${file}: another masthead`);
+  assert.equal(shell(page, 'footer', up), shell(read('index.html'), 'footer', ''), `${file}: another footer`);
+  if (file.includes('/')) assert.equal((page.match(/aria-current="page"/g) ?? []).length, 1, `${file}: no current page in the menu`);
+  for (const m of page.matchAll(/<(img|video)\b[^>]*>/g)) assert.match(m[0], m[1] === 'img' ? / alt="[^"]+" data-ko-alt="[^"]+"/ : / aria-label="[^"]+" data-ko-label="[^"]+"/, `${file}: a picture without its text`);
   const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, `${file}: duplicate id`);
   for (const m of page.matchAll(/<(\w+)\b[^>]*?\sdata-ko="([^"]*)"[^>]*>([\s\S]*?)<\/\1>/g)) {
@@ -60,9 +67,17 @@ for (const file of ['index.html', 'tratt/index.html']) {
     if (m[2]) assert.ok(fs.readFileSync(path.join(target, 'index.html'), 'utf8').includes(`id="${m[2]}"`), `${file}: no #${m[2]} in ${m[1]}`);
   }
 }
-assert.ok(pairs > 100, `only ${pairs} bilingual strings`);
+assert.ok(pairs > 330, `only ${pairs} bilingual strings`);
 const style = read('atlas.css');
-assert.doesNotMatch(style + ['chapter.css', 'page.js', 'atlas.js', 'room.js', 'tratt/chapter.js'].map(read).join(''), /url\(["']?https?:|fetch\(|import\(/, 'an outside file in a style or script');
+assert.doesNotMatch(style + ['chapter.css', 'pages.css', 'page.js', 'atlas.js', 'room.js', 'thumbs.js', ...['tratt', 'phase', 'xrr'].map((c) => `research/${c}/chapter.js`)].map(read).join(''), /url\(["']?https?:|fetch\(|import\(/, 'an outside file in a style or script');
+
+// The notes page lists every note, newest first; each chapter has its seven parts and the table of its sources.
+const posts = fs.readdirSync(path.join(__dirname, '..', '_posts')).sort().reverse();
+assert.deepEqual([...read('notes/index.html').matchAll(/<h3><a href="[^"]*notes\/(\d+)\/(\d+)\/([^"/]+)\/">/g)].map((m) => `${m[1]}-${m[2]}-${m[3]}`), posts.map((f) => `${f.slice(0, 7)}-${f.slice(11, -3)}`));
+for (const chapter of ['tratt', 'phase', 'xrr']) {
+  assert.deepEqual([...read(`research/${chapter}/index.html`).matchAll(/<h2 id="([^"]+)"><i>(\d)<\/i>/g)].map((m) => m[2] + m[1]), ['1question', '2picture', '3figure', '4approach', '5results', '6open', '7resources'], chapter);
+  assert.ok(read(`research/${chapter}/sources.md`).includes('| 6 |'), `${chapter}: sources`);
+}
 
 // The pixel laboratory: the same numbers as tratt's lab.json, and the rules of what follows what.
 const { room } = require('../study/atlas/room.js');
@@ -74,11 +89,11 @@ for (const { frames, day, night } of Object.values(lab.states)) for (const file 
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [240 * frames, 180], file);
 }
 // Plays the room for `seconds` and lists the states it passes through.
-const play = (seconds, { night, idleFrom = 0, state = 'type' }) => {
+const play = (seconds, { night, idleFrom = 0, rest = 'type', state = rest }) => {
   const seen = [state];
   for (let t = 0, frame = 0, since = 0; t < seconds * 1000;) {
     t += room.states[state].ms;
-    const [to, at] = room.next(state, frame, { night, idle: t - idleFrom, lasted: t - since });
+    const [to, at] = room.next(state, frame, { night, idle: t - idleFrom, lasted: t - since, rest });
     if (to !== state) { seen.push(to); since = t; }
     [state, frame] = [to, at];
   }
@@ -89,6 +104,8 @@ assert.equal(play(600, { night: false }).includes('sleep'), false, 'nobody sleep
 assert.equal(play(200, { night: true }), 'type coffee type coffee type sleep');
 assert.equal(play(30, { night: true, idleFrom: 1e9, state: 'sleep' }), 'sleep type', 'a visitor wakes the room');
 assert.equal(play(5, { night: true, state: 'turn' }), 'turn type');
+assert.equal(play(60, { night: false, rest: 'sleep' }), 'sleep', 'a page can say what the person does');
+assert.equal(play(5, { night: false, rest: 'sleep', state: 'turn' }), 'turn sleep');
 for (const [width, ratio, pixels] of [[488, 1, 2], [342, 2, 2], [354, 3, 4], [488, 1.25, 2], [200, 1, 1]]) assert.equal(room.scale(width, ratio) * ratio, pixels);
 
 const luminance = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);

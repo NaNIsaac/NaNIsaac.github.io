@@ -6,12 +6,12 @@ const room = {
   coffeeAfter: 40_000, // typing without a break
   sleepAfter: 90_000, // nobody has touched the page, and it is night
 
-  // What comes after the frame on show. `lasted` is the time in this state, `idle` the time since the last visitor input.
-  next(state, frame, { night, idle, lasted }) {
+  // What comes after the frame on show. `lasted` is the time in this state, `idle` the time since the last visitor input,
+  // `rest` what the person does on this page when nothing happens: data-rest on the button, any state listed above.
+  next(state, frame, { night, idle, lasted, rest = 'type' }) {
     const last = frame + 1 >= room.states[state].frames, on = [state, last ? 0 : frame + 1];
-    if (state === 'turn') return last ? ['type', 0] : on;
-    if (state === 'sleep') return night && idle >= room.sleepAfter ? on : ['type', 0];
-    if (state === 'coffee') return last ? ['type', 0] : on;
+    if (state === 'turn' || (state === 'coffee' && rest !== 'coffee')) return last ? [rest, 0] : on;
+    if (state === 'sleep') return rest === 'sleep' || (night && idle >= room.sleepAfter) ? on : [rest, 0];
     if (night && idle >= room.sleepAfter) return ['sleep', 0];
     return last && lasted >= room.coffeeAfter ? ['coffee', 0] : on;
   },
@@ -23,15 +23,16 @@ const room = {
 if (typeof document === 'object') (() => {
   const el = page.$('#room'), box = el.parentElement;
   const night = () => document.body.classList.contains('dark');
+  const rest = el.dataset.rest ?? 'type', folder = new URL('lab/', document.currentScript.src).href;
   const sheets = {}; // drawings that are ready to show
   const load = (name) => {
     if (sheets[name]) return sheets[name];
     const img = new Image();
-    img.src = `lab/${name}.png`;
+    img.src = `${folder}${name}.png`;
     return (sheets[name] = img.decode().then(() => true, () => { delete sheets[name]; return false; }));
   };
 
-  let state = 'type', frame = 0, since = performance.now(), touched = since, timer, seen = !('IntersectionObserver' in window), asked = 0;
+  let state = rest, frame = 0, since = performance.now(), touched = since, timer, seen = !('IntersectionObserver' in window), asked = 0;
   // The old drawing stays until the new one is ready, so a change never shows an empty room.
   async function set(to, at = 0) {
     const ask = ++asked, name = `${to}-${night() ? 'night' : 'day'}`;
@@ -39,12 +40,12 @@ if (typeof document === 'object') (() => {
     if (to !== state) since = performance.now();
     [state, frame] = [to, at];
     el.dataset.state = state;
-    el.style.backgroundImage = `url(lab/${name}.png)`;
+    el.style.backgroundImage = `url(${folder}${name}.png)`;
     el.style.backgroundPositionX = `calc(var(--room) * ${-frame})`;
   }
   async function tick() {
     const now = performance.now();
-    await set(...room.next(state, frame, { night: night(), idle: now - touched, lasted: now - since }));
+    await set(...room.next(state, frame, { night: night(), idle: now - touched, lasted: now - since, rest }));
     run();
   }
   function run() {
@@ -56,13 +57,13 @@ if (typeof document === 'object') (() => {
   fit();
   addEventListener('resize', fit);
   page.$('#theme').addEventListener('click', async () => { clearTimeout(timer); await set(state, frame); run(); });
-  if (page.still) { el.disabled = true; set('type'); return; }
+  if (page.still) { el.disabled = true; set(rest); return; }
 
   for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(type, () => { touched = performance.now(); }, { passive: true });
   el.addEventListener('click', async () => { clearTimeout(timer); if (state !== 'turn') await set('turn'); run(); });
   el.addEventListener('pointerenter', () => load(`turn-${night() ? 'night' : 'day'}`));
   document.addEventListener('visibilitychange', run);
-  set('type').then(run);
+  set(rest).then(run);
   if (!seen) new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(el);
 })();
 

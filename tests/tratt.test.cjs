@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const golden = require('./golden/tratt.json');
 const { atlas } = require('../study/atlas/physics.js');
 globalThis.atlas = atlas;
-const { tratt } = require('../study/atlas/tratt/physics.js');
+const { tratt } = require('../study/atlas/research/tratt/physics.js');
 
 let worst = 0;
 for (const { x, I, t, ...crystal } of golden.cases) x.forEach((v, i) => { worst = Math.max(worst, Math.abs(tratt.intensity(v, t, crystal) - I[i])); });

@@ -1,6 +1,6 @@
 // The three figures of the TraTT chapter.
 (() => {
-  const { $, $$, say, sheet, input, value, show, start } = page;
+  const { say, value, show } = page;
   const crystal = { S: 3, alpha: 3, alphaAc: 60 };
   const sample = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 
@@ -92,13 +92,5 @@
     },
   };
 
-  const draw = (name) => figures[name](sheet($(`canvas[data-figure="${name}"]`)));
-  const waiting = new Set();
-  $$('.chapter input').forEach((el) => el.addEventListener('input', () => {
-    const name = $('canvas', el.closest('figure')).dataset.figure;
-    if (waiting.has(name)) return;
-    waiting.add(name);
-    requestAnimationFrame(() => { waiting.delete(name); draw(name); });
-  }));
-  start(() => Object.keys(figures).forEach(draw));
+  page.figures(figures);
 })();

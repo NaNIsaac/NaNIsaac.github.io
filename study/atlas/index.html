@@ -17,11 +17,11 @@
   <header class="masthead">
     <a class="brand" href="#top"><svg class="pixel" viewBox="0 0 11 11" width="22" height="22" aria-hidden="true"><path class="p-ink" d="M5 0h1v1H5zM3 1h2v1H3zM6 1h2v1H6zM1 2h2v1H1zM8 2h2v1H8zM0 3h1v5H0zM10 3h1v5h-1zM1 8h2v1H1zM8 8h2v1H8zM3 9h2v1H3zM6 9h2v1H6zM5 10h1v1H5z"/><path class="p-blue" d="M2 4h1v3H2zM4 3h3v1H4zM8 4h1v3H8zM4 7h3v1H4z"/><path class="p-red" d="M4 4h3v3H4z"/></svg><span>NaNIsaac</span></a>
     <nav aria-label="Main" data-ko-label="주 메뉴">
-      <a href="../../#research" data-ko="연구">Research</a>
-      <a href="../../#work" data-ko="소프트웨어">Software</a>
-      <a href="../../lab/" data-ko="체험">Lab</a>
-      <a href="../../notes/" data-ko="노트">Notes</a>
-      <a href="../../#contact" data-ko="소개">About</a>
+      <a href="research/" data-ko="연구">Research</a>
+      <a href="software/" data-ko="소프트웨어">Software</a>
+      <a href="playground/" data-ko="체험">Playground</a>
+      <a href="notes/" data-ko="노트">Notes</a>
+      <a href="about/" data-ko="소개">About</a>
     </nav>
     <div class="switches">
       <button id="lang" type="button" aria-label="한국어로 보기">한</button>
@@ -65,7 +65,7 @@
             </figure>
             <p data-ko="GHz 음파가 결정에 들어가면 격자가 주기적으로 휘고, Bragg 피크 옆에 위성 피크가 자랍니다. 음파가 결정을 다 채운 뒤는 교과서에 있지만, 아직 지나가는 동안은 없습니다. TraTT는 그 사이를 계산합니다.">A GHz sound wave bends the lattice periodically, and satellite peaks grow beside the Bragg peak. Once the sound fills the crystal this is textbook material. TraTT computes what happens while the front is still crossing.</p>
             <p class="status" data-ko="오픈소스 솔버(PyPI 0.1, 알파). 아직 실험과 비교하지 않았습니다.">Open-source solver (PyPI 0.1, alpha). Not yet compared with an experiment.</p>
-            <p class="links"><a href="tratt/" data-ko="이야기 읽기">Read the chapter</a><a href="https://github.com/NaNIsaac-Research/TraTT">GitHub</a></p>
+            <p class="links"><a href="research/tratt/" data-ko="이야기 읽기">Read the chapter</a><a href="https://github.com/NaNIsaac-Research/TraTT">GitHub</a></p>
           </article>
 
           <article class="plate" id="phase" role="tabpanel" aria-labelledby="tab-phase">
@@ -78,7 +78,7 @@
             </figure>
             <p data-ko="검출기는 회절파의 세기만 기록하고 위상은 잃어버립니다. QoraPhase는 세기만으로 물체를 되찾는 JAX 프레임워크이고, 입자가 있을 영역도 데이터에서 찾습니다.">The detector keeps the intensity of the diffracted wave and loses its phase. QoraPhase is a JAX framework that recovers the object from the intensity, and finds the region it sits in from the data too.</p>
             <p class="status" data-ko="오픈소스 프레임워크(PyPI 0.2). 측정한 데이터에 대한 검증은 진행 중입니다.">Open-source framework (PyPI 0.2). Validation on measured data is in progress.</p>
-            <p class="links"><a href="../../#phase" data-ko="자세히">Read more</a><a href="https://github.com/NaNIsaac/QoraPhase">GitHub</a><a href="../../lab/#fourier" data-ko="푸리에 벤치">Fourier bench</a></p>
+            <p class="links"><a href="research/phase/" data-ko="이야기 읽기">Read the chapter</a><a href="https://github.com/NaNIsaac/QoraPhase">GitHub</a><a href="../../lab/#fourier" data-ko="푸리에 벤치">Fourier bench</a></p>
           </article>
 
           <article class="plate" id="film" role="tabpanel" aria-labelledby="tab-film">
@@ -92,7 +92,7 @@
             </figure>
             <p data-ko="두께는 무늬 간격에, 거칠기는 곡선이 떨어지는 빠르기에 드러납니다. 거꾸로 곡선에서 박막을 읽는 일이 ReflectoLearn이 푸는 문제입니다. 신경망이 첫 추정을 하고, 같은 물리 모델로 피팅합니다.">Thickness sets the spacing of the fringes and roughness how fast the curve falls. Reading the film back out of the curve is what ReflectoLearn does: a neural network makes the first guess, then a fit through the same physical model.</p>
             <p class="status" data-ko="연구 코드(0.1). 시뮬레이션 데이터로만 검증했습니다.">Research code (0.1), validated on simulated data only.</p>
-            <p class="links"><a href="../../#measure" data-ko="자세히">Read more</a><a href="https://github.com/NaNIsaac-Research/ReflectoLearn">GitHub</a><a href="../../notes/2026/10/what-one-reflectivity-curve-can-tell-you/" data-ko="노트">Note</a></p>
+            <p class="links"><a href="research/xrr/" data-ko="이야기 읽기">Read the chapter</a><a href="https://github.com/NaNIsaac-Research/ReflectoLearn">GitHub</a><a href="../../notes/2026/10/what-one-reflectivity-curve-can-tell-you/" data-ko="노트">Note</a></p>
           </article>
 
           <article class="plate" id="flow" role="tabpanel" aria-labelledby="tab-flow">

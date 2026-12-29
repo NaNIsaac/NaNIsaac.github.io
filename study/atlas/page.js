@@ -11,13 +11,15 @@ const page = (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Same storage keys and data-ko attributes as the rest of the site, so a choice made there holds here.
-  const words = $$('[data-ko]'), labels = $$('[data-ko-label]');
+  const words = $$('[data-ko]'), labels = $$('[data-ko-label]'), pictures = $$('[data-ko-alt]');
   words.forEach((el) => { el.dataset.en = el.innerHTML; });
   labels.forEach((el) => { el.dataset.enLabel = el.getAttribute('aria-label'); });
+  pictures.forEach((el) => { el.dataset.enAlt = el.alt; });
   function language(lang) {
     document.documentElement.lang = lang;
     words.forEach((el) => { el.innerHTML = lang === 'ko' ? el.dataset.ko : el.dataset.en; });
     labels.forEach((el) => el.setAttribute('aria-label', lang === 'ko' ? el.dataset.koLabel : el.dataset.enLabel));
+    pictures.forEach((el) => { el.alt = lang === 'ko' ? el.dataset.koAlt : el.dataset.enAlt; });
     $('#lang').textContent = lang === 'ko' ? 'EN' : '한';
     $('#lang').setAttribute('aria-label', lang === 'ko' ? 'Read in English' : '한국어로 보기');
     night();
@@ -89,5 +91,19 @@ const page = (() => {
     language(store.get('isaac-lang') === 'ko' ? 'ko' : 'en');
     document.fonts.ready.then(redraw);
   }
-  return { $, $$, ko, say, still, palette, rgb, sheet, input, value, show, start };
+  // Draws each canvas[data-figure] with the function of that name, again at most once a frame while its controls move.
+  function figures(all) {
+    const canvases = $$('canvas[data-figure]'), waiting = new Set();
+    const draw = (canvas) => all[canvas.dataset.figure](sheet(canvas));
+    const soon = (canvas) => {
+      if (waiting.has(canvas)) return;
+      waiting.add(canvas);
+      requestAnimationFrame(() => { waiting.delete(canvas); draw(canvas); });
+    };
+    canvases.forEach((canvas) => $$('input', canvas.closest('figure') ?? canvas).forEach((el) => el.addEventListener('input', () => soon(canvas))));
+    start(() => canvases.forEach(draw));
+    return (name) => soon($(`canvas[data-figure="${name}"]`));
+  }
+  if (!$('canvas')) start(() => {});
+  return { $, $$, ko, say, still, palette, rgb, sheet, input, value, show, start, figures };
 })();
