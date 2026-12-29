@@ -1,0 +1,40 @@
+{
+  "frame": {
+    "width": 240,
+    "height": 180
+  },
+  "states": {
+    "type": {
+      "frames": 8,
+      "fps": 8.0,
+      "ms": 125,
+      "loop": true,
+      "day": "type-day.png",
+      "night": "type-night.png"
+    },
+    "coffee": {
+      "frames": 10,
+      "fps": 4.0,
+      "ms": 250,
+      "loop": true,
+      "day": "coffee-day.png",
+      "night": "coffee-night.png"
+    },
+    "sleep": {
+      "frames": 4,
+      "fps": 1.67,
+      "ms": 600,
+      "loop": true,
+      "day": "sleep-day.png",
+      "night": "sleep-night.png"
+    },
+    "turn": {
+      "frames": 8,
+      "fps": 5.56,
+      "ms": 180,
+      "loop": false,
+      "day": "turn-day.png",
+      "night": "turn-night.png"
+    }
+  }
+}
