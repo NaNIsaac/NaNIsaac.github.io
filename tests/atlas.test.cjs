@@ -62,7 +62,35 @@ for (const file of ['index.html', 'tratt/index.html']) {
 }
 assert.ok(pairs > 100, `only ${pairs} bilingual strings`);
 const style = read('atlas.css');
-assert.doesNotMatch(style + ['chapter.css', 'page.js', 'atlas.js', 'tratt/chapter.js'].map(read).join(''), /url\(["']?https?:|fetch\(|import\(/, 'an outside file in a style or script');
+assert.doesNotMatch(style + ['chapter.css', 'page.js', 'atlas.js', 'room.js', 'tratt/chapter.js'].map(read).join(''), /url\(["']?https?:|fetch\(|import\(/, 'an outside file in a style or script');
+
+// The pixel laboratory: the same numbers as tratt's lab.json, and the rules of what follows what.
+const { room } = require('../study/atlas/room.js');
+const lab = JSON.parse(read('lab/lab.json'));
+assert.deepEqual(room.frame, [lab.frame.width, lab.frame.height]);
+assert.deepEqual(room.states, Object.fromEntries(Object.entries(lab.states).map(([k, { frames, ms }]) => [k, { frames, ms }])));
+for (const { frames, day, night } of Object.values(lab.states)) for (const file of [day, night]) {
+  const png = fs.readFileSync(path.join(root, 'lab', file));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [240 * frames, 180], file);
+}
+// Plays the room for `seconds` and lists the states it passes through.
+const play = (seconds, { night, idleFrom = 0, state = 'type' }) => {
+  const seen = [state];
+  for (let t = 0, frame = 0, since = 0; t < seconds * 1000;) {
+    t += room.states[state].ms;
+    const [to, at] = room.next(state, frame, { night, idle: t - idleFrom, lasted: t - since });
+    if (to !== state) { seen.push(to); since = t; }
+    [state, frame] = [to, at];
+  }
+  return seen.join(' ');
+};
+assert.equal(play(50, { night: false }), 'type coffee type');
+assert.equal(play(600, { night: false }).includes('sleep'), false, 'nobody sleeps by day');
+assert.equal(play(200, { night: true }), 'type coffee type coffee type sleep');
+assert.equal(play(30, { night: true, idleFrom: 1e9, state: 'sleep' }), 'sleep type', 'a visitor wakes the room');
+assert.equal(play(5, { night: true, state: 'turn' }), 'turn type');
+for (const [width, ratio, pixels] of [[488, 1, 2], [342, 2, 2], [354, 3, 4], [488, 1.25, 2], [200, 1, 1]]) assert.equal(room.scale(width, ratio) * ratio, pixels);
+
 const luminance = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
 const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 for (const block of [style.match(/:root \{([\s\S]*?)\n\}/)[1], style.match(/\n\.dark \{([\s\S]*?)\n\}/)[1]]) {

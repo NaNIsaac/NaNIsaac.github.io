@@ -1,0 +1,69 @@
+// The pixel laboratory in Fig. 1. The drawings and their rates are described in lab/lab.json; the numbers are
+// repeated here to save a request, and tests/atlas.test.cjs keeps the two equal.
+const room = {
+  frame: [240, 180],
+  states: { type: { frames: 8, ms: 125 }, coffee: { frames: 10, ms: 250 }, sleep: { frames: 4, ms: 600 }, turn: { frames: 8, ms: 180 } },
+  coffeeAfter: 40_000, // typing without a break
+  sleepAfter: 90_000, // nobody has touched the page, and it is night
+
+  // What comes after the frame on show. `lasted` is the time in this state, `idle` the time since the last visitor input.
+  next(state, frame, { night, idle, lasted }) {
+    const last = frame + 1 >= room.states[state].frames, on = [state, last ? 0 : frame + 1];
+    if (state === 'turn') return last ? ['type', 0] : on;
+    if (state === 'sleep') return night && idle >= room.sleepAfter ? on : ['type', 0];
+    if (state === 'coffee') return last ? ['type', 0] : on;
+    if (night && idle >= room.sleepAfter) return ['sleep', 0];
+    return last && lasted >= room.coffeeAfter ? ['coffee', 0] : on;
+  },
+
+  // The largest size at which every pixel of the drawing covers a whole number of screen pixels.
+  scale: (width, ratio) => Math.max(1, Math.floor((width * ratio) / room.frame[0])) / ratio,
+};
+
+if (typeof document === 'object') (() => {
+  const el = page.$('#room'), box = el.parentElement;
+  const night = () => document.body.classList.contains('dark');
+  const sheets = {}; // drawings that are ready to show
+  const load = (name) => {
+    if (sheets[name]) return sheets[name];
+    const img = new Image();
+    img.src = `lab/${name}.png`;
+    return (sheets[name] = img.decode().then(() => true, () => { delete sheets[name]; return false; }));
+  };
+
+  let state = 'type', frame = 0, since = performance.now(), touched = since, timer, seen = !('IntersectionObserver' in window), asked = 0;
+  // The old drawing stays until the new one is ready, so a change never shows an empty room.
+  async function set(to, at = 0) {
+    const ask = ++asked, name = `${to}-${night() ? 'night' : 'day'}`;
+    if (!(await load(name)) || ask !== asked) return;
+    if (to !== state) since = performance.now();
+    [state, frame] = [to, at];
+    el.dataset.state = state;
+    el.style.backgroundImage = `url(lab/${name}.png)`;
+    el.style.backgroundPositionX = `calc(var(--room) * ${-frame})`;
+  }
+  async function tick() {
+    const now = performance.now();
+    await set(...room.next(state, frame, { night: night(), idle: now - touched, lasted: now - since }));
+    run();
+  }
+  function run() {
+    clearTimeout(timer);
+    if (!page.still && seen && !document.hidden) timer = setTimeout(tick, room.states[state].ms);
+  }
+
+  const fit = () => el.style.setProperty('--room', `${room.frame[0] * room.scale(box.clientWidth, devicePixelRatio || 1)}px`);
+  fit();
+  addEventListener('resize', fit);
+  page.$('#theme').addEventListener('click', async () => { clearTimeout(timer); await set(state, frame); run(); });
+  if (page.still) { el.disabled = true; set('type'); return; }
+
+  for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(type, () => { touched = performance.now(); }, { passive: true });
+  el.addEventListener('click', async () => { clearTimeout(timer); if (state !== 'turn') await set('turn'); run(); });
+  el.addEventListener('pointerenter', () => load(`turn-${night() ? 'night' : 'day'}`));
+  document.addEventListener('visibilitychange', run);
+  set('type').then(run);
+  if (!seen) new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(el);
+})();
+
+if (typeof module === 'object') module.exports = { room };

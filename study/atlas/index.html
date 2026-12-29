@@ -39,8 +39,8 @@
         <p class="links"><a href="https://github.com/NaNIsaac">GitHub</a><a href="mailto:isaacyong@naver.com" data-ko="메일">Email</a></p>
       </div>
       <figure class="lab">
-        <div class="frame"><div class="lab-place" role="img" aria-label="Empty frame kept for the pixel laboratory, a drawing that is not made yet." data-ko-label="픽셀 연구실 그림이 들어갈 빈 액자입니다. 그림은 아직 없습니다."><span data-ko="픽셀 연구실 자리">Pixel laboratory</span><span>240 × 180 px</span></div></div>
-        <figcaption><b>Fig. 1</b> <span data-ko="방사광가속기 빔라인 제어실. 그림은 준비 중입니다.">A beamline control room. The drawing is still to come.</span></figcaption>
+        <div class="frame"><button id="room" type="button" aria-describedby="room-hint" aria-label="Pixel drawing of a beamline control room: someone in a lab coat types at a desk with two screens, beside a rack of electronics and a crystal model." data-ko-label="빔라인 제어실을 그린 픽셀 그림. 실험복을 입은 사람이 화면 두 개가 놓인 책상에서 타자를 치고, 옆에는 장비 랙과 결정 모형이 있습니다."></button></div>
+        <figcaption><b>Fig. 1</b> <span data-ko="방사광가속기 빔라인 제어실.">A beamline control room.</span> <span id="room-hint" data-ko="누르면 돌아봅니다.">Click, and someone looks up.</span></figcaption>
       </figure>
     </section>
 
@@ -164,5 +164,6 @@
   <script src="physics.js" defer></script>
   <script src="page.js" defer></script>
   <script src="atlas.js" defer></script>
+  <script src="room.js" defer></script>
 </body>
 </html>
