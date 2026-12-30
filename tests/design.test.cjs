@@ -66,6 +66,8 @@ assert.equal(play(30, { night: true, idleFrom: 1e9, state: 'sleep' }), 'sleep ty
 assert.equal(play(5, { night: true, state: 'turn' }), 'turn type');
 assert.equal(play(60, { night: false, rest: 'sleep' }), 'sleep', 'a page can say what the person does');
 assert.equal(play(5, { night: false, rest: 'sleep', state: 'turn' }), 'turn sleep');
+for (const rest of room.standing) assert.equal(play(600, { night: true, rest }), rest, `${rest}: nobody jumps to the chair`);
+for (const rest of ['debug', 'write']) assert.equal(play(200, { night: true, rest }), `${rest} coffee ${rest} coffee ${rest} sleep`);
 for (const [width, ratio, pixels] of [[488, 1, 2], [342, 2, 2], [354, 3, 4], [488, 1.25, 2], [200, 1, 1]]) assert.equal(room.scale(width, ratio) * ratio, pixels);
 
 // Nothing the design loads comes from another site, and what the styles name exists.

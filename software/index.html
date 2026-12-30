@@ -1,0 +1,103 @@
+---
+layout: atlas
+title: Software
+description: "Scientific software and developer tools by Isaac Yong: TraTT, QoraPhase, ReflectoLearn, QoraFlow, QoraDFXM, X-ray Toolkit, codigest and more."
+section: software
+kind: index
+styles: [pages]
+scripts: [/atlas/page.js, /atlas/room.js]
+noindex: true
+sitemap: false
+---
+    <header class="heading">
+      <div>
+        <h1 data-ko="소프트웨어">Software</h1>
+        <p data-ko="제가 짠 코드는 대부분 실험에 필요해서 시작했습니다.">Most of the code I write started because an experiment needed it.</p>
+      </div>
+      <figure class="lab">
+        <div class="frame"><button id="room" data-rest="debug" type="button" aria-label="Pixel drawing of a beamline control room: someone in a lab coat looks for a bug in the code on the screens." data-ko-label="빔라인 제어실을 그린 픽셀 그림. 실험복을 입은 사람이 화면의 코드에서 버그를 찾습니다."></button></div>
+      </figure>
+    </header>
+
+    <section aria-labelledby="science">
+      <h2 id="science" data-ko="연구용 소프트웨어">Scientific software</h2>
+      <ul class="ledger">
+        <li>
+          <h3><a href="https://github.com/NaNIsaac-Research/TraTT">TraTT</a></h3>
+          <p data-ko="음파가 결정을 지나는 동안 음향 위성 피크가 생겨나는 과정을 계산합니다.">Computes how acoustic Bragg satellites form while the sound is still crossing the crystal.</p>
+          <p class="where"><span data-ko="시간분해 X선 회절 계산. PyPI 0.1, 해석해와 비교해 검증했습니다.">Time-resolved X-ray diffraction. PyPI 0.1, checked against closed-form solutions.</span> <a href="/research/tratt/" data-ko="1장">Chapter 1</a></p>
+          <span class="kind">Python</span>
+        </li>
+        <li>
+          <h3><a href="https://github.com/NaNIsaac/QoraPhase">QoraPhase</a></h3>
+          <p data-ko="결맞음 회절 무늬에서 실공간 물체를 복원합니다.">Recovers real-space objects from coherent diffraction patterns.</p>
+          <p class="where"><span data-ko="CDI와 Bragg CDI, CPU와 GPU. PyPI 0.2, 측정 데이터 검증은 진행 중입니다.">CDI and Bragg CDI, on CPU or GPU. PyPI 0.2, measured data still in progress.</span> <a href="/research/phase/" data-ko="2장">Chapter 2</a></p>
+          <span class="kind">Python, JAX</span>
+        </li>
+        <li>
+          <h3><a href="https://github.com/NaNIsaac-Research/ReflectoLearn">ReflectoLearn</a></h3>
+          <p data-ko="X선 반사율 곡선에서 박막의 두께, 거칠기, 밀도를 추정합니다.">Reads film thickness, roughness and density from an X-ray reflectivity curve.</p>
+          <p class="where"><span data-ko="박막 반사율 분석. 버전 0.1, 시뮬레이션 데이터로만 검증했습니다.">Thin-film reflectivity. Version 0.1, validated on synthetic data only.</span> <a href="/research/xrr/" data-ko="3장">Chapter 3</a></p>
+          <span class="kind">Python, PyTorch</span>
+        </li>
+        <li>
+          <h3><a href="https://github.com/NaNIsaac/QoraFlow">QoraFlow</a></h3>
+          <p data-ko="펌프-프로브 측정의 검출기 영상을 시간에 따른 신호로 정리합니다.">Turns pump-probe detector frames into a time series.</p>
+          <p class="where"><span data-ko="PAL-XFEL 데이터. 버전 0.1, 시뮬레이션 데이터로 검증합니다. Kim Jooheun(@paulpeterkim)이 2021–2023년에 작성한 XFEL_data를 다시 설계했습니다.">Data from PAL-XFEL. Version 0.1, validated on synthetic data. A refactor of XFEL_data by Kim Jooheun (@paulpeterkim), 2021–2023.</span></p>
+          <span class="kind">Python, HDF5</span>
+        </li>
+        <li>
+          <h3><a href="https://github.com/NaNIsaac/QoraDFXM">QoraDFXM</a></h3>
+          <p data-ko="암시야 X선 현미경(DFXM) 영상의 고리에 타원을 맞추고 프로파일을 구합니다.">Fits the rings in dark-field X-ray microscopy images and extracts their profiles.</p>
+          <p class="where"><span data-ko="명령줄이나 데스크톱 앱으로 씁니다. 버전 0.1, 시뮬레이션 데이터로 검증합니다.">On the command line or as a desktop app. Version 0.1, validated on synthetic data.</span></p>
+          <span class="kind">Python, PySide6</span>
+        </li>
+        <li>
+          <h3><a href="https://github.com/NaNIsaac/CXD">CXD</a></h3>
+          <p data-ko="결정을 돌려 가며 기록한 결맞음 회절 영상을 역공간(q)으로 옮기고 3차원으로 보여 줍니다.">Maps a rocking scan of coherent diffraction frames into q-space and shows it in three dimensions.</p>
+          <p class="where"><span data-ko="SPEC과 Timepix 검출기로 기록한 Bragg CDI 데이터. PyPI에는 아직 올리지 않았습니다.">Bragg CDI data recorded with SPEC and a Timepix detector. Not on PyPI yet.</span></p>
+          <span class="kind">Python</span>
+        </li>
+        <li>
+          <h3><a href="https://xray.ooguy.com/">X-ray Toolkit</a></h3>
+          <p data-ko="X선 계산기 20여 종과 빔타임 기록 양식입니다.">About two dozen X-ray calculators and beamtime logbook templates.</p>
+          <p class="where"><span data-ko="인터넷이 되지 않는 제어실 PC. CentOS 7의 Firefox 60에서도 돌아갑니다.">Control-room PCs with no internet, down to Firefox 60 on CentOS 7.</span></p>
+          <span class="kind">ES5, offline</span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="developer">
+      <h2 id="developer" data-ko="개발 도구">Developer tools</h2>
+      <ul class="ledger">
+        <li>
+          <h3><a href="https://pypi.org/project/codigest/">codigest</a></h3>
+          <p data-ko="코드베이스를 LLM에 넘기기 좋은 형태로 정리합니다.">Packs the context of a codebase for a language model.</p>
+          <p class="where"><span data-ko="명령줄에서 씁니다.">On the command line.</span></p>
+          <span class="kind">PyPI</span>
+        </li>
+        <li>
+          <h3><a href="https://pypi.org/project/roi_rectangle/">roi_rectangle</a></h3>
+          <p data-ko="사각형 관심 영역(ROI)을 다룹니다.">Handles rectangular regions of interest.</p>
+          <p class="where"><span data-ko="Python 스크립트의 검출기 영상.">Detector images in Python scripts.</span></p>
+          <span class="kind">PyPI</span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="upstream">
+      <h2 id="upstream" data-ko="다른 프로젝트에 보낸 PR">Pull requests to other projects</h2>
+      <ul class="ledger">
+        <li>
+          <h3><a href="https://github.com/pydata/xarray/pull/11720">xarray</a></h3>
+          <p data-ko="계산 안내서에 이동창 연산 튜토리얼 링크를 넣었습니다.">Links the windowed operations tutorial from the computation guide.</p>
+          <span class="kind">#11720</span>
+        </li>
+        <li>
+          <h3><a href="https://github.com/python/cpython/pull/159189">CPython</a></h3>
+          <p data-ko="IDLE Shell에 문법 오류 진단을 모두 보여 줍니다.">Shows full syntax error diagnostics in the IDLE Shell.</p>
+          <span class="kind">#159189</span>
+        </li>
+      </ul>
+      <p class="status" data-ko="제출한 PR 목록입니다. 병합되었다는 뜻은 아닙니다.">Submitted pull requests; listing them does not mean they were merged.</p>
+    </section>

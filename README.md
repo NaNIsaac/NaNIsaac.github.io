@@ -6,6 +6,7 @@ Personal site of **Isaac Yong (용이삭) / NaNIsaac** — https://nanisaac.gith
 |---|---|
 | `/` | Personal home page: a short introduction beside a live 2D wave simulation (`wave.js`, a fixed double slit; clicks and moves ripple it, and a ghost hand shows how until you do), then research, software, talks, notes, open source and contact |
 | `/lab/` | Fourier & Filtering sandbox (`fourier.js`, `lab/lab.js`) and X-ray reflectivity (`xrr.js`, `xrr-input.js`, `lab/xrr-lab.js`) |
+| `/research/`, `/software/`, `/playground/`, `/about/` | Pages in the new design (`_layouts/atlas.html`, `atlas/`). Not linked or listed for search engines yet |
 | `/notes/` | Notes written as Markdown in `_posts/`, built by GitHub Pages' Jekyll |
 | `` ` `` key | Owner terminal, not linked anywhere on the site: quick capture, ideas, shortcuts (`terminal.js`) |
 
@@ -71,6 +72,14 @@ Nothing on the site points to the terminal; press `` ` `` on any page to open it
   describing it.
 - Colors are CSS variables at the top of `style.css` (`body.light` for the light theme).
 
+## Pages in the new design
+
+A page starts with front matter: `layout: atlas`, `title`, `description`, `section` (its place in the menu), `kind`
+(`index` or `chapter`), `styles` and `scripts`. Figures are `<canvas data-figure="name">` drawn by `page.figures`.
+
+- After adding Korean text run `scripts/build-fonts.py`; `tests/design.test.cjs` says when that was forgotten.
+- The research chapters say only what is public. `docs/sources/` names the source of each statement.
+
 ## Preview locally
 
 Opening `index.html` or `lab/index.html` directly works, or:
@@ -91,6 +100,10 @@ node tests/seo.test.cjs       # JSON-LD parses, one Person @id everywhere, canon
 node tests/xrr.test.cjs       # xrr.js vs ReflectoLearn's golden curves (1e-10 in log10 R), Fresnel limits
 node tests/xrr-input.test.cjs # CNN input vs ReflectoLearn's golden model input (exact)
 node tests/i18n.test.cjs      # each data-ko string links where its English does; every video cue has both languages
+node tests/design.test.cjs    # shared design: plate numbers, pixel laboratory, contrast, fonts hold every character
+node tests/pages.test.cjs     # new pages: both languages, links, seven parts per chapter
+node tests/tratt.test.cjs     # the TraTT chapter's solver vs tratt itself
+node tests/chapters.test.cjs  # what the phase and reflectivity captions claim
 node tests/addresses.test.cjs # every address and #anchor the site has given out still exists
 ```
 

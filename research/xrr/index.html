@@ -1,0 +1,106 @@
+---
+layout: atlas
+title: What one curve can tell you
+description: "Reading thickness, roughness and density of a thin film out of one X-ray reflectivity curve, and why the search for them goes wrong."
+section: research
+kind: chapter
+styles: [chapter]
+scripts: [/xrr.js, /atlas/physics.js, /research/xrr/physics.js, /atlas/page.js, /research/xrr/chapter.js]
+noindex: true
+sitemap: false
+---
+    <header class="opening">
+      <p class="kicker" data-ko="3장 / 반사율">Chapter 3 / Reflectivity</p>
+      <h1 data-ko="곡선 하나로 알 수 있는 것">What one curve can tell you</h1>
+      <p class="subtitle" data-ko="박막의 X선 반사율">X-ray reflectivity of thin films</p>
+    </header>
+
+    <section aria-labelledby="question">
+      <h2 id="question"><i>1</i> <span data-ko="질문">Question</span></h2>
+      <div class="prose">
+        <p data-ko="박막에 아주 낮은 각도로 X선을 비추고, 각도를 높여 가며 반사된 세기를 잽니다. 곡선은 10의 몇 제곱씩 떨어지고, 그 위에 물결무늬가 생깁니다.">Shine X-rays on a thin film at a grazing angle and record how much is reflected as the angle grows. The curve falls by many powers of ten, with ripples on the way.</p>
+        <p data-ko="박막의 두께와 거칠기, 밀도가 모두 이 곡선 하나에 들어 있습니다. <strong>거꾸로 꺼낼 수 있을까요? 답은 하나뿐일까요?</strong>">The thickness, the roughness and the density of the film are all in that one curve. <strong>Do they come out again, and is there only one answer?</strong></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="picture">
+      <h2 id="picture"><i>2</i> <span data-ko="물리 그림">Physical picture</span></h2>
+      <div class="prose">
+        <p data-ko="파동의 일부는 박막의 윗면에서, 일부는 아랫면에서 반사됩니다. 아랫면에서 온 파동은 더 먼 길을 옵니다. 둘의 박자가 맞으면 세기가 커지고, 어긋나면 서로 지웁니다.">Part of the wave is reflected at the surface of the film, part at the bottom. The second one travels further. When the two arrive in step they add; when they arrive out of step they cancel.</p>
+        <p data-ko="각도를 바꾸면 더 가는 거리가 달라져서, 반사가 밝아졌다 어두워지기를 되풀이합니다. 이 물결무늬를 Kiessig 무늬라고 합니다. <em>박막이 두꺼울수록 무늬가 촘촘해지며</em>, 간격은 대략 2π를 두께로 나눈 값입니다.">Turning the angle changes the extra path, so the reflection goes bright and dark in turn. The ripples are called Kiessig fringes. <em>A thicker film gives closer fringes</em>, about 2π divided by the thickness apart.</p>
+        <p data-ko="거칠기는 경계를 흐리게 해서 곡선을 더 빨리 떨어뜨립니다. 밀도는 X선이 모두 반사되는 한계 각도를 정합니다.">Roughness blurs each interface and makes the curve fall faster. Density sets the angle below which everything is reflected.</p>
+      </div>
+      <figure>
+        <div class="frame"><canvas data-figure="waves" role="img" aria-label="An X-ray meets a film on silicon; one ray reflects from the surface and one from the bottom. Beside it, the two waves and their sum." data-ko-label="실리콘 위의 박막에 X선이 닿아 한 갈래는 윗면에서, 한 갈래는 아랫면에서 반사됩니다. 옆에는 두 파동과 그 합이 있습니다."></canvas></div>
+        <div class="controls"><label for="waves-q" data-ko="각도(q)">Angle, as q</label><input id="waves-q" type="range" min="0.09" max="0.3" step="0.001" value="0.14"><output for="waves-q"></output></div>
+        <figcaption><b>Fig. 1</b> <span data-ko="실리콘 위에 놓인 두께 240 Å의 매끈한 박막입니다. 파동마다 한 번씩만 반사한다고 보았고, 이 각도에서는 약 1% 안에서 맞습니다. 빛의 각도는 실제보다 훨씬 크게 그렸습니다.">A smooth film, 240 Å thick, on silicon. Each wave is reflected once, which is accurate to about 1% at these angles. The rays are drawn much steeper than they are.</span></figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="figure">
+      <h2 id="figure"><i>3</i> <span data-ko="움직이는 그림">Interactive figure</span></h2>
+      <div class="prose">
+        <p data-ko="어떤 박막을 측정한 곡선입니다. 찾아보세요. 세 손잡이를 움직여 선이 점들을 지나게 하면 됩니다. 아래 곡선은 두께만 바꿀 때 어긋남이 어떻게 달라지는지를 보여 줍니다.">Here is a scan of a film. Find it: move the three controls until the line runs through the points. The curve below shows how the misfit would change if you moved only the thickness.</p>
+        <p data-ko="아래 곡선에는 작은 골이 가득합니다. 내리막만 따라가는 탐색은 가장 가까운 골에서 멈춥니다. 맞는 두께는 그 사이에 있는 좁은 우물입니다.">That lower curve is full of small dips. A search that only walks downhill stops in the nearest one. The right thickness is a narrow well among them.</p>
+      </div>
+      <figure>
+        <div class="frame"><canvas data-figure="fit" class="tall" role="img" aria-label="Above, simulated reflectivity points and the curve of the chosen film. Below, the misfit against thickness, with many shallow dips and one deep narrow one." data-ko-label="위는 시뮬레이션한 반사율 점들과 고른 박막의 곡선입니다. 아래는 두께에 따른 어긋남으로, 얕은 골이 많고 깊고 좁은 골이 하나 있습니다."></canvas></div>
+        <div class="controls"><label for="fit-d" data-ko="두께">Thickness</label><input id="fit-d" type="range" min="80" max="400" step="2" value="180"><output for="fit-d"></output></div>
+        <div class="controls"><label for="fit-s" data-ko="거칠기">Roughness</label><input id="fit-s" type="range" min="0" max="15" step="0.5" value="4"><output for="fit-s"></output></div>
+        <div class="controls"><label for="fit-r" data-ko="밀도(SLD)">Density (SLD)</label><input id="fit-r" type="range" min="21" max="80" step="1" value="40"><output for="fit-r"></output></div>
+        <div class="controls"><button type="button" id="fit-show" data-ko="답 보기">Show the film</button></div>
+        <div class="controls"><button type="button" id="fit-noise" data-ko="잡음 다시 뽑기">New noise</button></div>
+        <figcaption><b>Fig. 2</b> <span data-ko="측정이 아닌 시뮬레이션입니다. 실리콘 위 단일 박막, Cu Kα, 10<sup>7</sup> count의 계수 잡음과 약한 배경을 넣었습니다. 산화막과 장비 효과는 없습니다. 어긋남은 선과 점의 평균적인 거리를 10의 거듭제곱 단위로 나타낸 값입니다. 계산에는 이 사이트의 반사율 코드를 쓰며, ReflectoLearn의 기준 엔진과 일치합니다.">A simulated scan, not a measurement: one film on silicon, Cu Kα, counting noise at 10<sup>7</sup> counts and a small background. No oxide, no instrument effects. The misfit is the typical distance between line and points in powers of ten. Both use the reflectivity code of this site, which matches ReflectoLearn's reference engine.</span></figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="approach">
+      <h2 id="approach"><i>4</i> <span data-ko="방법">Approach</span></h2>
+      <div class="prose">
+        <p data-ko="<a href=&quot;https://github.com/NaNIsaac-Research/ReflectoLearn&quot;>ReflectoLearn</a>은 문제를 둘로 나눕니다. 먼저 신경망이 곡선 전체를 보고 첫 추정을 해서, 탐색이 알맞은 곳에서 시작하게 합니다. 그다음에는 물리 모델을 그대로 쓰는 피팅이 이어받습니다."><a href="https://github.com/NaNIsaac-Research/ReflectoLearn">ReflectoLearn</a> splits the problem in two. A neural network looks at the whole curve and makes a first guess, so the search starts in the right place. Then an ordinary fit takes over, through the physical model itself.</p>
+        <p data-ko="신경망은 측정한 곡선을 본 적이 없습니다. 학습 곡선은 그때그때 시뮬레이션으로 만들고, 실제 장비처럼 망가뜨립니다. 광자 노이즈, 유한한 분해능, 시료보다 넓은 빔, 얇은 산화막, 약간의 각도 오차를 넣습니다.">The network has never seen a measured curve. Every training curve is simulated on the spot and then spoiled the way an instrument would: photon noise, limited resolution, a beam wider than the sample, a thin oxide, a small error in the angle.</p>
+      </div>
+      <figure>
+        <div class="frame"><video src="/assets/xrefine-training.mp4" poster="/assets/xrefine-training.png" controls muted loop playsinline preload="none" width="960" height="600" aria-label="XRefine on one simulated reflectivity curve: the network's curve over 266 training epochs, then the refinement fitting it onto the target." data-ko-label="시뮬레이션한 반사율 곡선 하나에 대한 XRefine 실행. 266 epoch 동안 학습하며 바뀌는 신경망의 곡선과, 이어서 목표 곡선에 맞춰 가는 피팅 과정입니다."></video></div>
+        <figcaption><b>Fig. 3</b> <span data-ko="ReflectoLearn보다 먼저 만든 신경망 XRefine을 시뮬레이션 곡선 하나에 실제로 돌려 녹화했습니다. 266번 학습한 뒤 피팅이 이어집니다. 회색은 노이즈를 넣은 시뮬레이션 곡선입니다. 가장 낮은 각도에서 세기가 줄어드는 것은 시료가 짧아 빔 일부가 벗어나기 때문입니다. 측정 데이터가 아닙니다.">A recorded run of XRefine, the network before ReflectoLearn, on one simulated curve: 266 rounds of training, then the fit. Grey is the simulated curve with noise. The drop at the lowest angles is the beam missing a short sample. Not measured data.</span></figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="results">
+      <h2 id="results"><i>5</i> <span data-ko="알아낸 것">Results</span></h2>
+      <div class="prose">
+        <h3 data-ko="틀린 답은 대부분 탐색의 잘못이었다">Most wrong answers were the search's fault</h3>
+        <p data-ko="피팅이 틀린 박막을 내놓았다면, 탐색이 엉뚱한 곳에서 멈췄거나 곡선에 답이 없는 것입니다. 시뮬레이션한 단일 박막 세 가지에서는 앞쪽이었습니다. 피팅 범위 안에서 곡선만으로 박막을 가려낼 수 있었고, 틀리게 끝난 피팅 48번 가운데 43번은 탐색의 실패였습니다. 나머지 다섯 번은 무엇을 최소로 만들지 잘못 정한 탓이었습니다. 모두 모델을 정확히 따르는 박막의 이야기입니다.">When a fit gives the wrong film, either the search stopped in the wrong place or the curve does not hold the answer. For three simulated single films it was the first. Within the bounds of the fit each film could be told from its curve, and of 48 fits that ended wrong, 43 were failures of the search. The other five came from what the fit was asked to minimise. All of this is for films that follow the model exactly.</p>
+        <h3 data-ko="더 나은 규칙, 아직은 모자란 결과">A better rule, not yet good enough</h3>
+        <p data-ko="곡선의 로그 대신 광자 수 자체에 맞추면, 시작 48번 가운데 46번이 가장 좋은 답에 이르렀습니다. 새 잡음과 새 박막으로 다시 해 보니 48번 가운데 42번이었고, 미리 적어 둔 기준 43번에 하나 모자랐습니다. 그래서 기본값이 아니라 선택 사항으로 두었습니다.">Fitting the photon counts themselves, instead of the logarithm of the curve, reached the best fit from 46 of 48 starts. On new noise and a new film it was 42 of 48, one short of the 43 I had written down beforehand. So it is an option, not the default.</p>
+        <h3 data-ko="한 층이면 답도 하나, 시험한 범위에서는">One layer, one answer, as far as tested</h3>
+        <p data-ko="여러 조건을 시뮬레이션으로 훑었을 때, 단일 박막 19가지에서는 모두 해가 하나였습니다. 그 가운데 12가지는 두께가 느슨하게 정해졌고, 대부분 <span class=&quot;keep&quot;>2–4%</span> 정도였습니다. 일부는 탐색이 충분하지 않아, 두 번째 해가 없다고 단정할 수는 없습니다.">In a scan of simulated conditions, all 19 with a single film had one solution. In 12 of them the thickness was loose, mostly by <span class="keep">2–4%</span>. Some of these rest on a thin search, so a second solution is not ruled out.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="open">
+      <h2 id="open"><i>6</i> <span data-ko="아직 모르는 것">Open questions</span></h2>
+      <div class="prose">
+        <ul class="open">
+          <li data-ko="<strong>실제 박막에서는?</strong> 여기 있는 것은 모두 시뮬레이션입니다. 측정한 곡선으로는 아직 검증하지 못했습니다."><strong>What about a real film?</strong> Everything here is simulated. No measured curve has been validated yet.</li>
+          <li data-ko="<strong>두 층이라면?</strong> 모릅니다. 두 층짜리 조건 18가지 가운데 13가지는 풀지 못했습니다. 어느 시작도 실제 박막을 찾지 못했기 때문입니다. 탐색이 약했다는 뜻이지, 답이 하나라는 뜻이 아닙니다."><strong>And two layers?</strong> Unknown. Of 18 two-layer conditions, 13 were never solved: no start found the true film. That says the search was too weak, not that the answer is unique.</li>
+          <li data-ko="<strong>산화막은 어느 쪽에 있을까요?</strong> 제가 만든 프로그램끼리도 달랐습니다. 얇은 산화막을 어떤 것은 박막 아래에, 어떤 것은 위에 두었습니다. 시험용 박막 하나에서는 두 곡선이 중앙값으로 60% 차이가 났습니다. 이것이 이전 피팅을 망쳤는지는 아직 확인하지 않았습니다."><strong>Which side is the oxide on?</strong> My own programs disagreed: some put the thin oxide under the film, some on top. For one test film the two curves differ by a median of 60%. Whether this spoiled earlier fits has not been checked.</li>
+          <li data-ko="<strong>실패할 피팅을 미리 알 수 있을까요?</strong> Fisher 정보는 정답 근처에서 곡선이 각 값을 얼마나 날카롭게 정하는지를 나타냅니다. 어떤 피팅이 실패할지도 알려 주는지는 결론이 나지 않았습니다."><strong>Can a failed fit be predicted?</strong> Fisher information measures how sharply a curve fixes each number near the right answer. Whether it also tells which fits will fail is unresolved.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="resources">
+      <h2 id="resources"><i>7</i> <span data-ko="자료">Resources</span></h2>
+      <div class="prose">
+        <dl class="sources">
+          <div><dt data-ko="코드">Code</dt><dd><a href="https://github.com/NaNIsaac-Research/ReflectoLearn">ReflectoLearn</a>, <a href="https://github.com/NaNIsaac/XRefine">XRefine</a></dd></div>
+          <div><dt data-ko="문서">Documentation</dt><dd><a href="https://nanisaac.github.io/docs/reflectolearn/" data-ko="학습과 피팅">Training and fitting</a></dd></div>
+          <div><dt data-ko="결과 목록">Findings</dt><dd><a href="https://github.com/NaNIsaac-Research/ReflectoLearn/blob/main/docs/FINDINGS.md" data-ko="확인한 결과와 열린 가설">Checked results and open hypotheses</a></dd></div>
+          <div><dt data-ko="노트">Notes</dt><dd><a href="/notes/2026/10/what-one-reflectivity-curve-can-tell-you/">What one reflectivity curve can tell you</a><br><a href="/notes/2026/10/the-same-oxide-two-conventions/">The same oxide, two conventions</a></dd></div>
+          <div><dt data-ko="해 보기">Try it</dt><dd><a href="/lab/#xrr" data-ko="반사율 벤치">The reflectivity bench</a></dd></div>
+        </dl>
+        <p class="status" data-ko="연구 코드 0.1이며 PyPI에는 올리지 않았습니다.">Research code, version 0.1, not on PyPI.</p>
+        <p class="links"><a href="/research/" data-ko="모든 장">All chapters</a></p>
+      </div>
+    </section>

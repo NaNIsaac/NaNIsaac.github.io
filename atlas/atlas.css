@@ -64,6 +64,10 @@ figcaption b { font: 13px/1 var(--meta); color: var(--ink); margin-right: 6px; }
 /* One frame of a strip of frames; room.js moves the strip and sets --room to a whole multiple of 240 screen pixels. */
 #room { --room: 480px; width: var(--room); height: calc(var(--room) * .75); background: url(lab/type-day.png) 0 0 / auto 100% no-repeat; image-rendering: pixelated; }
 .dark #room { background-image: url(lab/type-night.png); }
+#room[data-rest="operate"] { background-image: url(lab/operate-day.png); } .dark #room[data-rest="operate"] { background-image: url(lab/operate-night.png); }
+#room[data-rest="debug"] { background-image: url(lab/debug-day.png); } .dark #room[data-rest="debug"] { background-image: url(lab/debug-night.png); }
+#room[data-rest="write"] { background-image: url(lab/write-day.png); } .dark #room[data-rest="write"] { background-image: url(lab/write-night.png); }
+#room[data-rest="broken"] { background-image: url(lab/broken-day.png); } .dark #room[data-rest="broken"] { background-image: url(lab/broken-night.png); }
 #room:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) { #room-hint { display: none; } }
 

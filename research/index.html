@@ -1,0 +1,70 @@
+---
+layout: atlas
+title: Research
+description: "Three questions about X-ray diffraction, each a short chapter with figures that compute in the browser: acoustic Bragg satellites, phase retrieval and thin-film reflectivity."
+section: research
+kind: index
+styles: [pages]
+scripts: [/fourier.js, /xrr.js, /atlas/physics.js, /research/tratt/physics.js, /atlas/page.js, /atlas/room.js, /atlas/thumbs.js]
+noindex: true
+sitemap: false
+---
+    <header class="heading">
+      <div>
+        <h1 data-ko="연구">Research</h1>
+        <p data-ko="산란과 회절의 물리를 식으로 세우고, 그 식이 예측하는 것을 계산해 실험 데이터와 비교합니다. 그다음에는 측정값이 구조를 얼마나 정확하게, 또 하나로 정해 주는지를 따집니다.">I write down the physics of scattering and diffraction, compute what it predicts and compare that with data. Then I ask how accurately, and how uniquely, the measurement fixes the structure.</p>
+      </div>
+      <figure class="lab">
+        <div class="frame"><button id="room" data-rest="operate" type="button" aria-label="Pixel drawing of a beamline control room: someone in a lab coat stands at the rack of electronics and works its controls." data-ko-label="빔라인 제어실을 그린 픽셀 그림. 실험복을 입은 사람이 장비 랙 앞에 서서 장비를 조작합니다."></button></div>
+      </figure>
+    </header>
+
+    <section class="entries" aria-label="Chapters" data-ko-label="장">
+      <article class="entry">
+        <a class="frame" href="/research/tratt/" tabindex="-1" aria-hidden="true"><canvas data-figure="tratt" role="img" aria-label="A rocking curve with satellites from minus three to three." data-ko-label="−3차부터 3차까지 위성 피크가 있는 rocking curve입니다."></canvas></a>
+        <div>
+          <p class="kicker" data-ko="1장 / 회절">Chapter 1 / Diffraction</p>
+          <h2><a href="/research/tratt/" data-ko="음파가 반대편에 닿기 전">Before the sound reaches the other side</a></h2>
+          <p class="subtitle" data-ko="음향 Bragg 위성 피크가 생겨나는 과정">Transient formation of acoustic Bragg satellites</p>
+          <p data-ko="결정에 음파를 보내면 Bragg 피크 옆에 위성 피크가 생깁니다. 음파가 아직 지나가는 동안 위성 피크는 어떻게 자랄까요?">A sound wave in a crystal gives the Bragg peak satellites. How do they grow while the sound is still on its way through?</p>
+          <p class="status" data-ko="계산 결과이며 아직 실험과 비교하지 않았습니다. 2026년 한국물리학회 가을 학술대회 포스터.">Calculated, not yet compared with an experiment. Poster at the KPS 2026 Fall Meeting.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <a class="frame" href="/research/phase/" tabindex="-1" aria-hidden="true"><canvas data-figure="phase" role="img" aria-label="A diffraction pattern beside the particle that made it." data-ko-label="회절 무늬와 그 무늬를 만든 입자입니다."></canvas></a>
+        <div>
+          <p class="kicker" data-ko="2장 / 역문제">Chapter 2 / Inverse problems</p>
+          <h2><a href="/research/phase/" data-ko="검출기에 남지 않는 것">What the detector does not record</a></h2>
+          <p class="subtitle" data-ko="결맞음 회절의 위상 복원">Phase retrieval for coherent diffraction</p>
+          <p data-ko="검출기는 파동의 세기만 기록하고 위상은 잃어버립니다. 세기만으로 물체를 되찾을 수 있을까요?">A detector keeps the intensity of a wave and loses its phase. Can the object be recovered from the intensity alone?</p>
+          <p class="status" data-ko="시뮬레이션 데이터에서는 됩니다. 측정 데이터에 대한 검증은 진행 중입니다.">Works on simulated data. Validation on measured data is in progress.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <a class="frame" href="/research/xrr/" tabindex="-1" aria-hidden="true"><canvas data-figure="xrr" role="img" aria-label="A reflectivity curve falling with fringes." data-ko-label="무늬를 그리며 떨어지는 반사율 곡선입니다."></canvas></a>
+        <div>
+          <p class="kicker" data-ko="3장 / 반사율">Chapter 3 / Reflectivity</p>
+          <h2><a href="/research/xrr/" data-ko="곡선 하나로 알 수 있는 것">What one curve can tell you</a></h2>
+          <p class="subtitle" data-ko="박막의 X선 반사율">X-ray reflectivity of thin films</p>
+          <p data-ko="박막의 두께와 거칠기, 밀도가 반사율 곡선 하나에 들어 있습니다. 거꾸로 꺼낼 수 있을까요? 답은 하나뿐일까요?">Thickness, roughness and density of a film are all in one reflectivity curve. Do they come out again, and is there only one answer?</p>
+          <p class="status" data-ko="시뮬레이션 데이터만 다뤘습니다. 측정한 곡선은 아직 검증하지 않았습니다.">Simulated data only. Measured curves are not validated yet.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pair" aria-labelledby="experiments">
+      <div>
+        <h2 id="experiments" data-ko="실험">Experiments</h2>
+        <dl class="rows">
+          <div><dt data-ko="X선 반사율(XRR)">X-ray reflectivity (XRR)</dt><dd data-ko="반사율 곡선에서 박막의 두께, 계면 거칠기, 밀도를 구하는 측정과 피팅">Thin-film thickness, interface roughness and density from the specular reflectivity curve: measurement and fitting.</dd></div>
+          <div><dt data-ko="X선 회절(XRD)">X-ray diffraction (XRD)</dt><dd data-ko="Bragg·Laue 배치의 회절과 결정 구조, 격자 변형 분석">Bragg and Laue geometry; crystal structure and lattice strain.</dd></div>
+          <div><dt data-ko="결맞음 회절 영상(CDI, Bragg CDI)">Coherent diffraction imaging (CDI, Bragg CDI)</dt><dd data-ko="결맞음 X선 빔라인에서의 측정과 위상 복원">Measurement at a coherent X-ray beamline, then phase retrieval.</dd></div>
+          <div><dt data-ko="XFEL 시간분해 회절">Time-resolved diffraction at an XFEL</dt><dd data-ko="PAL-XFEL 펌프-프로브 실험 데이터의 정리와 분석">Pump-probe data from PAL-XFEL, and its reduction and analysis.</dd></div>
+        </dl>
+        <p class="links"><a href="/reports/" data-ko="연구 보고서">Research reports</a></p>
+      </div>
+      <figure>
+        <div class="frame"><img src="/assets/img/beamline-9c-control.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Four people seen from behind at the control desk of the 9C Coherent X-ray beamline, facing monitors under an electronics rack; a sign on the green hutch wall reads BEAM ON." data-ko-alt="9C Coherent X선 빔라인 제어 책상 앞에 앉은 네 사람의 뒷모습. 전자 장비 랙 아래 모니터를 보고 있고, 초록색 hutch 벽에 BEAM ON 표시가 있습니다."></div>
+        <figcaption data-ko="포항가속기연구소 9C Coherent 빔라인 제어실에서 빔타임을 진행하는 모습">Beamtime at the 9C Coherent beamline, Pohang Light Source.</figcaption>
+      </figure>
+    </section>
