@@ -18,4 +18,4 @@ defaults:
   # The Search Console ownership file must stay published but is not a page to index.
   - scope: { path: "google7cc93ec66256fd8b.html" }
     values: { sitemap: false }
-exclude: [README.md, tests, docs, "*.cjs"]
+exclude: [README.md, tests, docs, scripts, atlas/fonts/README.md, "*.cjs"]
