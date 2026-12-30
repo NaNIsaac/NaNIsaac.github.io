@@ -91,7 +91,12 @@ node tests/seo.test.cjs       # JSON-LD parses, one Person @id everywhere, canon
 node tests/xrr.test.cjs       # xrr.js vs ReflectoLearn's golden curves (1e-10 in log10 R), Fresnel limits
 node tests/xrr-input.test.cjs # CNN input vs ReflectoLearn's golden model input (exact)
 node tests/i18n.test.cjs      # each data-ko string links where its English does; every video cue has both languages
+node tests/addresses.test.cjs # every address and #anchor the site has given out still exists
 ```
+
+`.github/workflows/site.yml` runs every test file on each pull request, builds the site with the Jekyll that
+GitHub Pages uses, and repeats the address check on the result, where it also follows every link inside the site.
+A new page goes into the list in `tests/addresses.test.cjs`; an address never leaves it.
 
 ## Physics honesty
 
