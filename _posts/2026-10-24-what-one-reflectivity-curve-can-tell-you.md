@@ -25,7 +25,7 @@ know which before building anything.
 $$F = J^\mathsf{T} \operatorname{diag}(\lambda)\, J$$ with $$J = \partial \ln \lambda / \partial \theta$$,
 gives the smallest standard deviation an unbiased fit can reach, $$\sqrt{(F^{-1})_{ii}}$$. With the
 top oxide free over an unbounded range, film thickness traded against the oxide's density with a
-correlation of −0.998 to −1.000, and at $$q_\max = 0.21\,\text{Å}^{-1}$$ the bound on $$d$$ was 5 to
+correlation of −0.998 to −1.000, and at $$q_{\max} = 0.21\,\text{Å}^{-1}$$ the bound on $$d$$ was 5 to
 34 %. That looked like a non-identifiable film. It was not: within refine's actual bounds (oxide SLD
 15 to 22, Kα2 ratio at most 0.6) the weak direction is cut off, and on a 2θ 0.2–6° scan $$d$$ came
 out to about ±0.4 %. I wrote the first conclusion into the notes and then had to correct it.
@@ -62,7 +62,7 @@ that refine uses gave a thickness interval 2.45 times wider than the profile, wh
 likelihood agreed. The third case still does not converge.
 
 **The condition scan.** I registered the rules before running: 36 noise-free conditions over
-$$q_\max$$, film contrast, how freely the nuisances move, and single film versus bilayer; 64
+$$q_{\max}$$, film contrast, how freely the nuisances move, and single film versus bilayer; 64
 Latin-hypercube starts each; a parameter is *multimodal* if two distinct modes sit within
 $$\Delta\chi^2 \le 1$$, a *ridge* if its half-width is at least 2 %, *identifiable* otherwise.
 

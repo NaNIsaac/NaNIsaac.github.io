@@ -22,6 +22,13 @@ const ADDRESSES = {
   '/notes/2026/10/what-one-reflectivity-curve-can-tell-you/': [],
   '/reports/': [],
   '/404.html': [],
+  '/research/': ['experiments'],
+  '/research/tratt/': ['question', 'picture', 'figure', 'approach', 'results', 'open', 'resources'],
+  '/research/phase/': ['question', 'picture', 'figure', 'approach', 'results', 'open', 'resources'],
+  '/research/xrr/': ['question', 'picture', 'figure', 'approach', 'results', 'open', 'resources'],
+  '/software/': ['science', 'developer', 'upstream'],
+  '/playground/': ['simulations', 'calculators', 'misc'],
+  '/about/': ['talks', 'contact'],
   '/notes/feed.json': [],
   '/robots.txt': [],
   '/llms.txt': [],
@@ -29,6 +36,7 @@ const ADDRESSES = {
   '/og-image.jpg': [],
   '/favicon.svg': [],
 };
+const UNLISTED = /^\/(research|software|playground|about)\//; // open by address, not yet for search engines
 const GENERATED = ['/notes/feed.xml', '/sitemap.xml']; // written by Jekyll plugins
 const OTHER_REPOSITORIES = /^\/(docs|stats)\//; // served under the same host, not from here
 
@@ -74,7 +82,10 @@ if (built) {
     }
   }
   const sitemap = [...fs.readFileSync(fileOf('/sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  for (const address of Object.keys(ADDRESSES).filter((a) => a.endsWith('/'))) if (!sitemap.includes(address)) problems.push(`${address} is not in the sitemap`);
+  for (const address of Object.keys(ADDRESSES).filter((a) => a.endsWith('/'))) {
+    const listed = sitemap.includes(address);
+    if (UNLISTED.test(address) ? listed : !listed) problems.push(`${address} is ${listed ? '' : 'not '}in the sitemap`);
+  }
 }
 
 assert.deepEqual([...new Set(problems)], []);

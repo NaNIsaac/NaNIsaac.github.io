@@ -35,6 +35,38 @@
       "loop": false,
       "day": "turn-day.png",
       "night": "turn-night.png"
+    },
+    "operate": {
+      "frames": 8,
+      "fps": 5.0,
+      "ms": 200,
+      "loop": true,
+      "day": "operate-day.png",
+      "night": "operate-night.png"
+    },
+    "debug": {
+      "frames": 12,
+      "fps": 5.0,
+      "ms": 200,
+      "loop": true,
+      "day": "debug-day.png",
+      "night": "debug-night.png"
+    },
+    "write": {
+      "frames": 12,
+      "fps": 5.56,
+      "ms": 180,
+      "loop": true,
+      "day": "write-day.png",
+      "night": "write-night.png"
+    },
+    "broken": {
+      "frames": 8,
+      "fps": 6.25,
+      "ms": 160,
+      "loop": true,
+      "day": "broken-day.png",
+      "night": "broken-night.png"
     }
   }
 }

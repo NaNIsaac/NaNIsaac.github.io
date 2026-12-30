@@ -1,0 +1,112 @@
+---
+layout: atlas
+title: Before the sound reaches the other side
+description: "How the satellites of a Bragg peak grow while a sound wave is still crossing the crystal, with the Takagi–Taupin equations solved on the page."
+section: research
+kind: chapter
+styles: [chapter]
+scripts: [/atlas/physics.js, /research/tratt/physics.js, /atlas/page.js, /research/tratt/chapter.js]
+noindex: true
+sitemap: false
+---
+    <header class="opening">
+      <p class="kicker" data-ko="1장 / 회절">Chapter 1 / Diffraction</p>
+      <h1 data-ko="음파가 반대편에 닿기 전">Before the sound reaches the other side</h1>
+      <p class="subtitle" data-ko="음향 Bragg 위성 피크가 생겨나는 과정">Transient formation of acoustic Bragg satellites</p>
+    </header>
+
+    <section aria-labelledby="question">
+      <h2 id="question"><i>1</i> <span data-ko="질문">Question</span></h2>
+      <div class="prose">
+        <p data-ko="완전한 결정에 GHz 음파를 보내면, X선 rocking curve의 Bragg 피크 양옆에 피크가 더 생깁니다. 위성 피크라고 합니다. 결정 전체가 이미 떨고 있을 때의 모습은 수십 년 전부터 알려져 있습니다.">Send a GHz sound wave into a perfect crystal and the X-ray rocking curve grows extra peaks on both sides of the Bragg peak. They are called satellites. What they look like once the whole crystal vibrates has been known for decades.</p>
+        <p data-ko="그런데 음파가 결정을 건너는 데는 시간이 걸립니다. 그동안에는 음파가 지나간 깊이까지만 떨고, 나머지는 아직 가만히 있습니다. <strong>그 사이에 위성 피크는 어떻게 자랄까요?</strong>">But the sound needs time to cross. Until it does, only the depth it has reached is vibrating and the rest is still at rest. <strong>How do the satellites grow in the meantime?</strong></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="picture">
+      <h2 id="picture"><i>2</i> <span data-ko="물리 그림">Physical picture</span></h2>
+      <div class="prose">
+        <p data-ko="두 가지 일이 함께 일어납니다. 먼저, 음파는 원자면을 주기적으로 밀어냅니다. X선에게는 결정이 격자무늬 회절판이 된 셈이고, n차 위성 피크는 |J<sub>n</sub>(S)|만큼의 세기로 결합합니다. S는 원자면이 얼마나 크게 움직이는지를 나타냅니다.">Two things happen together. First, the sound pushes the atomic planes back and forth. For the X-rays the crystal becomes a grating, and satellite n is coupled with strength |J<sub>n</sub>(S)|, where S says how far the planes move.</p>
+        <p data-ko="다음으로, 두껍고 완전한 결정 안에서 X선은 한 번만 산란하지 않습니다. 곧장 가는 빔과 회절된 빔이 깊이 들어가면서 세기를 주고받습니다. 한 번 주고받는 깊이를 Pendellösung 길이라고 하고, 실리콘에서는 보통 15–100 µm입니다.">Second, in a thick and perfect crystal the X-rays scatter more than once. The direct and the diffracted beam trade intensity as they go deeper. The depth of one full exchange is the Pendellösung length, typically 15–100 µm in silicon.</p>
+        <p data-ko="합치면 이렇습니다. 위성 피크의 자리에서는 격자가 이미 휘어진 곳에서만 세기를 주고받습니다. 시각 t의 위성 피크는, <em>음파가 지나간 깊이만큼만 두꺼운 결정</em>처럼 보입니다.">Put together: at the position of a satellite the beams trade intensity only where the lattice is already bent. At time t a satellite sees a crystal only <em>as thick as the sound has travelled</em>.</p>
+      </div>
+      <figure>
+        <div class="frame"><canvas data-figure="picture" role="img" aria-label="Above, lattice planes bent behind a sound front, with an X-ray beam entering from the left and leaving as a direct and a diffracted beam. Below, on the same depth axis, the intensity of the diffracted beam inside the crystal: it changes up to the front and hardly beyond it." data-ko-label="위는 음파의 파면 뒤에서 휘어진 결정면과, 왼쪽에서 들어와 두 갈래로 나가는 X선입니다. 아래는 같은 깊이 축에서 본 결정 속 회절 빔의 세기로, 파면까지 변하고 그 너머에서는 거의 변하지 않습니다."></canvas></div>
+        <div class="controls"><label for="picture-t" data-ko="시간">Time</label><input id="picture-t" type="range" min="0" max="1" step="0.01" value="0.55"><output for="picture-t"></output></div>
+        <figcaption><b>Fig. 1</b> <span data-ko="음파가 지나가는 결정. 위의 격자는 과장했고 파장도 줄여 그렸습니다. 아래는 2차 위성 피크의 자리에서 본, 결정 속 회절 빔의 세기입니다. Takagi–Taupin 방정식으로 계산했습니다(S = 3, 두께는 Pendellösung 길이의 3배, 음향 파장의 60배). 파면 너머에는 희미한 떨림만 남습니다.">A crystal with sound on its way through. The lattice above is exaggerated and drawn with fewer waves than it has. Below, the diffracted beam inside the crystal at the position of satellite 2, calculated with the Takagi–Taupin equations (S = 3; the crystal is 3 Pendellösung lengths and 60 acoustic wavelengths thick). Beyond the front only a faint ripple is left.</span></figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="figure">
+      <h2 id="figure"><i>3</i> <span data-ko="움직이는 그림">Interactive figure</span></h2>
+      <div class="prose">
+        <p data-ko="시간을 움직이면 음파가 결정 속으로 들어갑니다. 위성 피크마다 가장 밝아지는 때가 다릅니다. 음파의 세기 S를 바꾸면 그 순서도 바뀝니다. S를 3.8 근처에 두면 1차 위성 피크가 거의 사라집니다. J<sub>1</sub>이 0이 되는 곳입니다.">Move the time and the sound enters the crystal. Each satellite is brightest at its own moment. Change the strength S of the sound and the order changes too. Near S = 3.8 the first satellite almost vanishes: that is where J<sub>1</sub> is zero.</p>
+      </div>
+      <figure>
+        <div class="frame"><canvas data-figure="curve" class="tall" role="img" aria-label="Above, the rocking curve at the chosen time, with satellites numbered from minus three to three. Below, the intensity of satellites 1, 2 and 3 against time: dots from the full calculation, lines from the formation law." data-ko-label="위는 고른 시각의 rocking curve로, 위성 피크에 −3부터 3까지 번호가 붙어 있습니다. 아래는 1차, 2차, 3차 위성 피크의 세기를 시간에 따라 그린 것입니다. 점은 전체 계산, 선은 형성 법칙입니다."></canvas></div>
+        <div class="controls"><label for="curve-t" data-ko="시간">Time</label><input id="curve-t" type="range" min="0" max="1" step="0.005" value="0.34"><output for="curve-t"></output></div>
+        <div class="controls"><label for="curve-s" data-ko="세기 S">Strength S</label><input id="curve-s" type="range" min="0" max="5" step="0.05" value="3"><output for="curve-s"></output></div>
+        <figcaption><b>Fig. 2</b> <span data-ko="위: 그 순간의 rocking curve. 아래: 위성 피크 중심의 세기. 점은 Takagi–Taupin 방정식을 그대로 푼 값, 선은 5절의 법칙입니다. 브라우저에서 바로 풀며, TraTT의 솔버와 0.0001 안에서 같습니다. 측정이 아닌 계산입니다.">Above, the rocking curve of that instant. Below, the centre of each satellite: dots are the full Takagi–Taupin solution, lines the law of section 5. It is solved here in your browser and agrees with TraTT's own solver to 0.0001. Calculated, not measured.</span></figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="approach">
+      <h2 id="approach"><i>4</i> <span data-ko="방법">Approach</span></h2>
+      <div class="prose">
+        <p data-ko="격자를 순간마다 멈춰 세웁니다. X선이 결정을 지나는 데는 약 1 ps, 음파가 한 번 떠는 데는 약 500 ps가 걸리므로, 가장 불리한 조건에서도 그사이 격자는 한 주기의 0.2%쯤만 움직입니다. 멈춘 격자마다 두 빔의 Takagi–Taupin 방정식을 깊이 방향으로 풀고, 각도마다 되풀이하면 그 순간의 rocking curve가 나옵니다.">Freeze the lattice at each instant. The X-rays cross the crystal in about 1 ps, while one period of the sound takes about 500 ps, so even in the least favourable case the lattice moves by about 0.2% of a period in between. For each frozen lattice, solve the two-beam Takagi–Taupin equations through the depth; repeat for every angle, and you have the rocking curve of that instant.</p>
+        <p data-ko="이 계산을 하는 솔버가 TraTT입니다. 믿을 수 있는지는 세 가지로 확인했습니다. 음파가 없을 때의 해석해와 10<sup>−9</sup>보다 작은 차이로 맞고, 계산 간격을 줄이면 정해진 차수로 수렴하고, 음파가 가득 찬 결정에서는 따로 만든 Floquet 풀이와 약 10<sup>−5</sup>까지 맞습니다.">TraTT is the solver that does this. It was checked in three ways: it matches the closed-form solutions without sound to better than 10<sup>−9</sup>, it converges at the expected order as the steps shrink, and for a filled crystal it agrees with an independent Floquet solver to about 10<sup>−5</sup>.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="results">
+      <h2 id="results"><i>5</i> <span data-ko="알아낸 것">Results</span></h2>
+      <div class="prose">
+        <h3 data-ko="위성 피크마다 시계가 다르다">Each satellite keeps its own time</h3>
+        <p data-ko="투과 배치에서 n차 위성 피크의 세기는 다음 식을 따릅니다. 맞춤 변수는 없습니다.">In transmission, satellite n follows this law, with no fitted parameter:</p>
+        <math display="block"><msub><mi>I</mi><mi>n</mi></msub><mo>=</mo><msup><mi>sin</mi><mn>2</mn></msup><mo>(</mo><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><msub><mi>τ</mi><mi>n</mi></msub></mfrac><mo>)</mo><mo>,</mo><mspace width="1.4em"/><msub><mi>τ</mi><mi>n</mi></msub><mo>=</mo><mfrac><msub><mi>Λ</mi><mi mathvariant="normal">P</mi></msub><mrow><msub><mi>v</mi><mi mathvariant="normal">s</mi></msub><mo>|</mo><msub><mi>J</mi><mi>n</mi></msub><mo>(</mo><mi>S</mi><mo>)</mo><mo>|</mo></mrow></mfrac></math>
+        <p data-ko="Λ<sub>P</sub>는 Pendellösung 길이, v<sub>s</sub>는 음속입니다. 처음 가장 밝아지는 때는 τ<sub>n</sub>/2이고, <strong>결정의 두께와는 관계가 없습니다.</strong> 순서는 차수가 아니라 |J<sub>n</sub>(S)|가 정합니다. S = 3이면 2차가 먼저, 그다음 1차, 3차입니다.">Λ<sub>P</sub> is the Pendellösung length and v<sub>s</sub> the speed of sound. The first maximum comes at τ<sub>n</sub>/2, and <strong>it does not depend on the thickness of the crystal.</strong> The order is set by |J<sub>n</sub>(S)|, not by n: at S = 3 the second satellite comes first, then the first, then the third.</p>
+        <p data-ko="이 법칙은 위성 피크를 서로 무관하다고 본 근사입니다. 음향 파장이 Pendellösung 길이의 5%를 넘지 않은 시험 조건들에서는 전체 계산과의 차이가 0.03쯤에 그쳤고, 파장이 길어질수록 커집니다.">The law treats the satellites as independent of each other. In the cases tested with an acoustic wavelength of at most 5% of the Pendellösung length it stayed within about 0.03 of the full calculation; the error grows as the wavelength does.</p>
+      </div>
+      <figure>
+        <div class="frame"><video src="/assets/tratt-satellites.mp4" poster="/assets/tratt-satellites.png" controls muted loop playsinline preload="none" width="960" height="540" aria-label="Before the sound, a crystal and one Bragg peak. A laser pulse sends a sound wave into the crystal; behind its front the lattice is bent periodically, and the X-ray rocking curve grows satellites 1 to 3, each reaching its first maximum at its own time. The movie ends on the centre intensity of each satellite against time, the full calculation beside the formation law." data-ko-label="음파가 들어오기 전의 결정과 Bragg 피크 하나. 레이저 펄스가 결정 안으로 음파를 보내면 파면 뒤의 격자가 주기적으로 휘고, X선 rocking curve에 1차부터 3차까지의 위성 피크가 각자 다른 시각에 처음 최대가 됩니다. 영상은 위성 피크마다 중심 세기를 시간에 따라 그린 그래프로 끝나며, 전체 계산과 형성 법칙을 나란히 보여 줍니다."></video></div>
+        <figcaption><b>Fig. 3</b> <span data-ko="측정값이 아니라 시뮬레이션입니다. 모든 프레임을 Laue 배치의 Takagi–Taupin 방정식으로 계산했습니다(S = 3, α = 3, 결정 두께는 음향 파장의 60배). 2차, 1차, 3차 위성 피크는 음파가 결정을 통과하는 시간의 0.34, 0.49, 0.54 지점에서 처음 최대가 되며, sin²(πα|J<sub>n</sub>(S)|t)로 예측한 시각과 같습니다.">Simulated, not measured: full Takagi–Taupin in Laue geometry at every frame (S = 3, α = 3, 60 acoustic wavelengths across the crystal). Satellites 2, 1 and 3 first peak at 0.34, 0.49 and 0.54 of the transit time, where sin²(πα|J<sub>n</sub>(S)|t) puts them.</span></figcaption>
+      </figure>
+      <div class="prose">
+        <h3 data-ko="천천히 켜면 지나쳤다 돌아온다">Turned on slowly, it can overshoot</h3>
+        <p data-ko="음파가 서서히 커지면, 결정 속 깊이마다 음파의 세기가 다릅니다. 위성 피크는 지금의 세기만이 아니라 마지막 통과 시간 동안의 세기를 모두 봅니다. 그래서 켜지는 동안 최종값보다 밝아지기도 합니다. S = 3.85이면 도중에 0.53까지 올랐다가 거의 0으로 끝납니다.">If the sound grows gradually, each depth of the crystal holds a different strength. A satellite sees all the strengths of the last transit time, not just the present one. So it can be brighter during the turn-on than at the end. At S = 3.85 it climbs to 0.53 on the way and ends near zero.</p>
+      </div>
+      <figure>
+        <div class="frame"><canvas data-figure="ramp" role="img" aria-label="The strength of the sound rising linearly and then held, and the intensity of satellite 1 against time with its final value as a dashed line." data-ko-label="일정하게 커지다가 멈추는 음파의 세기와, 시간에 따른 1차 위성 피크의 세기입니다. 최종값은 점선입니다."></canvas></div>
+        <div class="controls"><label for="ramp-s" data-ko="세기 S">Strength S</label><input id="ramp-s" type="range" min="0.5" max="6" step="0.05" value="3.85"><output for="ramp-s"></output></div>
+        <div class="controls"><label for="ramp-r" data-ko="켜는 시간">Rise time</label><input id="ramp-r" type="range" min="0.05" max="4" step="0.05" value="2"><output for="ramp-r"></output></div>
+        <figcaption><b>Fig. 4</b> <span data-ko="음파를 일정한 빠르기로 키웠을 때 1차 위성 피크의 세기. 두께는 Pendellösung 길이의 절반입니다. 깊이마다 다른 결합을 평균한 근사식으로 계산했고, TraTT가 확인한 조건들에서는 전체 계산과 10<sup>−4</sup> 안에서 맞았습니다.">Satellite 1 when the sound is turned up at a steady rate, in a crystal half a Pendellösung length thick. Calculated by averaging the coupling over depth; at the conditions TraTT checked, this agrees with the full calculation to within 10<sup>−4</sup>.</span></figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="open">
+      <h2 id="open"><i>6</i> <span data-ko="아직 모르는 것">Open questions</span></h2>
+      <div class="prose">
+        <ul class="open">
+          <li data-ko="<strong>실제로 이렇게 보일까요?</strong> 여기 있는 것은 모두 계산입니다. 위성 피크가 생겨나는 모습을 잰 측정값과는 아직 비교하지 못했습니다. 현실적인 조건(Si 440, 두께 150–300 µm, 1–2 GHz)이라면 음파가 건너는 데 20–50 ns가 걸려, 약 0.1 ns인 방사광 펄스로 나누어 볼 수는 있을 것입니다."><strong>Would it look like this?</strong> Everything here is a calculation. It has not been compared with a measurement of satellites forming. In a realistic case (Si 440, 150–300 µm thick, 1–2 GHz) the sound takes 20–50 ns to cross, so synchrotron pulses of about 0.1 ns could in principle resolve it.</li>
+          <li data-ko="<strong>음향 파장이 길어지면?</strong> 위성 피크들이 서로 얽히기 시작하면 5절의 법칙은 맞지 않습니다. 어디서부터 어긋나는지는 음파가 가득 찬 결정에서만 자세히 살폈고, 파면이 아직 안에 있을 때는 살피지 못했습니다."><strong>What if the acoustic wavelength is longer?</strong> Once the satellites start to mix, the law of section 5 fails. Where that begins was mapped in detail only for a crystal already full of sound, not with the front still inside.</li>
+          <li data-ko="<strong>얼마나 크게 지나칠 수 있을까요?</strong> 11,211가지 조건을 훑었을 때 가장 큰 값은 0.603이었는데, 살펴본 범위의 가장자리에서 나왔습니다. 진짜 최댓값은 그 바깥에 있습니다."><strong>How large can the overshoot get?</strong> The largest value in a scan of 11,211 conditions was 0.603, at the very edge of the scan. The true maximum lies outside it.</li>
+          <li data-ko="<strong>빠진 물리는?</strong> 투과 배치의 계산에는 X선 흡수가 없고, 음파가 약해지거나 모양이 변하는 효과도 넣지 않았습니다."><strong>What is left out?</strong> The transmission calculation has no X-ray absorption, and the sound neither weakens nor changes shape on its way.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="resources">
+      <h2 id="resources"><i>7</i> <span data-ko="자료">Resources</span></h2>
+      <div class="prose">
+        <dl class="sources">
+          <div><dt data-ko="코드">Code</dt><dd><a href="https://github.com/NaNIsaac-Research/TraTT">TraTT</a>, <a href="https://pypi.org/project/tratt/">PyPI 0.1</a></dd></div>
+          <div><dt data-ko="문서">Documentation</dt><dd><a href="https://nanisaac.github.io/docs/tratt/" data-ko="방정식과 설명">Equations and background</a></dd></div>
+          <div><dt data-ko="기록">Notebook</dt><dd><a href="https://github.com/NaNIsaac-Research/TraTT/blob/main/notes/lab_notebook.md" data-ko="모든 숫자가 나온 연구 노트">Every number, with its script</a></dd></div>
+          <div><dt data-ko="보고서">Report</dt><dd><a href="https://github.com/NaNIsaac-Research/TraTT/blob/main/docs/REPORT.md" data-ko="모형, 결과, 한계">Model, results and limitations</a></dd></div>
+          <div><dt data-ko="포스터">Poster</dt><dd><a href="https://github.com/NaNIsaac-Research/TraTT#poster" data-ko="한국물리학회 2026년 가을 학술대회 P2.17">KPS 2026 Fall Meeting, P2.17</a></dd></div>
+          <div><dt data-ko="논문">Paper</dt><dd data-ko="투고하지 않은 초안 단계입니다.">An unsubmitted draft.</dd></div>
+        </dl>
+        <p class="status" data-ko="포스터 저자: Isaac Yong, Ouyoung Kwon, Hyunjung Kim(서강대학교 CUPT). 한국연구재단 지원(RS-2021-NR059920).">Poster authors: Isaac Yong, Ouyoung Kwon and Hyunjung Kim (CUPT, Sogang University). Supported by the National Research Foundation of Korea, grant RS-2021-NR059920.</p>
+        <p class="links"><a href="/research/phase/" data-ko="다음 장: 검출기에 남지 않는 것">Next: what the detector does not record</a><a href="/research/" data-ko="모든 장">All chapters</a></p>
+      </div>
+    </section>

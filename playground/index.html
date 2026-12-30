@@ -1,0 +1,75 @@
+---
+layout: atlas
+title: Playground
+description: "Simulations and calculators to touch: a ripple tank, a Fourier bench, X-ray reflectivity, a crystal to turn and the Ewald construction."
+section: playground
+kind: index
+styles: [pages]
+scripts: [/wave.js, /fourier.js, /xrr.js, /atlas/page.js, /atlas/thumbs.js]
+noindex: true
+sitemap: false
+---
+    <header class="heading">
+      <h1 data-ko="체험">Playground</h1>
+      <p data-ko="직접 만져 보는 곳입니다. 모두 브라우저에서 계산하며, 미리 계산해 둔 결과는 없습니다.">Things to touch. Everything runs in your browser and nothing is precomputed.</p>
+    </header>
+
+    <section aria-labelledby="simulations">
+      <h2 id="simulations" data-ko="시뮬레이션">Simulations</h2>
+      <ul class="cards">
+        <li>
+          <div class="frame"><canvas data-figure="ripple" role="img" aria-label="Waves pass a double slit and make fringes." data-ko-label="파동이 이중 슬릿을 지나 간섭 무늬를 만듭니다."></canvas></div>
+          <h3><a href="/lab/#waves" data-ko="물결 수조">Ripple tank</a></h3>
+          <p data-ko="건드릴 수 있는 파동입니다. 슬릿을 옮기고, 광원을 더하고, 격자를 놓아 보세요.">A wave you can poke. Move the slits, add sources, put a lattice in the way.</p>
+        </li>
+        <li>
+          <div class="frame"><canvas data-figure="fourier" role="img" aria-label="A ring-shaped aperture and its diffraction pattern." data-ko-label="고리 모양 조리개와 그 회절 무늬입니다."></canvas></div>
+          <h3><a href="/lab/#fourier" data-ko="푸리에 벤치">Fourier bench</a></h3>
+          <p data-ko="조리개를 그리고 원거리 무늬를 보고, 일부를 막아 보고, 위상 없이 무엇이 남는지 살펴보세요.">Draw an aperture, see its far field, block part of it, and look at what survives without the phase.</p>
+        </li>
+        <li>
+          <div class="frame"><canvas data-figure="xrr" role="img" aria-label="A reflectivity curve falling with fringes." data-ko-label="무늬를 그리며 떨어지는 반사율 곡선입니다."></canvas></div>
+          <h3><a href="/lab/#xrr" data-ko="X선 반사율">X-ray reflectivity</a></h3>
+          <p data-ko="박막을 바꾸면 반사율 곡선이 따라 변합니다.">Change a thin film and watch its reflectivity curve follow.</p>
+        </li>
+        <li>
+          <div class="frame"><canvas data-figure="rocking" role="img" aria-label="A Bragg peak with side fringes against angle." data-ko-label="각도에 따른 Bragg 피크와 양옆의 작은 무늬입니다."></canvas></div>
+          <h3><a href="/lab/diffraction-3d/" data-ko="결정 돌리기">Turn the crystal</a></h3>
+          <p data-ko="작은 결정을 3차원으로 돌려 Bragg 피크가 검출기를 지나게 해 보세요.">Rotate a small crystal in three dimensions until the Bragg peak crosses the detector.</p>
+        </li>
+        <li>
+          <div class="frame"><canvas data-figure="ewald" role="img" aria-label="A circle through the origin of a lattice, with one lattice point on it." data-ko-label="격자의 원점을 지나는 원과, 그 위에 놓인 격자점 하나입니다."></canvas></div>
+          <h3><a href="/lab/ewald/" data-ko="Ewald 작도">Ewald construction</a></h3>
+          <p data-ko="왜 돌리면 피크가 나올까요? 역격자점이 구와 만날 때까지 격자를 돌려 보세요.">Why turning works: rotate the lattice until a point of reciprocal space meets the sphere.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="calculators">
+      <h2 id="calculators" data-ko="계산기">Calculators</h2>
+      <div class="columns">
+        <p data-ko="빔 에너지를 한 번 정하면 모두 그 값을 씁니다. 인터넷 없이 쓰는 전체 모음은 <a class=&quot;keep&quot; href=&quot;https://xray.ooguy.com/&quot;>X-ray Toolkit</a>에 있습니다.">Set the beam energy once and all of them follow. The full offline set is the <a class="keep" href="https://xray.ooguy.com/">X-ray Toolkit</a>.</p>
+        <ul class="plain">
+          <li><a href="/tools/#energy-wavelength" data-ko="에너지와 파장">Energy and wavelength</a></li>
+          <li><a href="/tools/#peak-shift" data-ko="파장 변경 시 피크 이동">Peak shift with wavelength</a></li>
+          <li><a href="/tools/#shannon-sampling" data-ko="CDI Shannon 샘플링 비율">CDI Shannon sampling ratio</a></li>
+          <li><a href="/tools/#bragg-angle" data-ko="Bragg 각, q, d 간격">Bragg angle, q and d-spacing</a></li>
+          <li><a href="/tools/#bravais-lattice" data-ko="Bravais 격자와 d 간격">Bravais lattice and d-spacing</a></li>
+          <li><a href="/tools/#beam-footprint" data-ko="빔 footprint">Beam footprint</a></li>
+          <li><a href="/tools/#transmission" data-ko="투과율">Transmission</a></li>
+          <li><a href="/tools/#crystallite-size" data-ko="결정립 크기(Scherrer)">Crystallite size (Scherrer)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="misc">
+      <h2 id="misc" data-ko="그 밖에">Miscellaneous</h2>
+      <div class="columns">
+        <span></span>
+        <dl>
+          <div><dt data-ko="게임">Games</dt><dd data-ko="2023년에 C++로 만든 <a href=&quot;https://github.com/NaNIsaac/PlaneFight&quot;>PlaneFight</a>와 <a href=&quot;https://github.com/NaNIsaac/ShootingGame&quot;>ShootingGame</a>. 새총 게임의 물리 엔진도 직접 짰습니다.">Two from 2023, in C++: <a href="https://github.com/NaNIsaac/PlaneFight">PlaneFight</a> and <a href="https://github.com/NaNIsaac/ShootingGame">ShootingGame</a>, a slingshot with a physics engine I wrote for it.</dd></div>
+          <div><dt data-ko="수학">Mathematics</dt><dd data-ko="연산 하나, <span class=&quot;keep&quot;>e(x, y) = exp(x) − ln(y)만으로</span> 사칙연산을 만들어 가는 <a href=&quot;https://github.com/NaNIsaac/eml&quot;>eml</a>"><a href="https://github.com/NaNIsaac/eml">eml</a> derives arithmetic from a single operation, <span class="keep">e(x, y) = exp(x) − ln(y)</span>.</dd></div>
+          <div><dt data-ko="이상한 것">Odd experiments</dt><dd data-ko="한글 자판인 줄 모르고 친 명령을 고쳐 다시 실행하는 <a href=&quot;https://github.com/NaNIsaac/hanfix&quot;>hanfix</a>, 코드를 도로 늘려 놓는 <a href=&quot;https://github.com/NaNIsaac/ponyhead&quot;>ponyhead</a>"><a href="https://github.com/NaNIsaac/hanfix">hanfix</a> repairs a command typed with the Korean keyboard still on. <a href="https://github.com/NaNIsaac/ponyhead">ponyhead</a> puts the code back.</dd></div>
+        </dl>
+      </div>
+    </section>
