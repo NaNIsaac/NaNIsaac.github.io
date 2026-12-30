@@ -79,8 +79,33 @@ Opening `index.html` or `lab/index.html` directly works, or:
 python -m http.server 8000            # home + lab at http://localhost:8000
 ```
 
-Notes, the notes feed and the "Lately" note list need Jekyll, which is not installed on this machine:
-push and check the live site (build status: `gh api repos/NaNIsaac/NaNIsaac.github.io/pages/builds/latest`).
+Notes, the notes feed and the "Lately" note list need Jekyll. The site has no Gemfile; install the gems GitHub Pages uses once (Ruby 3.3 with DevKit, for example `winget install RubyInstallerTeam.RubyWithDevKit.3.3`):
+
+```powershell
+gem install "jekyll:~> 3.10" jekyll-feed jekyll-sitemap kramdown-parser-gfm webrick --no-document
+```
+
+Start the preview from the repository root. It serves at http://127.0.0.1:4000 and rebuilds when a file changes:
+
+```powershell
+jekyll serve --host 127.0.0.1 --port 4000
+```
+
+To keep it running after the terminal or an ssh session closes, start it as a detached process:
+
+```powershell
+$cmd = 'cmd.exe /c "ruby C:\Ruby33-x64\bin\jekyll serve --host 127.0.0.1 --port 4000 > %TEMP%\jekyll-serve.out 2>&1"'
+Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = (Get-Location).Path }
+Get-Process ruby    # the server's process id
+```
+
+Stop it by that id:
+
+```powershell
+Stop-Process -Id <pid>
+```
+
+The build writes `_site/`, which git ignores. GitHub Pages still builds the live site (status: `gh api repos/NaNIsaac/NaNIsaac.github.io/pages/builds/latest`).
 
 ## Tests
 
