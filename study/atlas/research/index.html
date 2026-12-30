@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f3e5">
+  <title>Research, Isaac Yong (design study)</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../atlas.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body class="index">
+  <script>{ let t, l; try { t = localStorage.getItem('isaac-theme'); l = localStorage.getItem('isaac-lang'); } catch {} if ((t ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.body.classList.add('dark'); if (l === 'ko') document.documentElement.lang = 'ko'; }</script>
+  <a class="skip" href="#top" data-ko="본문으로">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="../"><svg class="pixel" viewBox="0 0 11 11" width="22" height="22" aria-hidden="true"><path class="p-ink" d="M5 0h1v1H5zM3 1h2v1H3zM6 1h2v1H6zM1 2h2v1H1zM8 2h2v1H8zM0 3h1v5H0zM10 3h1v5h-1zM1 8h2v1H1zM8 8h2v1H8zM3 9h2v1H3zM6 9h2v1H6zM5 10h1v1H5z"/><path class="p-blue" d="M2 4h1v3H2zM4 3h3v1H4zM8 4h1v3H8zM4 7h3v1H4z"/><path class="p-red" d="M4 4h3v3H4z"/></svg><span>NaNIsaac</span></a>
+    <nav aria-label="Main" data-ko-label="주 메뉴">
+      <a href="../research/" aria-current="page" data-ko="연구">Research</a>
+      <a href="../software/" data-ko="소프트웨어">Software</a>
+      <a href="../playground/" data-ko="체험">Playground</a>
+      <a href="../notes/" data-ko="노트">Notes</a>
+      <a href="../about/" data-ko="소개">About</a>
+    </nav>
+    <div class="switches">
+      <button id="lang" type="button" aria-label="한국어로 보기">한</button>
+      <button id="theme" type="button" aria-label="Night colours" aria-pressed="false"><svg class="pixel" viewBox="0 0 12 12" width="24" height="24" aria-hidden="true"><path class="p-ink" d="M2 1h3v1H2zM1 2h1v1H1zM5 2h1v1H5zM6 3h1v1H6zM7 4h1v4H7zM5 8h5v1H5zM4 9h7v1H4zM0 3h1v2H0zM1 5h3v1H1zM4 4h1v1H4z"/><path class="p-lamp" d="M2 2h3v1H2zM1 3h4v1H1zM1 4h3v1H1zM1 7h1v1H1zM3 7h1v1H3zM2 9h1v1H2zM0 9h1v1H0z"/></svg></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <header class="heading">
+      <h1 data-ko="연구">Research</h1>
+      <p data-ko="산란과 회절의 물리를 식으로 세우고, 그 식이 예측하는 것을 계산해 실험 데이터와 비교합니다. 그다음에는 측정값이 구조를 얼마나 정확하게, 또 하나로 정해 주는지를 따집니다.">I write down the physics of scattering and diffraction, compute what it predicts and compare that with data. Then I ask how accurately, and how uniquely, the measurement fixes the structure.</p>
+    </header>
+
+    <section class="entries" aria-label="Chapters" data-ko-label="장">
+      <article class="entry">
+        <a class="frame" href="tratt/" tabindex="-1" aria-hidden="true"><canvas data-figure="tratt" role="img" aria-label="A rocking curve with satellites from minus three to three." data-ko-label="−3차부터 3차까지 위성 피크가 있는 rocking curve입니다."></canvas></a>
+        <div>
+          <p class="kicker" data-ko="1장 / 회절">Chapter 1 / Diffraction</p>
+          <h2><a href="tratt/" data-ko="음파가 반대편에 닿기 전">Before the sound reaches the other side</a></h2>
+          <p class="subtitle" data-ko="음향 Bragg 위성 피크가 생겨나는 과정">Transient formation of acoustic Bragg satellites</p>
+          <p data-ko="결정에 음파를 보내면 Bragg 피크 옆에 위성 피크가 생깁니다. 음파가 아직 지나가는 동안 위성 피크는 어떻게 자랄까요?">A sound wave in a crystal gives the Bragg peak satellites. How do they grow while the sound is still on its way through?</p>
+          <p class="status" data-ko="계산 결과이며 아직 실험과 비교하지 않았습니다. 2026년 한국물리학회 가을 학술대회 포스터.">Calculated, not yet compared with an experiment. Poster at the KPS 2026 Fall Meeting.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <a class="frame" href="phase/" tabindex="-1" aria-hidden="true"><canvas data-figure="phase" role="img" aria-label="A diffraction pattern beside the particle that made it." data-ko-label="회절 무늬와 그 무늬를 만든 입자입니다."></canvas></a>
+        <div>
+          <p class="kicker" data-ko="2장 / 역문제">Chapter 2 / Inverse problems</p>
+          <h2><a href="phase/" data-ko="검출기에 남지 않는 것">What the detector does not record</a></h2>
+          <p class="subtitle" data-ko="결맞음 회절의 위상 복원">Phase retrieval for coherent diffraction</p>
+          <p data-ko="검출기는 파동의 세기만 기록하고 위상은 잃어버립니다. 세기만으로 물체를 되찾을 수 있을까요?">A detector keeps the intensity of a wave and loses its phase. Can the object be recovered from the intensity alone?</p>
+          <p class="status" data-ko="시뮬레이션 데이터에서는 됩니다. 측정 데이터에 대한 검증은 진행 중입니다.">Works on simulated data. Validation on measured data is in progress.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <a class="frame" href="xrr/" tabindex="-1" aria-hidden="true"><canvas data-figure="xrr" role="img" aria-label="A reflectivity curve falling with fringes." data-ko-label="무늬를 그리며 떨어지는 반사율 곡선입니다."></canvas></a>
+        <div>
+          <p class="kicker" data-ko="3장 / 반사율">Chapter 3 / Reflectivity</p>
+          <h2><a href="xrr/" data-ko="곡선 하나로 알 수 있는 것">What one curve can tell you</a></h2>
+          <p class="subtitle" data-ko="박막의 X선 반사율">X-ray reflectivity of thin films</p>
+          <p data-ko="박막의 두께와 거칠기, 밀도가 반사율 곡선 하나에 들어 있습니다. 거꾸로 꺼낼 수 있을까요? 답은 하나뿐일까요?">Thickness, roughness and density of a film are all in one reflectivity curve. Do they come out again, and is there only one answer?</p>
+          <p class="status" data-ko="시뮬레이션 데이터만 다뤘습니다. 측정한 곡선은 아직 검증하지 않았습니다.">Simulated data only. Measured curves are not validated yet.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pair" aria-labelledby="experiments">
+      <div>
+        <h2 id="experiments" data-ko="실험">Experiments</h2>
+        <dl class="rows">
+          <div><dt data-ko="X선 반사율(XRR)">X-ray reflectivity (XRR)</dt><dd data-ko="반사율 곡선에서 박막의 두께, 계면 거칠기, 밀도를 구하는 측정과 피팅">Thin-film thickness, interface roughness and density from the specular reflectivity curve: measurement and fitting.</dd></div>
+          <div><dt data-ko="X선 회절(XRD)">X-ray diffraction (XRD)</dt><dd data-ko="Bragg·Laue 배치의 회절과 결정 구조, 격자 변형 분석">Bragg and Laue geometry; crystal structure and lattice strain.</dd></div>
+          <div><dt data-ko="결맞음 회절 영상(CDI, Bragg CDI)">Coherent diffraction imaging (CDI, Bragg CDI)</dt><dd data-ko="결맞음 X선 빔라인에서의 측정과 위상 복원">Measurement at a coherent X-ray beamline, then phase retrieval.</dd></div>
+          <div><dt data-ko="XFEL 시간분해 회절">Time-resolved diffraction at an XFEL</dt><dd data-ko="PAL-XFEL 펌프-프로브 실험 데이터의 정리와 분석">Pump-probe data from PAL-XFEL, and its reduction and analysis.</dd></div>
+        </dl>
+        <p class="links"><a href="../../../reports/" data-ko="연구 보고서">Research reports</a></p>
+      </div>
+      <figure>
+        <div class="frame"><img src="../../../assets/img/beamline-9c-control.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Four people seen from behind at the control desk of the 9C Coherent X-ray beamline, facing monitors under an electronics rack; a sign on the green hutch wall reads BEAM ON." data-ko-alt="9C Coherent X선 빔라인 제어 책상 앞에 앉은 네 사람의 뒷모습. 전자 장비 랙 아래 모니터를 보고 있고, 초록색 hutch 벽에 BEAM ON 표시가 있습니다."></div>
+        <figcaption data-ko="포항가속기연구소 9C Coherent 빔라인 제어실에서 빔타임을 진행하는 모습">Beamtime at the 9C Coherent beamline, Pohang Light Source.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <svg class="pixel strip" viewBox="0 0 62 9" width="186" height="27" aria-hidden="true"><path class="p-ink" d="M0 8h62v1H0zM4 5h5v3H4zM5 4h3v1H5zM50 3h7v5h-7z"/><path class="p-red" d="M9 6h13v1H9z"/><path class="p-blue" d="M23 5h1v3h-1zM22 4h3v1h-3zM23 3h1v1h-1z"/><path class="p-red" d="M25 6h4v1h-4zM29 5h4v1h-4zM33 4h4v1h-4zM37 3h4v1h-4z"/><path class="p-red" d="M25 6h25v1H25z"/><path class="p-lamp" d="M51 4h5v3h-5z"/></svg>
+    <p><span data-ko="서울">Seoul, Korea</span><a href="https://github.com/NaNIsaac/NaNIsaac.github.io" data-ko="소스 코드">Source code</a><a href="../../../notes/feed.xml">RSS</a></p>
+    <p>© <span id="year">2026</span> Isaac Yong</p>
+  </footer>
+
+  <script src="../../../fourier.js" defer></script>
+  <script src="../../../xrr.js" defer></script>
+  <script src="../physics.js" defer></script>
+  <script src="tratt/physics.js" defer></script>
+  <script src="../page.js" defer></script>
+  <script src="../thumbs.js" defer></script>
+</body>
+</html>

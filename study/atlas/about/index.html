@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f3e5">
+  <title>About, Isaac Yong (design study)</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../atlas.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body class="index">
+  <script>{ let t, l; try { t = localStorage.getItem('isaac-theme'); l = localStorage.getItem('isaac-lang'); } catch {} if ((t ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark') document.body.classList.add('dark'); if (l === 'ko') document.documentElement.lang = 'ko'; }</script>
+  <a class="skip" href="#top" data-ko="본문으로">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="../"><svg class="pixel" viewBox="0 0 11 11" width="22" height="22" aria-hidden="true"><path class="p-ink" d="M5 0h1v1H5zM3 1h2v1H3zM6 1h2v1H6zM1 2h2v1H1zM8 2h2v1H8zM0 3h1v5H0zM10 3h1v5h-1zM1 8h2v1H1zM8 8h2v1H8zM3 9h2v1H3zM6 9h2v1H6zM5 10h1v1H5z"/><path class="p-blue" d="M2 4h1v3H2zM4 3h3v1H4zM8 4h1v3H8zM4 7h3v1H4z"/><path class="p-red" d="M4 4h3v3H4z"/></svg><span>NaNIsaac</span></a>
+    <nav aria-label="Main" data-ko-label="주 메뉴">
+      <a href="../research/" data-ko="연구">Research</a>
+      <a href="../software/" data-ko="소프트웨어">Software</a>
+      <a href="../playground/" data-ko="체험">Playground</a>
+      <a href="../notes/" data-ko="노트">Notes</a>
+      <a href="../about/" aria-current="page" data-ko="소개">About</a>
+    </nav>
+    <div class="switches">
+      <button id="lang" type="button" aria-label="한국어로 보기">한</button>
+      <button id="theme" type="button" aria-label="Night colours" aria-pressed="false"><svg class="pixel" viewBox="0 0 12 12" width="24" height="24" aria-hidden="true"><path class="p-ink" d="M2 1h3v1H2zM1 2h1v1H1zM5 2h1v1H5zM6 3h1v1H6zM7 4h1v4H7zM5 8h5v1H5zM4 9h7v1H4zM0 3h1v2H0zM1 5h3v1H1zM4 4h1v1H4z"/><path class="p-lamp" d="M2 2h3v1H2zM1 3h4v1H1zM1 4h3v1H1zM1 7h1v1H1zM3 7h1v1H3zM2 9h1v1H2zM0 9h1v1H0z"/></svg></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <header class="heading">
+      <h1 data-ko="소개">About</h1>
+    </header>
+
+    <section class="pair first" aria-label="Introduction" data-ko-label="자기소개">
+      <div class="prose">
+        <p data-ko="서강대학교에서 물리학 석사과정을 밟고 있고, CUPT 연구실에 있습니다. X선이 물질에서 어떻게 산란하고 회절하는지, 그리고 측정한 무늬 하나가 그 무늬를 만든 구조를 얼마나 알려 줄 수 있는지를 공부합니다.">I'm a master's student in physics at Sogang University, in the CUPT Lab. I study how X-rays scatter and diffract, and how much a measured pattern can tell you about the structure that made it.</p>
+        <p data-ko="실험은 방사광가속기와 X선 자유전자레이저(XFEL) 빔라인에서 합니다. 박막의 반사율, 결정 회절, 결맞음 회절 영상, PAL-XFEL의 시간분해 회절을 다뤄 왔고, 제가 짠 코드는 대부분 이 실험들에 필요해서 시작했습니다.">My experiments are at synchrotron and X-ray free-electron laser beamlines: thin-film reflectivity, crystal diffraction, coherent diffraction imaging and time-resolved diffraction at PAL-XFEL. Most of the code I write started because one of those experiments needed it.</p>
+        <p class="links"><a href="mailto:isaacyong@naver.com">isaacyong@naver.com</a><a href="https://github.com/NaNIsaac">GitHub</a><a href="https://blog.naver.com/sjbpepper" data-ko="블로그">Blog</a></p>
+      </div>
+      <figure>
+        <div class="frame"><img src="../../../assets/img/workshop-xrr-talk.jpg" width="990" height="990" decoding="async" alt="Isaac presenting a talk titled AI based XRR Fitting with neural network at the Spring 2025 CUPT Workshop, standing beside the projected title slide in a lecture room. Audience faces are blurred." data-ko-alt="2025년 봄 CUPT 워크숍 강의실에서 AI based XRR Fitting with neural network라는 제목의 발표 화면 옆에 서서 발표하는 용이삭. 청중의 얼굴은 흐리게 처리했습니다."></div>
+        <figcaption data-ko="2025년 봄 CUPT 워크숍에서 신경망을 이용한 XRR 피팅을 발표하는 모습">Talking about neural-network XRR fitting at the Spring 2025 CUPT Workshop.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="talks">
+      <h2 id="talks" data-ko="발표와 수상">Talks and awards</h2>
+      <ol class="posts dated">
+        <li><time datetime="2026-12-21">2026.12.21</time><span class="kind" data-ko="용어">Terminology</span><div><h3 data-ko="한국물리학회 물리학용어집에 용어 반영">Term adopted for the Korean Physical Society glossary</h3><p data-ko="phase retrieval의 우리말 용어로 신청한 ‘위상 복원’이 용어심의위원회 심의를 거쳐 물리학용어집에 반영">위상 복원, proposed as the Korean term for phase retrieval, was approved by the KPS Terminology Committee for the Physics Terminology glossary</p></div></li>
+        <li><time datetime="2026-12-15">2026.12.15</time><span class="kind" data-ko="수상">Award</span><div><h3 data-ko="제18회 서강대학교 스타트업 오디션 우수상">Excellence Award, 18th Sogang University Startup Audition</h3><p data-ko="계측시스템연구소 팀, 지능형 과학실험 자동화 플랫폼 AMG">Team 계측시스템연구소 (Measurement System Lab): AMG, an automation platform for scientific experiments</p></div></li>
+        <li><time datetime="2026-10-22">2026.10.22</time><span class="kind" data-ko="포스터">Poster</span><div><h3 data-ko="2026년 한국물리학회 가을 학술대회 포스터 P2.17">KPS 2026 Fall Meeting, poster P2.17</h3><p data-ko="음향파가 결정에 들어가는 동안의 Bragg 위성 피크 형성, TraTT 계산 결과. Isaac Yong, Ouyoung Kwon, Hyunjung Kim, 제주">Transient acoustic Bragg satellites computed with TraTT. Isaac Yong, Ouyoung Kwon, Hyunjung Kim; Jeju</p></div></li>
+        <li><time datetime="2025-12-05">2025.12.05</time><span class="kind" data-ko="수상">Award</span><div><h3 data-ko="제17회 서강대학교 스타트업 오디션 우수상">Excellence Award, 17th Sogang University Startup Audition</h3><p data-ko="나노계측연구팀, AI 기반 X선 박막·나노 구조 분석 플랫폼">Nano Metrology Research team: an AI-driven X-ray platform for thin-film and nano-structure analysis</p></div></li>
+        <li><time datetime="2025">2025</time><span class="kind" data-ko="구두 발표">Talk</span><div><h3 data-ko="2025년 봄 CUPT 워크숍 발표">Spring 2025 CUPT Workshop</h3><p data-ko="신경망을 이용한 XRR 피팅">AI based XRR fitting with neural network</p></div></li>
+      </ol>
+      <p class="status" data-ko="학회 발표, 수상, 학회 용어집 기여 기록이며, 학술지 논문은 아닙니다.">Conference presentations, awards and a glossary contribution, not journal papers.</p>
+    </section>
+
+    <section class="pair" aria-labelledby="contact">
+      <div>
+        <h2 id="contact" data-ko="연락">Contact</h2>
+        <p data-ko="산란과 회절, 역문제, 빔타임, 과학 계산 코드에 관한 이야기라면 언제든 연락 주세요.">I'm happy to talk about scattering, inverse problems, beamtime or scientific code.</p>
+        <p class="links"><a href="mailto:isaacyong@naver.com">isaacyong@naver.com</a></p>
+        <p class="status" data-ko="서울, 서강대학교">Seoul, Sogang University</p>
+      </div>
+      <figure>
+        <div class="frame"><img src="../../../assets/img/graduation-toss.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Isaac in a graduation gown, thrown into the air by friends on a sunny campus field. The others' faces are blurred." data-ko-alt="햇살 좋은 캠퍼스 잔디밭에서 졸업 가운을 입고 친구들에게 헹가래를 받는 용이삭. 다른 사람들의 얼굴은 흐리게 처리했습니다."></div>
+        <figcaption data-ko="2025년 8월 졸업식 날 친구들이 헹가래를 쳐 주었습니다. 공중에 뜬 사람이 저입니다.">Graduation day, August 2025. The one in the air is me.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <svg class="pixel strip" viewBox="0 0 62 9" width="186" height="27" aria-hidden="true"><path class="p-ink" d="M0 8h62v1H0zM4 5h5v3H4zM5 4h3v1H5zM50 3h7v5h-7z"/><path class="p-red" d="M9 6h13v1H9z"/><path class="p-blue" d="M23 5h1v3h-1zM22 4h3v1h-3zM23 3h1v1h-1z"/><path class="p-red" d="M25 6h4v1h-4zM29 5h4v1h-4zM33 4h4v1h-4zM37 3h4v1h-4z"/><path class="p-red" d="M25 6h25v1H25z"/><path class="p-lamp" d="M51 4h5v3h-5z"/></svg>
+    <p><span data-ko="서울">Seoul, Korea</span><a href="https://github.com/NaNIsaac/NaNIsaac.github.io" data-ko="소스 코드">Source code</a><a href="../../../notes/feed.xml">RSS</a></p>
+    <p>© <span id="year">2026</span> Isaac Yong</p>
+  </footer>
+
+  <script src="../page.js" defer></script>
+</body>
+</html>

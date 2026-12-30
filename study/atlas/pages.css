@@ -1,0 +1,72 @@
+/* Index pages: research, software, playground, notes, about and the missing page. */
+.index .heading { padding: 60px 0 44px; }
+.index .heading p { font-size: 20px; line-height: 1.55; max-width: 46em; margin-top: 20px; text-wrap: pretty; }
+.index p { text-wrap: pretty; }
+.index h3 { font-size: 24px; line-height: 1.3; margin: 0; }
+:lang(ko) .index h3 { font-size: 21px; line-height: 1.4; }
+.index h2 a, .index h3 a { color: inherit; text-decoration: none; }
+.index h2 a:hover, .index h3 a:hover { color: var(--accent); }
+.index .status { font-size: 15px; color: var(--soft); margin-top: 14px; }
+.index canvas, .index img { display: block; width: 100%; }
+.index img { height: auto; }
+
+.entry { display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: center; padding: 34px 0; border-top: 1px solid var(--rule); }
+.entry:first-child { border-top-color: var(--ink); }
+.entry canvas { height: 270px; }
+.entry a.frame { display: block; }
+.entry h2 { border: 0; padding: 0; margin-top: 6px; }
+.entry .subtitle { font: italic 20px/1.4 var(--display); color: var(--soft); margin: 4px 0 14px; }
+.entry .subtitle:lang(ko), :lang(ko) .entry .subtitle { font-style: normal; font-size: 18px; }
+
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; align-items: start; }
+.pair.first { margin-top: -20px; }
+.pair .prose p + p { margin-top: 18px; }
+.rows div { padding: 14px 0; border-top: 1px solid var(--rule); }
+.rows div:first-child { border-top: 0; padding-top: 0; }
+
+.ledger, .cards, .posts, .plain { list-style: none; margin: 0; padding: 0; }
+.ledger li { display: grid; grid-template-columns: 200px minmax(0, 1fr) 130px; gap: 4px 28px; padding: 16px 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.ledger li:first-child { border-top: 0; padding-top: 0; }
+.ledger .kind { grid-column: 3; grid-row: 1; text-align: right; }
+.ledger .where { grid-column: 2; font-size: 15px; color: var(--soft); }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+.cards canvas { height: 190px; }
+.cards h3 { margin-top: 16px; }
+.cards p { margin-top: 4px; }
+
+.columns { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; }
+.plain { columns: 2; column-gap: 40px; }
+.plain li { padding: 7px 0; break-inside: avoid; }
+
+.posts li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.posts li:first-child { border-top: 0; padding-top: 0; }
+.posts.dated li { grid-template-columns: 112px 120px minmax(0, 1fr); }
+.posts p { max-width: 70ch; margin-top: 4px; }
+
+.lost { display: grid; grid-template-columns: 500px 1fr; gap: 56px; align-items: center; padding: 76px 0 40px; }
+.lost h1 { font-size: 56px; margin: 10px 0 20px; }
+
+@media (max-width: 960px) {
+  .entry, .pair, .lost { grid-template-columns: 1fr; gap: 24px; }
+  .entry { padding: 28px 0 34px; }
+  .pair figure { max-width: 492px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .columns { grid-template-columns: 1fr; gap: 14px; }
+  .columns > span:empty { display: none; }
+}
+@media (max-width: 640px) {
+  .index .heading { padding: 38px 0 32px; }
+  .index .heading p { font-size: 18.5px; }
+  .entry canvas { height: 220px; }
+  .ledger li { grid-template-columns: 1fr auto; gap: 2px 16px; }
+  .ledger .kind { grid-column: 2; }
+  .ledger p, .ledger .where { grid-column: 1 / -1; }
+  .cards { grid-template-columns: 1fr; gap: 32px; }
+  .cards canvas { height: 210px; }
+  .plain { columns: 1; }
+  .plain li { padding: 0; } .plain a { display: block; padding: 9px 0; }
+  .posts li, .posts.dated li { grid-template-columns: auto 1fr; gap: 2px 16px; }
+  .posts li > div { grid-column: 1 / -1; }
+  .lost { padding-top: 40px; } .lost h1 { font-size: 44px; }
+}
