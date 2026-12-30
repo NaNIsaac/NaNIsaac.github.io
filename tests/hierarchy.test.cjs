@@ -46,7 +46,7 @@ for (const id of ['tratt', 'phase', 'measure']) {
   assert.ok(section.includes('<video class="fit-video"'), 'figure missing in ' + id);
 }
 for (const id of ['research', 'work', 'talks', 'notes', 'notes-list', 'gh-list', 'contact']) assert.ok(homeIds.has(id), 'destination exists: ' + id);
-for (const line of ['not journal papers', 'does not mean they were merged']) assert.ok(home.includes(line), 'fine print kept: ' + line);
+for (const line of ['not journal papers', 'Merged on 17 October 2026']) assert.ok(home.includes(line), 'fine print kept: ' + line);
 
 for (const id of ['quick-tools', 'geometry', 'sample-beam']) {
   assert.ok(toolIds.has(id), 'workbench category exists: ' + id);
